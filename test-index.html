@@ -6,146 +6,54 @@
 <title>iLIVE MARKET - Welcome</title>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#0B0B0C;--card:#FFFFFF;--gold:#FFC107;--green:#0A3D2A;--text:#111}
 body{margin:0;font-family:Arial,system-ui;background:linear-gradient(180deg,#111111 0%,#0B0B0C 55%,#0B0B0C 100%);color:#fff;height:100dvh;overflow:hidden}
 body.light{background:linear-gradient(180deg,#FFFFFF 0%,#F6F6F2 100%);color:#111}
 .wrap{width:100%;height:100dvh;overflow:hidden;padding:14px 16px 10px;display:flex;flex-direction:column}
 .topbar{display:flex;justify-content:space-between;align-items:center}
 .menuBtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:22px;width:48px;height:48px;border-radius:12px;cursor:pointer}
 body.light .menuBtn{background:#fff;border-color:#E5E5E5;color:#111}
-.brand{font-weight:900;letter-spacing:1px;font-size:15px}
-.brand span{color:#FFC107}
+.brand{font-weight:900;letter-spacing:1px;font-size:15px}.brand span{color:#FFC107}
 .folder{position:fixed;top:64px;left:12px;z-index:9999;background:#1A1A1A;border:1px solid #FFC10755;border-radius:12px;padding:10px;width:172px;display:none;box-shadow:0 10px 24px rgba(0,0,0,.45)}
 body.light .folder{background:#fff}
 .folder h4{margin:0 0 8px;color:#FFC107;font-size:11px}
 .folder button{width:100%;padding:9px 8px;border-radius:9px;border:1px solid #E5E5E5;background:#F7F7F7;color:#111;font-weight:700;font-size:11px;margin:4px 0;cursor:pointer}
 .folder .close{background:#FFC107;color:#000;border:0}
 .hero{text-align:center;padding:10px 4px 6px}
-.logo{width:68px;height:68px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;margin:0 auto;box-shadow:0 0 0 6px rgba(255,255,255,.15),0 16px 36px rgba(0,0,0,.4)}
-h1{margin:8px 0 2px;font-size:26px;letter-spacing:1px}
-.sub{color:#FFC107;font-size:13px;margin:0;font-weight:700}
-.promise{margin:8px 0 2px;font-size:17px;font-weight:800}
-.caption{font-size:14px;color:#D1D1D1;line-height:1.5}
-body.light .caption{color:#555}
-.crowd{font-size:28px;line-height:1.2;margin:8px 0 4px;letter-spacing:2px}
-.crowdLabel{font-size:11px;color:#FFC107;font-weight:800;letter-spacing:1px}
-.boxes{display:flex;gap:10px;margin:12px 0}
-.box{flex:1;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:16px;padding:10px 6px;font-size:12.5px;font-weight:800;line-height:1.4}
-body.light .box{background:#fff;border-color:#EDEDED;color:#111;box-shadow:0 6px 20px rgba(0,0,0,.06)}
-.box small{display:block;font-weight:400;color:#CFCFCF;margin-top:4px;font-size:11px}
-body.light .box small{color:#666}
-button{width:100%;padding:16px;border:0;border-radius:14px;font-weight:800;font-size:16px;margin:7px 0;cursor:pointer}
-.btnGold{background:#FFC107;color:#000;box-shadow:0 10px 24px rgba(255,193,7,.30)}
-.btnWhite{background:transparent;color:#fff;border:2px solid #FFC107}
-body.light .btnWhite{color:#111}
-.small{font-size:12.5px;color:#AAA;line-height:1.6;text-align:center}
-body.light .small{color:#666}
-.page{background:var(--card);border-radius:22px 22px 0 0;padding:20px 18px 26px;margin:10px -4px -10px;flex:1;color:#111;box-shadow:0 -12px 40px rgba(0,0,0,.25);overflow-y:auto}
-.page h3{margin:0;font-size:20px;color:#0A3D2A}
-.page .small{color:#666;text-align:left}
-input,select{width:100%;padding:14px;border-radius:12px;margin:6px 0;border:1.5px solid #E6E6E6;background:#F8F8F8;color:#111;font-size:15px;outline:none}
-input:focus,select:focus{border-color:#FFC107;background:#fff}
-.hidden{display:none!important}
-.lbl{display:block;text-align:left;font-size:13px;font-weight:800;margin:14px 0 4px;color:#111}
+.logo{width:68px;height:68px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;margin:0 auto}
+h1{margin:8px 0 2px;font-size:26px}.sub{color:#FFC107;font-size:13px;margin:0;font-weight:700}.promise{margin:8px 0 2px;font-size:17px;font-weight:800}.caption{font-size:14px;color:#D1D1D1;line-height:1.5}body.light .caption{color:#555}
+.crowd{font-size:28px;margin:8px 0 4px}.crowdLabel{font-size:11px;color:#FFC107;font-weight:800}
+.boxes{display:flex;gap:10px;margin:12px 0}.box{flex:1;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:16px;padding:10px 6px;font-size:12.5px;font-weight:800}.box small{display:block;font-weight:400;color:#CFCFCF;margin-top:4px;font-size:11px}body.light .box{background:#fff;color:#111}body.light .box small{color:#666}
+button{width:100%;padding:16px;border:0;border-radius:14px;font-weight:800;font-size:16px;margin:7px 0;cursor:pointer}.btnGold{background:#FFC107;color:#000}.btnWhite{background:transparent;color:#fff;border:2px solid #FFC107}body.light .btnWhite{color:#111}
+.small{font-size:12.5px;color:#AAA;line-height:1.6;text-align:center}body.light .small{color:#666}
+.page{background:#fff;border-radius:22px 22px 0 0;padding:20px 18px 26px;margin:10px -4px -10px;flex:1;color:#111;overflow-y:auto}.page h3{margin:0;font-size:20px;color:#0A3D2A}.page .small{color:#666;text-align:left}
+input,select,textarea{width:100%;padding:14px;border-radius:12px;margin:6px 0;border:1.5px solid #E6E6E6;background:#F8F8F8;color:#111;font-size:15px;outline:none}
+.hidden{display:none!important}.lbl{display:block;text-align:left;font-size:13px;font-weight:800;margin:14px 0 4px;color:#111}
 .uploadBtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#0A3D2A;color:#fff;padding:14px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;margin:6px 0}
-.fileName{font-size:12px;color:#0A7A4A;font-weight:700;margin:4px 0 0;text-align:center;display:none}
-.preview{width:100%;max-height:200px;object-fit:cover;border-radius:14px;display:none;border:2px solid #FFC107;margin-top:8px}
-.selfiePreview{width:128px;height:128px;object-fit:cover;border-radius:50%;display:none;border:4px solid #0A7A4A;margin:10px auto}
+.fileName{font-size:12px;color:#0A7A4A;font-weight:700;text-align:center;display:none}.preview{width:100%;max-height:200px;object-fit:cover;border-radius:14px;display:none;border:2px solid #FFC107;margin-top:8px}.selfiePreview{width:128px;height:128px;object-fit:cover;border-radius:50%;display:none;border:4px solid #0A7A4A;margin:10px auto}
+.chip{display:inline-block;background:#F1F1F1;border:1px solid #E5E5E5;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;margin:4px 4px 4px 0;cursor:pointer;color:#111}.chip.active{background:#0A3D2A;color:#fff}
+.job{background:#F8F8F8;border:1px solid #EDEDED;border-radius:14px;padding:12px;margin:8px 0}.job b{font-size:14px}.job .meta{font-size:12px;color:#666;margin:4px 0}.price{color:#0A7A4A;font-weight:900}
+.tabs{display:flex;gap:8px;margin:10px 0}.tabs button{padding:11px;font-size:13px}.tabs .on{background:#0A3D2A;color:#fff}
 </style>
 </head>
 <body>
-<div id="toast" style="display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99999;background:#FFC107;color:#000;padding:12px 16px;border-radius:12px;font-weight:800;font-size:14px;max-width:90%;text-align:center;box-shadow:0 8px 30px #00000088"></div>
+<div id="toast" style="display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99999;background:#FFC107;color:#000;padding:12px 16px;border-radius:12px;font-weight:800;font-size:14px;max-width:90%;text-align:center"></div>
 <div class="wrap">
-<div class="topbar">
-<button class="menuBtn" onclick="toggleFolder()">☰</button>
-<div class="brand">iLIVE <span>MARKET</span></div>
-<div style="width:48px"></div>
-</div>
-<div id="folder" class="folder">
-<h4>📁 MENU — Settings</h4>
-<button onclick="toggleMode();toggleFolder()">🌙 / ☀️ Dark / Light</button>
-<button onclick="toggleEasy();toggleFolder()">👴 EASY MODE: <span id="easyLabel">OFF</span></button>
-<button>🌐 English • Auto</button>
-<button class="close" onclick="toggleFolder()">Close Menu ✕</button>
-</div>
-<div id="welcomeBox">
-<div class="hero">
-<div class="logo">iL</div>
-<h1>iLIVE MARKET</h1>
-<p class="sub">Organized Nigerian LIVE Market</p>
-<p class="promise">No One Is Invisible.</p>
-<p class="caption">Real Work. Real People. Real Pay.<br>Every Skill Counts.</p>
-<div class="crowd">👨🏾‍⚕️ 👩🏾‍⚕️ 👨🏾‍🔧 👩🏾‍🍳 👨🏾‍🌾 👩🏾‍💼 👨🏾‍🏭 👩🏾‍🎨</div>
-<div class="crowdLabel">DOCTOR • NURSE • PLUMBER • CHEF • FARMER • TAILOR • WELDER • DRIVER</div>
-<div class="boxes">
-<div class="box">🔍 Find Work<small>Jobs near you, verified</small></div>
-<div class="box">📝 Post Work<small>Hire trusted workers</small></div>
-<div class="box">🛡️ Prove Trust<small>ID + Selfie verified</small></div>
+<div class="topbar"><button class="menuBtn" onclick="toggleFolder()">☰</button><div class="brand">iLIVE <span>MARKET</span></div><div style="width:48px"></div></div>
+<div id="folder" class="folder"><h4>📁 MENU — Settings</h4><button onclick="toggleMode();toggleFolder()">🌙 / ☀️ Dark / Light</button><button onclick="toggleEasy();toggleFolder()">👴 EASY MODE: <span id="easyLabel">OFF</span></button><button>🌐 English • Auto</button><button onclick="doLogout()">🚪 Logout</button><button class="close" onclick="toggleFolder()">Close Menu ✕</button></div>
+<div id="welcomeBox"><div class="hero"><div class="logo">iL</div><h1>iLIVE MARKET</h1><p class="sub">Organized Nigerian LIVE Market</p><p class="promise">No One Is Invisible.</p><p class="caption">Real Work. Real People. Real Pay.<br>Every Skill Counts.</p><div class="crowd">👨🏾‍⚕️ 👩🏾‍⚕️ 👨🏾‍🔧 👩🏾‍🍳 👨🏾‍🌾 👩🏾‍💼 👨🏾‍🏭 👩🏾‍🎨</div><div class="crowdLabel">DOCTOR • NURSE • PLUMBER • CHEF • FARMER • TAILOR • WELDER • DRIVER</div><div class="boxes"><div class="box">🔍 Find Work<small>Jobs near you, verified</small></div><div class="box">📝 Post Work<small>Hire trusted workers</small></div><div class="box">🛡️ Prove Trust<small>ID + Selfie verified</small></div></div></div><button class="btnGold" onclick="goGetStarted()">Get Started →</button><button class="btnWhite" onclick="goLogin()">I Have Account — Login</button><p class="small">By continuing you agree to NDPC Terms.<br>We never sell your data.</p></div>
+<div id="ndpcBox" class="page hidden"><h3>🛡️ NDPC Consent — Must Agree To Continue</h3><p class="small">We collect your phone, name, and ID photo to verify you. We never sell your data. We protect your data under NDPC. Tap [I Agree] to continue.</p><button class="btnGold" onclick="agreeNDPC()">I Agree — Continue</button><button class="btnWhite" onclick="declineNDPC()" style="color:#111;border:2px solid #E53935">Decline — Cannot Continue</button><div id="ndpcMsg" class="small"></div></div>
+<!-- === PHASE 2 BELOW === --><div id="signupBox" class="page hidden"><h3>📝 Create Account — Verified Only</h3><p class="small">All fields required. ID + Live Selfie must match. Admin will approve you.</p><label class="lbl">Phone Number * +234</label><input id="suPhone" placeholder="e.g. 08031234567" type="tel"><label class="lbl">Surname * As on ID</label><input id="suSurname" placeholder="Surname e.g. Okwara"><label class="lbl">First Name * As on ID</label><input id="suFirst" placeholder="First Name e.g. Wonder"><label class="lbl">Middle Name (Optional)</label><input id="suMiddle" placeholder="Middle Name or leave empty"><label class="lbl">Password * Min 6 characters</label><div style="position:relative"><input id="suPass" placeholder="Create Password" type="password" style="padding-right:44px"><span onclick="togglePass('suPass')" style="position:absolute;right:12px;top:18px;cursor:pointer">👁️</span></div><label class="lbl">Confirm Password * Must match</label><div style="position:relative"><input id="suPass2" placeholder="Type Password Again" type="password" style="padding-right:44px"><span onclick="togglePass('suPass2')" style="position:absolute;right:12px;top:18px;cursor:pointer">👁️</span></div><label class="lbl">Email (Optional)</label><input id="suEmail" placeholder="Email or leave empty"><button class="btnWhite" onclick="skipEmail()" style="padding:12px;font-size:13px;color:#111">SKIP Email — Continue Without Email</button><label class="lbl">State *</label><select id="suState"><option value="">Select State</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option><option>FCT - Abuja</option></select><label class="lbl">LGA * Type your LGA</label><input id="suLga" placeholder="e.g. Ohafia, Ikeja, Wuse 2"><label class="lbl">ID Type *</label><select id="suIdType"><option value="">Select ID Type</option><option>NIN Slip</option><option>Voter Card</option><option>Passport</option><option>Driver Licence</option></select><label class="lbl">Upload ID Front Photo *</label><label class="uploadBtn" for="suIdFile"><span>🪪</span> Upload ID Photo — Tap to Choose</label><input id="suIdFile" type="file" accept="image/*" onchange="previewID(this)" style="display:none"><div id="idFileName" class="fileName">✅ ID Photo Selected</div><img id="idPreview" class="preview"><label class="lbl">Live Selfie Holding ID * Opens Camera Only</label><label class="uploadBtn" for="suSelfieFile" style="background:#FFC107;color:#000"><span>📷</span> Take Live Selfie Now — Camera</label><input id="suSelfieFile" type="file" accept="image/*" capture="user" onchange="previewSelfie(this)" style="display:none"><div id="selfieFileName" class="fileName">✅ Live Selfie Taken</div><img id="selfiePreview" class="selfiePreview"><button class="btnGold" onclick="doSignup()">Create Account →</button><div id="signupMsg" class="small"></div><button class="btnWhite" onclick="backToWelcome()" style="color:#111">← Back to Welcome</button></div>
+<div id="loginBox" class="page hidden"><h3>🔐 Login</h3><p class="small">Login with Phone + Password.</p><label class="lbl">Phone Number</label><input id="loginPhone" placeholder="e.g. 08031234567" type="tel"><label class="lbl">Password</label><div style="position:relative"><input id="loginPass" placeholder="Password" type="password" style="padding-right:44px"><span onclick="togglePass('loginPass')" style="position:absolute;right:12px;top:18px;cursor:pointer">👁️</span></div><button class="btnGold" onclick="doLogin()">Login</button><div id="loginMsg" class="small"></div><button class="btnWhite" onclick="approveForTest()" style="color:#111;border-color:#0A7A4A">✅ Approve Me For Test — Demo Admin</button><button class="btnWhite" onclick="backToWelcome()" style="color:#111">← Back to Welcome</button><button class="btnWhite" onclick="showSignupFromLogin()" style="color:#111">No account? Create Account →</button></div>
+<div id="homeBox" class="page hidden">
+<div style="display:flex;justify-content:space-between;align-items:center"><div><h3 id="homeHello" style="font-size:18px">Hello 👋</h3><div class="small" id="homePassport"></div></div><span style="background:#0A7A4A;color:#fff;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800">✅ VERIFIED</span></div>
+<div class="tabs"><button id="tabFind" class="on" onclick="showTab('find')">🔍 Find Work</button><button id="tabPost" onclick="showTab('post')">📝 Post Work</button><button id="tabMine" onclick="showTab('mine')">👤 My Jobs</button></div>
+<div id="findTab"><label class="lbl">Search Work</label><input id="searchInput" placeholder="Search e.g. Plumber, Lagos, Tailor..." oninput="renderJobs()"><div><span class="chip active" onclick="setCat('All',this)">All</span><span class="chip" onclick="setCat('Plumber',this)">🔧 Plumber</span><span class="chip" onclick="setCat('Electrician',this)">⚡ Electrician</span><span class="chip" onclick="setCat('Doctor',this)">🩺 Doctor</span><span class="chip" onclick="setCat('Nurse',this)">👩🏾‍⚕️ Nurse</span><span class="chip" onclick="setCat('Tailor',this)">✂️ Tailor</span><span class="chip" onclick="setCat('Driver',this)">🚗 Driver</span><span class="chip" onclick="setCat('Chef',this)">👨🏾‍🍳 Chef</span><span class="chip" onclick="setCat('Farmer',this)">🌾 Farmer</span></div><div id="jobsList"></div></div>
+<div id="postTab" class="hidden"><label class="lbl">What Work Do You Need? *</label><input id="jobTitle" placeholder="e.g. Fix leaking pipe in Ikeja"><label class="lbl">Category *</label><select id="jobCat"><option>Plumber</option><option>Electrician</option><option>Doctor</option><option>Nurse</option><option>Tailor</option><option>Driver</option><option>Chef</option><option>Farmer</option><option>Welder</option><option>Cleaner</option><option>Other</option></select><label class="lbl">Price You Will Pay ₦ *</label><input id="jobPrice" placeholder="e.g. 15000" type="number"><label class="lbl">Location * State / LGA</label><input id="jobLoc" placeholder="e.g. Ikeja, Lagos"><label class="lbl">Details</label><textarea id="jobDesc" rows="3" placeholder="Describe the work..."></textarea><button class="btnGold" onclick="postJob()">Post Work — Go LIVE →</button><div id="postMsg" class="small"></div></div>
+<div id="mineTab" class="hidden"><div id="myJobsList"></div><div class="small">Your posted jobs appear here. Others can see them in Find Work.</div></div>
 </div>
 </div>
-<button class="btnGold" onclick="goGetStarted()">Get Started →</button>
-<button class="btnWhite" onclick="goLogin()">I Have Account — Login</button>
-<p class="small">By continuing you agree to NDPC Terms.<br>We never sell your data.</p>
-</div>
-<div id="ndpcBox" class="page hidden">
-<h3>🛡️ NDPC Consent — Must Agree To Continue</h3>
-<p class="small">We collect your phone, name, and ID photo to verify you. We never sell your data. We protect your data under NDPC. Tap [I Agree] to continue.</p>
-<button class="btnGold" onclick="agreeNDPC()">I Agree — Continue</button>
-<button class="btnWhite" onclick="declineNDPC()" style="color:#111;border:2px solid #E53935">Decline — Cannot Continue</button>
-<div id="ndpcMsg" class="small"></div>
-</div>
-<div id="signupBox" class="page hidden">
-<h3>📝 Create Account — Verified Only</h3>
-<p class="small">All fields required. ID + Live Selfie must match. Admin will approve you.</p>
-<label class="lbl">Phone Number * +234</label>
-<input id="suPhone" placeholder="e.g. 08031234567" type="tel">
-<label class="lbl">Surname * As on ID</label>
-<input id="suSurname" placeholder="Surname e.g. Okwara">
-<label class="lbl">First Name * As on ID</label>
-<input id="suFirst" placeholder="First Name e.g. Wonder">
-<label class="lbl">Middle Name (Optional)</label>
-<input id="suMiddle" placeholder="Middle Name or leave empty">
-<label class="lbl">Password * Min 6 characters</label>
-<div style="position:relative"><input id="suPass" placeholder="Create Password" type="password" style="padding-right:44px"><span onclick="togglePass('suPass')" style="position:absolute;right:12px;top:18px;cursor:pointer">👁️</span></div>
-<label class="lbl">Confirm Password * Must match</label>
-<div style="position:relative"><input id="suPass2" placeholder="Type Password Again" type="password" style="padding-right:44px"><span onclick="togglePass('suPass2')" style="position:absolute;right:12px;top:18px;cursor:pointer">👁️</span></div>
-<label class="lbl">Email (Optional)</label>
-<input id="suEmail" placeholder="Email or leave empty">
-<button class="btnWhite" onclick="skipEmail()" style="padding:12px;font-size:13px;color:#111">SKIP Email — Continue Without Email</button>
-<label class="lbl">State *</label>
-<select id="suState"><option value="">Select State</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option><option>FCT - Abuja</option></select>
-<label class="lbl">LGA * Type your LGA</label>
-<input id="suLga" placeholder="e.g. Ohafia, Ikeja, Wuse 2">
-<label class="lbl">ID Type *</label>
-<select id="suIdType"><option value="">Select ID Type</option><option>NIN Slip</option><option>Voter Card</option><option>Passport</option><option>Driver Licence</option></select>
-<label class="lbl">Upload ID Front Photo *</label>
-<label class="uploadBtn" for="suIdFile"><span>🪪</span> Upload ID Photo — Tap to Choose</label>
-<input id="suIdFile" type="file" accept="image/*" onchange="previewID(this)" style="display:none">
-<div id="idFileName" class="fileName">✅ ID Photo Selected</div>
-<img id="idPreview" class="preview">
-<label class="lbl">Live Selfie Holding ID * Opens Camera Only</label>
-<label class="uploadBtn" for="suSelfieFile" style="background:#FFC107;color:#000"><span>📷</span> Take Live Selfie Now — Camera</label>
-<input id="suSelfieFile" type="file" accept="image/*" capture="user" onchange="previewSelfie(this)" style="display:none">
-<div id="selfieFileName" class="fileName">✅ Live Selfie Taken</div>
-<img id="selfiePreview" class="selfiePreview">
-<button class="btnGold" onclick="doSignup()">Create Account →</button>
-<div id="signupMsg" class="small"></div>
-<button class="btnWhite" onclick="backToWelcome()" style="color:#111">← Back to Welcome</button>
-</div>
-<div id="loginBox" class="page hidden">
-<h3>🔐 Login</h3>
-<p class="small">Login with Phone + Password.</p>
-<label class="lbl">Phone Number</label>
-<input id="loginPhone" placeholder="e.g. 08031234567" type="tel">
-<label class="lbl">Password</label>
-<div style="position:relative"><input id="loginPass" placeholder="Password" type="password" style="padding-right:44px"><span onclick="togglePass('loginPass')" style="position:absolute;right:12px;top:18px;cursor:pointer">👁️</span></div>
-<button class="btnGold" onclick="doLogin()">Login</button>
-<div id="loginMsg" class="small"></div>
-<button class="btnWhite" onclick="backToWelcome()" style="color:#111">← Back to Welcome</button>
-<button class="btnWhite" onclick="showSignupFromLogin()" style="color:#111">No account? Create Account →</button>
-</div>
-</div>
-<script>
+<!-- === PHASE 3 BELOW === --><script>
+let currentUser=null,currentCat='All';
 function getK(k,d){try{let v=localStorage.getItem(k);return v?JSON.parse(v):(d||[]);}catch(e){return d||[];}}
 function setK(k,v){localStorage.setItem(k,JSON.stringify(v));}
 function lifeLog(who,what,where,how){let a=getK('ILIVE_LIFE_RECORD',[]);a.unshift({when:new Date().toLocaleString(),who:who,what:what,where:where,how:how});setK('ILIVE_LIFE_RECORD',a.slice(0,500));}
@@ -155,57 +63,28 @@ function toggleMode(){document.body.classList.toggle('light');localStorage.setIt
 if(localStorage.getItem('ILIVE_MODE')==='light') document.body.classList.add('light');
 function toggleEasy(){let el=document.getElementById('easyLabel');let on=el.textContent==='OFF';el.textContent=on?'ON':'OFF';document.body.style.fontSize=on?'18px':'16px';if(on) showMsg('EASY MODE ON: Large text, Simple English.');}
 function togglePass(id){let e=document.getElementById(id);e.type=e.type==='password'?'text':'password';}
-function hideAll(){['welcomeBox','ndpcBox','signupBox','loginBox'].forEach(id=>{let e=document.getElementById(id);if(e) e.classList.add('hidden');});document.getElementById('folder').style.display='none';}
+function hideAll(){['welcomeBox','ndpcBox','signupBox','loginBox','homeBox'].forEach(id=>{let e=document.getElementById(id);if(e) e.classList.add('hidden');});document.getElementById('folder').style.display='none';}
 function goGetStarted(){hideAll();document.getElementById('ndpcBox').classList.remove('hidden');lifeLog('Visitor','Tapped Get Started','Welcome','Button');}
 function goLogin(){hideAll();document.getElementById('loginBox').classList.remove('hidden');}
 function backToWelcome(){hideAll();document.getElementById('welcomeBox').classList.remove('hidden');}
-function agreeNDPC(){hideAll();document.getElementById('signupBox').classList.remove('hidden');lifeLog('New User','Agreed NDPC Consent','Signup','Button I Agree');}
+function agreeNDPC(){hideAll();document.getElementById('signupBox').classList.remove('hidden');}
 function declineNDPC(){document.getElementById('ndpcMsg').innerHTML='<b style="color:#E53935">You declined. You cannot continue without NDPC consent.</b>';}
 function showSignupFromLogin(){hideAll();document.getElementById('ndpcBox').classList.remove('hidden');}
 function skipEmail(){document.getElementById('suEmail').value='';showMsg('Email skipped. Account will still work.');}
 let idImage='',selfieImage='';
-function previewID(input){let f=input.files[0];if(!f) return;let r=new FileReader();r.onload=e=>{idImage=e.target.result;let img=document.getElementById('idPreview');img.src=idImage;img.style.display='block';document.getElementById('idFileName').style.display='block';};r.readAsDataURL(f);}
-function previewSelfie(input){let f=input.files[0];if(!f) return;let r=new FileReader();r.onload=e=>{selfieImage=e.target.result;let img=document.getElementById('selfiePreview');img.src=selfieImage;img.style.display='block';document.getElementById('selfieFileName').style.display='block';};r.readAsDataURL(f);}
-function doSignup(){
-let phone=document.getElementById('suPhone').value.trim();
-let surname=document.getElementById('suSurname').value.trim();
-let first=document.getElementById('suFirst').value.trim();
-let middle=document.getElementById('suMiddle').value.trim();
-let name=(surname+' '+first+' '+middle).trim();
-let pass=document.getElementById('suPass').value.trim();
-let pass2=document.getElementById('suPass2').value.trim();
-let email=document.getElementById('suEmail').value.trim();
-let state=document.getElementById('suState').value;
-let lga=document.getElementById('suLga').value.trim();
-let idType=document.getElementById('suIdType').value;
-if(!phone||!surname||!first||!pass||!pass2||!state||!lga||!idType){showMsg('Fill ALL required fields: Phone, Surname, First Name, Password, Confirm, State, LGA, ID Type');return;}
-if(pass.length<6){showMsg('Password min 6 characters');return;}
-if(pass!==pass2){showMsg('Passwords do not match. Type same password twice.');return;}
-if(!idImage||!selfieImage){showMsg('Upload ID Photo + Take Live Selfie — Both required');return;}
-let users=getK('ILIVE_USERS',[]);
-if(users.find(u=>u.phone===phone)){showMsg('Phone already registered. Login instead.');return;}
-let passport='ILIVE-NG-'+String(Math.floor(100000+Math.random()*900000));
-let user={phone:phone,surname:surname,first:first,middle:middle,name:name,pass:pass,email:email,state:state,lga:lga,idType:idType,idImage:idImage,selfieImage:selfieImage,passport:passport,status:'PENDING',trust:100,created:new Date().toLocaleString()};
-users.push(user);setK('ILIVE_USERS',users);
-let verifs=getK('ILIVE_VERIFS',[]);
-verifs.push({phone:phone,fullName:name,surname:surname,first:first,idType:idType,idImage:idImage,selfieImage:selfieImage,when:new Date().toLocaleString(),status:'PENDING'});
-setK('ILIVE_VERIFS',verifs);
-lifeLog(name,'Created Account + Submitted ID + Selfie — Passport '+passport,'Signup','Create Account Button');
-document.getElementById('signupMsg').innerHTML='<b style="color:#0A7A4A">✅ Account Created! Status: Waiting — Admin will check in 24hrs. Your Passport: '+passport+'</b>';
-setTimeout(()=>{hideAll();document.getElementById('loginBox').classList.remove('hidden');},1200);
-}
-function doLogin(){
-let phone=document.getElementById('loginPhone').value.trim();
-let pass=document.getElementById('loginPass').value.trim();
-if(!phone||!pass){document.getElementById('loginMsg').innerHTML='<b style="color:#B77900">⚠️ Enter Phone + Password</b>';return;}
-let users=getK('ILIVE_USERS',[]);
-let u=users.find(x=>x.phone===phone&&x.pass===pass);
-if(!u){document.getElementById('loginMsg').innerHTML='<b style="color:#E53935">Wrong Phone / Password.</b>';return;}
-if(u.status==='PENDING'){document.getElementById('loginMsg').innerHTML='<b style="color:#B77900">⏳ Waiting — Admin will check your ID + Selfie in 24hrs.</b>';lifeLog(u.name,'Tried Login — Still PENDING','Login','Login Button');return;}
-if(u.status==='REJECTED'){document.getElementById('loginMsg').innerHTML='<b style="color:#E53935">❌ Rejected. Upload Again / Request New Selfie.</b>';return;}
-lifeLog(u.name,'Logged In — Status APPROVED','Login','Login Button');
-document.getElementById('loginMsg').innerHTML='<b style="color:#0A7A4A">✅ Welcome '+u.name+'! Login Success. Passport: '+u.passport+' — Next: Live Market Home coming in Page 2.</b>';
-}
+function previewID(input){let f=input.files[0];if(!f) return;let r=new FileReader();r.onload=e=>{idImage=e.target.result;document.getElementById('idPreview').src=idImage;document.getElementById('idPreview').style.display='block';document.getElementById('idFileName').style.display='block';};r.readAsDataURL(f);}
+function previewSelfie(input){let f=input.files[0];if(!f) return;let r=new FileReader();r.onload=e=>{selfieImage=e.target.result;document.getElementById('selfiePreview').src=selfieImage;document.getElementById('selfiePreview').style.display='block';document.getElementById('selfieFileName').style.display='block';};r.readAsDataURL(f);}
+function doSignup(){let phone=document.getElementById('suPhone').value.trim();let surname=document.getElementById('suSurname').value.trim();let first=document.getElementById('suFirst').value.trim();let middle=document.getElementById('suMiddle').value.trim();let name=(surname+' '+first+' '+middle).trim();let pass=document.getElementById('suPass').value.trim();let pass2=document.getElementById('suPass2').value.trim();let email=document.getElementById('suEmail').value.trim();let state=document.getElementById('suState').value;let lga=document.getElementById('suLga').value.trim();let idType=document.getElementById('suIdType').value;if(!phone||!surname||!first||!pass||!pass2||!state||!lga||!idType){showMsg('Fill ALL required fields');return;}if(pass.length<6){showMsg('Password min 6 characters');return;}if(pass!==pass2){showMsg('Passwords do not match');return;}if(!idImage||!selfieImage){showMsg('Upload ID Photo + Take Live Selfie — Both required');return;}let users=getK('ILIVE_USERS',[]);if(users.find(u=>u.phone===phone)){showMsg('Phone already registered. Login instead.');return;}let passport='ILIVE-NG-'+String(Math.floor(100000+Math.random()*900000));let user={phone:phone,surname:surname,first:first,middle:middle,name:name,pass:pass,email:email,state:state,lga:lga,idType:idType,idImage:idImage,selfieImage:selfieImage,passport:passport,status:'PENDING',trust:100,created:new Date().toLocaleString()};users.push(user);setK('ILIVE_USERS',users);lifeLog(name,'Created Account — Passport '+passport,'Signup','Create Account');document.getElementById('signupMsg').innerHTML='<b style="color:#0A7A4A">✅ Account Created! Status: Waiting — Admin will check in 24hrs. Passport: '+passport+'</b>';setTimeout(()=>{hideAll();document.getElementById('loginBox').classList.remove('hidden');},1200);}
+function doLogin(){let phone=document.getElementById('loginPhone').value.trim();let pass=document.getElementById('loginPass').value.trim();if(!phone||!pass){document.getElementById('loginMsg').innerHTML='<b style="color:#B77900">⚠️ Enter Phone + Password</b>';return;}let users=getK('ILIVE_USERS',[]);let u=users.find(x=>x.phone===phone&&x.pass===pass);if(!u){document.getElementById('loginMsg').innerHTML='<b style="color:#E53935">Wrong Phone / Password.</b>';return;}if(u.status==='PENDING'){document.getElementById('loginMsg').innerHTML='<b style="color:#B77900">⏳ Waiting — Admin will check in 24hrs. Tap Approve Me For Test below to open Home now.</b>';return;}if(u.status==='REJECTED'){document.getElementById('loginMsg').innerHTML='<b style="color:#E53935">❌ Rejected.</b>';return;}openHome(u);}
+function approveForTest(){let phone=document.getElementById('loginPhone').value.trim();let pass=document.getElementById('loginPass').value.trim();let users=getK('ILIVE_USERS',[]);let u=users.find(x=>x.phone===phone&&x.pass===pass);if(!u){showMsg('Enter Phone + Password first, then Approve');return;}u.status='APPROVED';setK('ILIVE_USERS',users);showMsg('Approved for test — Opening Home');openHome(u);}
+function openHome(u){currentUser=u;hideAll();document.getElementById('homeBox').classList.remove('hidden');document.getElementById('homeHello').textContent='Hello, '+u.first+' 👋';document.getElementById('homePassport').textContent=u.name+' • '+u.passport+' • '+u.state+' • '+u.lga;seedJobs();renderJobs();renderMyJobs();lifeLog(u.name,'Opened Live Market Home','Home','Login');}
+function doLogout(){currentUser=null;hideAll();document.getElementById('welcomeBox').classList.remove('hidden');showMsg('Logged out');}
+function showTab(t){['findTab','postTab','mineTab'].forEach(id=>document.getElementById(id).classList.add('hidden'));['tabFind','tabPost','tabMine'].forEach(id=>document.getElementById(id).classList.remove('on'));if(t==='find'){document.getElementById('findTab').classList.remove('hidden');document.getElementById('tabFind').classList.add('on');}if(t==='post'){document.getElementById('postTab').classList.remove('hidden');document.getElementById('tabPost').classList.add('on');}if(t==='mine'){document.getElementById('mineTab').classList.remove('hidden');document.getElementById('tabMine').classList.add('on');renderMyJobs();}}
+function setCat(c,el){currentCat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderJobs();}
+function seedJobs(){let j=getK('ILIVE_JOBS',null);if(j&&j.length) return;let demo=[{title:'Fix leaking pipe in Ikeja',cat:'Plumber',price:15000,loc:'Ikeja, Lagos',by:'Ade • Verified',when:'2 hrs ago'},{title:'Install 3 ceiling fans',cat:'Electrician',price:20000,loc:'Lekki, Lagos',by:'Chidi • Verified',when:'4 hrs ago'},{title:'Home nurse for elderly - 1 week',cat:'Nurse',price:45000,loc:'Wuse 2, Abuja',by:'Mrs. Bello • Verified',when:'1 hr ago'},{title:'Sew 2 Ankara dresses',cat:'Tailor',price:25000,loc:'Enugu',by:'Ngozi • Verified',when:'3 hrs ago'},{title:'Driver needed - Airport pickup',cat:'Driver',price:12000,loc:'Ikeja, Lagos',by:'Mr. Okafor • Verified',when:'30 mins ago'},{title:'Cook for party - 50 guests',cat:'Chef',price:35000,loc:'Port Harcourt',by:'Mama T • Verified',when:'5 hrs ago'}];setK('ILIVE_JOBS',demo);}
+function renderJobs(){let q=(document.getElementById('searchInput').value||'').toLowerCase();let jobs=getK('ILIVE_JOBS',[]);let list=document.getElementById('jobsList');let f=jobs.filter(j=>(currentCat==='All'||j.cat===currentCat)&&((j.title+' '+j.cat+' '+j.loc).toLowerCase().includes(q)));if(!f.length){list.innerHTML='<p class="small">No jobs for this filter yet. Be first to Post Work.</p>';return;}list.innerHTML=f.map(j=>'<div class="job"><b>'+j.title+'</b><div class="meta">'+j.cat+' • '+j.loc+' • '+j.when+' • '+j.by+'</div><div class="price">₦'+Number(j.price).toLocaleString()+'</div><button class="btnGold" style="padding:10px;font-size:13px" onclick="showMsg(\'Request sent — They will call you\')">Request This Worker →</button></div>').join('');}
+function postJob(){if(!currentUser){showMsg('Login first');return;}let t=document.getElementById('jobTitle').value.trim();let c=document.getElementById('jobCat').value;let p=document.getElementById('jobPrice').value.trim();let l=document.getElementById('jobLoc').value.trim();let d=document.getElementById('jobDesc').value.trim();if(!t||!p||!l){showMsg('Fill Title, Price, Location');return;}let jobs=getK('ILIVE_JOBS',[]);jobs.unshift({title:t,cat:c,price:Number(p),loc:l,by:currentUser.name+' • Verified',when:'Just now',owner:currentUser.phone,desc:d});setK('ILIVE_JOBS',jobs);document.getElementById('postMsg').innerHTML='<b style="color:#0A7A4A">✅ Posted! Your job is LIVE in Find Work now.</b>';lifeLog(currentUser.name,'Posted Job: '+t,'Home Post Work','Post Button');['jobTitle','jobPrice','jobLoc','jobDesc'].forEach(id=>document.getElementById(id).value='');renderJobs();showTab('find');}
+function renderMyJobs(){if(!currentUser) return;let jobs=getK('ILIVE_JOBS',[]).filter(j=>j.owner===currentUser.phone);let el=document.getElementById('myJobsList');if(!jobs.length){el.innerHTML='<p class="small">You have not posted any job yet. Tap Post Work to post your first job.</p>';return;}el.innerHTML=jobs.map(j=>'<div class="job"><b>'+j.title+'</b><div class="meta">'+j.cat+' • '+j.loc+' • '+j.when+'</div><div class="price">₦'+Number(j.price).toLocaleString()+' • LIVE</div></div>').join('');}
 </script>
 </body>
-  </html>
+</html>
