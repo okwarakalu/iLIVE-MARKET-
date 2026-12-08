@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iLIVE MARKET - Welcome</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#121212;--card:#1E1E1E;--header:#0A3D2A;--gold:#FFC107;--text:#fff;--muted:#aaa}
+body.light{--bg:#F7F7F5;--card:#FFFFFF;--text:#111;--muted:#666}
+body{margin:0;font-family:Arial;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+.wrap{flex:1;padding:20px;max-width:480px;margin:0 auto;width:100%;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.logo{width:90px;height:90px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;margin:0 auto;box-shadow:0 0 0 6px #0A3D2A,0 0 30px #FFC10755}
+h1{margin:14px 0 2px;font-size:28px;letter-spacing:1px}
+.sub{color:#FFC107;font-size:13px;margin:0}
+.promise{margin:16px 0 6px;font-size:16px;font-weight:700}
+.benefits{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.benefit{background:var(--card);border:1px solid #FFC10755;padding:10px 8px;border-radius:12px;font-size:12px;flex:1}
+button{width:100%;padding:15px;border:0;border-radius:12px;font-weight:800;font-size:16px;margin:6px 0;cursor:pointer}
+.btnGold{background:#FFC107;color:#000}
+.btnWhite{background:transparent;color:var(--text);border:2px solid #FFC107}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+.row{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px}
+.toggle{background:var(--card);border:1px solid #FFC10755;color:var(--text);padding:8px 14px;border-radius:20px;font-size:12px;width:auto}
+select{background:var(--card);color:var(--text);border:1px solid #FFC10755;padding:8px;border-radius:10px}
+.card{background:var(--card);padding:16px;border-radius:16px;border:1px solid #FFC10722;margin:10px 0;text-align:left}
+input{width:100%;padding:12px;border-radius:10px;margin:6px 0;border:1px solid #ddd;color:#000}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="welcomeBox">
+<div class="logo">iL</div>
+<h1>iLIVE MARKET</h1>
+<p class="sub">Organized Nigerian LIVE Market</p>
+<p class="promise">No One Is Invisible.</p>
+<p class="small">Real Work • Real Trust • Real Pay</p>
+<div class="benefits">
+<div class="benefit">🔍<br>Find Real Work</div>
+<div class="benefit">🛡️<br>Prove Trust</div>
+<div class="benefit">🔑<br>Earn Keys</div>
+</div>
+<button class="btnGold" onclick="goGetStarted()">Get Started →</button>
+<button class="btnWhite" onclick="goLogin()">I Have Account — Login</button>
+<p class="small">By continuing you agree to NDPC Terms.<br>We never sell your data.</p>
+<div class="row">
+<button class="toggle" onclick="toggleMode()">🌙 / ☀️ Dark / Light</button>
+<select id="langSel" onchange="changeLang(this.value)"><option>English</option><option>Hausa</option><option>Yoruba</option><option>Igbo</option><option>Pidgin</option><option>French</option></select>
+</div>
+<button class="toggle" onclick="toggleEasy()">👴 EASY MODE: <span id="easyLabel">OFF</span></button>
+</div>
+<!-- === PART 2 BELOW === -->
