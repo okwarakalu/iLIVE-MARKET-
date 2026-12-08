@@ -7,30 +7,30 @@
 <style>
 *{box-sizing:border-box}
 :root{--bg:#0B0B0C;--card:#FFFFFF;--gold:#FFC107;--green:#0A3D2A;--text:#111}
-body{margin:0;font-family:Arial,system-ui;background:linear-gradient(180deg,#111111 0%,#0B0B0C 55%,#0B0B0C 100%);color:#fff;min-height:100vh;min-height:100svh}
+body{margin:0;font-family:Arial,system-ui;background:linear-gradient(180deg,#111111 0%,#0B0B0C 55%,#0B0B0C 100%);color:#fff;height:100dvh;overflow:hidden}
 body.light{background:linear-gradient(180deg,#FFFFFF 0%,#F6F6F2 100%);color:#111}
-.wrap{width:100%;min-height:100vh;min-height:100svh;padding:18px 16px 26px;display:flex;flex-direction:column}
+.wrap{width:100%;height:100dvh;overflow:hidden;padding:14px 16px 10px;display:flex;flex-direction:column}
 .topbar{display:flex;justify-content:space-between;align-items:center}
 .menuBtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:22px;width:48px;height:48px;border-radius:12px;cursor:pointer}
 body.light .menuBtn{background:#fff;border-color:#E5E5E5;color:#111}
 .brand{font-weight:900;letter-spacing:1px;font-size:15px}
 .brand span{color:#FFC107}
-.folder{position:fixed;top:70px;left:16px;z-index:9999;background:#1A1A1A;border:1px solid #FFC10755;border-radius:16px;padding:14px;width:230px;display:none;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.folder{position:fixed;top:64px;left:12px;z-index:9999;background:#1A1A1A;border:1px solid #FFC10755;border-radius:12px;padding:10px;width:172px;display:none;box-shadow:0 10px 24px rgba(0,0,0,.45)}
 body.light .folder{background:#fff}
-.folder h4{margin:0 0 10px;color:#FFC107;font-size:13px}
-.folder button{width:100%;padding:12px;border-radius:10px;border:1px solid #E5E5E5;background:#F7F7F7;color:#111;font-weight:700;font-size:13px;margin:5px 0;cursor:pointer}
-.folder .close{ background:#FFC107;color:#000;border:0}
-.hero{text-align:center;padding:18px 4px 10px}
-.logo{width:86px;height:86px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;margin:0 auto;box-shadow:0 0 0 6px rgba(255,255,255,.15),0 16px 36px rgba(0,0,0,.4)}
-h1{margin:14px 0 4px;font-size:30px;letter-spacing:1px}
+.folder h4{margin:0 0 8px;color:#FFC107;font-size:11px}
+.folder button{width:100%;padding:9px 8px;border-radius:9px;border:1px solid #E5E5E5;background:#F7F7F7;color:#111;font-weight:700;font-size:11px;margin:4px 0;cursor:pointer}
+.folder .close{background:#FFC107;color:#000;border:0}
+.hero{text-align:center;padding:10px 4px 6px}
+.logo{width:68px;height:68px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;margin:0 auto;box-shadow:0 0 0 6px rgba(255,255,255,.15),0 16px 36px rgba(0,0,0,.4)}
+h1{margin:8px 0 2px;font-size:26px;letter-spacing:1px}
 .sub{color:#FFC107;font-size:13px;margin:0;font-weight:700}
-.promise{margin:14px 0 4px;font-size:19px;font-weight:800}
-.caption{font-size:14px;color:#D1D1D1;line-height:1.6}
+.promise{margin:8px 0 2px;font-size:17px;font-weight:800}
+.caption{font-size:14px;color:#D1D1D1;line-height:1.5}
 body.light .caption{color:#555}
-.crowd{font-size:34px;line-height:1.2;margin:14px 0 6px;letter-spacing:2px}
+.crowd{font-size:28px;line-height:1.2;margin:8px 0 4px;letter-spacing:2px}
 .crowdLabel{font-size:11px;color:#FFC107;font-weight:800;letter-spacing:1px}
-.boxes{display:flex;gap:10px;margin:18px 0}
-.box{flex:1;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:16px;padding:14px 8px;font-size:12.5px;font-weight:800;line-height:1.4}
+.boxes{display:flex;gap:10px;margin:12px 0}
+.box{flex:1;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:16px;padding:10px 6px;font-size:12.5px;font-weight:800;line-height:1.4}
 body.light .box{background:#fff;border-color:#EDEDED;color:#111;box-shadow:0 6px 20px rgba(0,0,0,.06)}
 .box small{display:block;font-weight:400;color:#CFCFCF;margin-top:4px;font-size:11px}
 body.light .box small{color:#666}
@@ -40,7 +40,7 @@ button{width:100%;padding:16px;border:0;border-radius:14px;font-weight:800;font-
 body.light .btnWhite{color:#111}
 .small{font-size:12.5px;color:#AAA;line-height:1.6;text-align:center}
 body.light .small{color:#666}
-.page{background:var(--card);border-radius:22px 22px 0 0;padding:20px 18px 26px;margin:10px -4px -26px;flex:1;color:#111;box-shadow:0 -12px 40px rgba(0,0,0,.25)}
+.page{background:var(--card);border-radius:22px 22px 0 0;padding:20px 18px 26px;margin:10px -4px -10px;flex:1;color:#111;box-shadow:0 -12px 40px rgba(0,0,0,.25);overflow-y:auto}
 .page h3{margin:0;font-size:20px;color:#0A3D2A}
 .page .small{color:#666;text-align:left}
 input,select{width:100%;padding:14px;border-radius:12px;margin:6px 0;border:1.5px solid #E6E6E6;background:#F8F8F8;color:#111;font-size:15px;outline:none}
@@ -63,12 +63,11 @@ input:focus,select:focus{border-color:#FFC107;background:#fff}
 </div>
 <div id="folder" class="folder">
 <h4>📁 MENU — Settings</h4>
-<button onclick="toggleMode();toggleFolder()">🌙 / ☀️ Dark / Light — Tap to Switch</button>
+<button onclick="toggleMode();toggleFolder()">🌙 / ☀️ Dark / Light</button>
 <button onclick="toggleEasy();toggleFolder()">👴 EASY MODE: <span id="easyLabel">OFF</span></button>
 <button>🌐 English • Auto</button>
 <button class="close" onclick="toggleFolder()">Close Menu ✕</button>
 </div>
-
 <div id="welcomeBox">
 <div class="hero">
 <div class="logo">iL</div>
@@ -88,7 +87,6 @@ input:focus,select:focus{border-color:#FFC107;background:#fff}
 <button class="btnWhite" onclick="goLogin()">I Have Account — Login</button>
 <p class="small">By continuing you agree to NDPC Terms.<br>We never sell your data.</p>
 </div>
-
 <div id="ndpcBox" class="page hidden">
 <h3>🛡️ NDPC Consent — Must Agree To Continue</h3>
 <p class="small">We collect your phone, name, and ID photo to verify you. We never sell your data. We protect your data under NDPC. Tap [I Agree] to continue.</p>
@@ -96,7 +94,6 @@ input:focus,select:focus{border-color:#FFC107;background:#fff}
 <button class="btnWhite" onclick="declineNDPC()" style="color:#111;border:2px solid #E53935">Decline — Cannot Continue</button>
 <div id="ndpcMsg" class="small"></div>
 </div>
-
 <div id="signupBox" class="page hidden">
 <h3>📝 Create Account — Verified Only</h3>
 <p class="small">All fields required. ID + Live Selfie must match. Admin will approve you.</p>
@@ -135,7 +132,6 @@ input:focus,select:focus{border-color:#FFC107;background:#fff}
 <div id="signupMsg" class="small"></div>
 <button class="btnWhite" onclick="backToWelcome()" style="color:#111">← Back to Welcome</button>
 </div>
-
 <div id="loginBox" class="page hidden">
 <h3>🔐 Login</h3>
 <p class="small">Login with Phone + Password.</p>
@@ -212,4 +208,4 @@ document.getElementById('loginMsg').innerHTML='<b style="color:#0A7A4A">✅ Welc
 }
 </script>
 </body>
-</html>
+  </html>
