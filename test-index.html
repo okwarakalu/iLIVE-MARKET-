@@ -2,39 +2,58 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>iLIVE MARKET - Welcome</title>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#121212;--card:#1E1E1E;--header:#0A3D2A;--gold:#FFC107;--text:#fff;--muted:#aaa}
-body.light{--bg:#F7F7F5;--card:#FFFFFF;--text:#111;--muted:#666}
-body{margin:0;font-family:Arial;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
-.wrap{flex:1;padding:20px;max-width:480px;margin:0 auto;width:100%;text-align:center;display:flex;flex-direction:column;justify-content:center}
-.logo{width:90px;height:90px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;margin:0 auto;box-shadow:0 0 0 6px #0A3D2A,0 0 30px #FFC10755}
-h1{margin:14px 0 2px;font-size:28px;letter-spacing:1px}
-.sub{color:#FFC107;font-size:13px;margin:0}
-.promise{margin:16px 0 6px;font-size:16px;font-weight:700}
-.benefits{display:flex;gap:8px;justify-content:center;margin:14px 0}
-.benefit{background:var(--card);border:1px solid #FFC10755;padding:10px 8px;border-radius:12px;font-size:12px;flex:1}
-button{width:100%;padding:15px;border:0;border-radius:12px;font-weight:800;font-size:16px;margin:6px 0;cursor:pointer}
-.btnGold{background:#FFC107;color:#000}
-.btnWhite{background:transparent;color:var(--text);border:2px solid #FFC107}
-.small{font-size:12px;color:var(--muted);line-height:1.6}
-.row{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px}
-.toggle{background:var(--card);border:1px solid #FFC10755;color:var(--text);padding:8px 14px;border-radius:20px;font-size:12px;width:auto}
-select{background:var(--card);color:var(--text);border:1px solid #FFC10755;padding:8px;border-radius:10px}
-.card{background:var(--card);padding:16px;border-radius:16px;border:1px solid #FFC10722;margin:10px 0;text-align:left}
-input,select{width:100%;padding:12px;border-radius:10px;margin:6px 0;border:1px solid #ddd;color:#000;background:#fff;font-size:15px}
-select{color:#000}
+:root{--bg:#07130D;--card:rgba(255,255,255,.98);--gold:#FFC107;--green:#0A3D2A;--green2:#0E5A3A;--text:#111;--muted:#667085}
+body{margin:0;font-family:Arial,system-ui;background:radial-gradient(900px 500px at 20% -10%, #1A7A4A 0%, transparent 55%),radial-gradient(800px 500px at 90% 0%, #FFC10733 0%, transparent 50%),linear-gradient(180deg,#0A3D2A 0%,#07130D 55%,#07130D 100%);color:var(--text);min-height:100vh;min-height:100svh}
+body.light{background:radial-gradient(900px 500px at 20% -10%, #D6F0DE 0%, transparent 55%),linear-gradient(180deg,#F6F3E6 0%,#FFFFFF 60%);color:#111}
+.wrap{width:100%;min-height:100vh;min-height:100svh;padding:22px 18px 28px;display:flex;flex-direction:column}
+.topbar{display:flex;justify-content:space-between;align-items:center;color:#fff}
+body.light .topbar{color:#111}
+.brand{font-weight:900;letter-spacing:1px}
+.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px 12px;border-radius:999px;font-size:12px}
+body.light .pill{background:#fff;border-color:#E5E5E5;color:#111}
+.hero{color:#fff;text-align:center;padding:28px 6px 18px}
+body.light .hero{color:#111}
+.logo{width:92px;height:92px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;margin:0 auto;box-shadow:0 0 0 6px rgba(255,255,255,.18),0 18px 40px rgba(0,0,0,.35)}
+h1{margin:16px 0 4px;font-size:32px;letter-spacing:1px}
+.sub{color:#FFC107;font-size:13px;margin:0;font-weight:700}
+.promise{margin:16px 0 6px;font-size:18px;font-weight:800}
+.small{font-size:12.5px;color:#CBD5CE;line-height:1.6}
+body.light .small{color:#667085}
+.benefits{display:flex;gap:10px;margin:20px 0}
+.benefit{flex:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;padding:14px 8px;border-radius:16px;font-size:12px;font-weight:700;backdrop-filter:blur(8px)}
+body.light .benefit{background:#fff;border-color:#EDEDED;color:#111;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+button{width:100%;padding:16px;border:0;border-radius:14px;font-weight:800;font-size:16px;margin:7px 0;cursor:pointer}
+.btnGold{background:#FFC107;color:#000;box-shadow:0 10px 24px rgba(255,193,7,.35)}
+.btnWhite{background:transparent;color:#fff;border:2px solid #FFC107}
+body.light .btnWhite{color:#111}
+.row{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.toggle{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;padding:10px 14px;border-radius:999px;font-size:12px;width:auto}
+body.light .toggle{background:#fff;border-color:#E5E5E5;color:#111}
+.page{background:var(--card);border-radius:22px 22px 0 0;padding:20px 18px 26px;margin:8px -4px -28px;flex:1;box-shadow:0 -12px 40px rgba(0,0,0,.25);color:#111}
+.page h3{margin:0;font-size:20px;color:#0A3D2A}
+.page .small{color:#667085}
+input,select{width:100%;padding:14px;border-radius:12px;margin:6px 0;border:1.5px solid #E6E6E6;background:#F8F8F8;color:#111;font-size:15px;outline:none}
+input:focus,select:focus{border-color:#FFC107;background:#fff}
 .hidden{display:none!important}
-.lbl{display:block;text-align:left;font-size:13px;font-weight:700;margin:12px 0 4px;color:var(--text)}
-.note{background:#2E7D3215;border:1px solid #2E7D3255;padding:10px;border-radius:10px;font-size:12px;text-align:left;color:var(--text);margin:6px 0;line-height:1.5}
+.lbl{display:block;text-align:left;font-size:13px;font-weight:800;margin:14px 0 4px;color:#111}
+.uploadBtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#0A3D2A;color:#fff;padding:14px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;margin:6px 0}
+.uploadBtn span{font-size:18px}
+.fileName{font-size:12px;color:#0A7A4A;font-weight:700;margin:4px 0 0;text-align:center;display:none}
+.preview{width:100%;max-height:200px;object-fit:cover;border-radius:14px;display:none;border:2px solid #FFC107;margin-top:8px}
+.selfiePreview{width:128px;height:128px;object-fit:cover;border-radius:50%;display:none;border:4px solid #0A7A4A;margin:10px auto}
 </style>
 </head>
 <body>
 <div id="toast" style="display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;background:#FFC107;color:#000;padding:12px 16px;border-radius:12px;font-weight:800;font-size:14px;max-width:90%;text-align:center;box-shadow:0 8px 30px #00000088"></div>
 <div class="wrap">
+<div class="topbar"><div class="brand">iLIVE MARKET</div><div class="pill">🌐 English • Auto</div></div>
+
 <div id="welcomeBox">
+<div class="hero">
 <div class="logo">iL</div>
 <h1>iLIVE MARKET</h1>
 <p class="sub">Organized Nigerian LIVE Market</p>
@@ -45,84 +64,74 @@ select{color:#000}
 <div class="benefit">🛡️<br>Prove Trust</div>
 <div class="benefit">🔑<br>Earn Keys</div>
 </div>
+</div>
 <button class="btnGold" onclick="goGetStarted()">Get Started →</button>
 <button class="btnWhite" onclick="goLogin()">I Have Account — Login</button>
-<p class="small">By continuing you agree to NDPC Terms.<br>We never sell your data.</p>
+<p class="small" style="text-align:center">By continuing you agree to NDPC Terms.<br>We never sell your data.</p>
 <div class="row">
 <button class="toggle" onclick="toggleMode()">🌙 / ☀️ Dark / Light</button>
-<span style="background:var(--card);border:1px solid #FFC10755;padding:8px 14px;border-radius:20px;font-size:12px">🌐 English • Auto</span>
-</div>
 <button class="toggle" onclick="toggleEasy()">👴 EASY MODE: <span id="easyLabel">OFF</span></button>
 </div>
+</div>
 
-<!-- NDPC CONSENT -->
-<div id="ndpcBox" class="card hidden">
-<h3 style="margin:0">🛡️ NDPC Consent — Must Agree To Continue</h3>
+<div id="ndpcBox" class="page hidden">
+<h3>🛡️ NDPC Consent — Must Agree To Continue</h3>
 <p class="small">We collect your phone, name, and ID photo to verify you. We never sell your data. We protect your data under NDPC. Tap [I Agree] to continue.</p>
 <button class="btnGold" onclick="agreeNDPC()">I Agree — Continue</button>
-<button class="btnWhite" onclick="declineNDPC()" style="color:var(--text);border:2px solid #E53935">Decline — Cannot Continue</button>
+<button class="btnWhite" onclick="declineNDPC()" style="color:#111;border:2px solid #E53935">Decline — Cannot Continue</button>
 <div id="ndpcMsg" class="small"></div>
 </div>
 
-<!-- SIGNUP -->
-<div id="signupBox" class="card hidden">
-<h3 style="margin:0">📝 Create Account — Verified Only</h3>
+<div id="signupBox" class="page hidden">
+<h3>📝 Create Account — Verified Only</h3>
 <p class="small">All fields required. ID + Live Selfie must match. Admin will approve you. You get <b>10 Free Keys</b> on signup.</p>
-
 <label class="lbl">Phone Number * +234</label>
 <input id="suPhone" placeholder="e.g. 08031234567" type="tel">
-<div class="note">✅ No OTP — Free. We verify you with ID + Live Selfie. No SMS cost to platform.</div>
-
 <label class="lbl">Surname * As on ID</label>
 <input id="suSurname" placeholder="Surname e.g. Okwara">
 <label class="lbl">First Name * As on ID</label>
 <input id="suFirst" placeholder="First Name e.g. Wonder">
 <label class="lbl">Middle Name (Optional)</label>
 <input id="suMiddle" placeholder="Middle Name or leave empty">
-
 <label class="lbl">Password * Min 6 characters</label>
-<div style="position:relative"><input id="suPass" placeholder="Create Password" type="password" style="padding-right:44px"><span onclick="togglePass('suPass')" style="position:absolute;right:12px;top:16px;cursor:pointer">👁️</span></div>
+<div style="position:relative"><input id="suPass" placeholder="Create Password" type="password" style="padding-right:44px"><span onclick="togglePass('suPass')" style="position:absolute;right:12px;top:18px;cursor:pointer">👁️</span></div>
 <label class="lbl">Confirm Password * Must match</label>
-<div style="position:relative"><input id="suPass2" placeholder="Type Password Again" type="password" style="padding-right:44px"><span onclick="togglePass('suPass2')" style="position:absolute;right:12px;top:16px;cursor:pointer">👁️</span></div>
-
+<div style="position:relative"><input id="suPass2" placeholder="Type Password Again" type="password" style="padding-right:44px"><span onclick="togglePass('suPass2')" style="position:absolute;right:12px;top:18px;cursor:pointer">👁️</span></div>
 <label class="lbl">Email (Optional)</label>
 <input id="suEmail" placeholder="Email or leave empty">
-<button class="btnWhite" onclick="skipEmail()" style="padding:10px;font-size:13px;color:var(--text)">SKIP Email — Continue Without Email</button>
-
+<button class="btnWhite" onclick="skipEmail()" style="padding:12px;font-size:13px;color:#111">SKIP Email — Continue Without Email</button>
 <label class="lbl">State *</label>
 <select id="suState"><option value="">Select State</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option><option>FCT - Abuja</option></select>
-
 <label class="lbl">LGA * Type your LGA</label>
 <input id="suLga" placeholder="e.g. Ohafia, Ikeja, Wuse 2">
-
 <label class="lbl">ID Type *</label>
 <select id="suIdType"><option value="">Select ID Type</option><option>NIN Slip</option><option>Voter Card</option><option>Passport</option><option>Driver Licence</option></select>
-
-<label class="lbl">Upload ID Front Photo * Gallery / Camera</label>
-<input id="suIdFile" type="file" accept="image/*" onchange="previewID(this)">
-<img id="idPreview" style="width:100%;max-height:180px;object-fit:cover;border-radius:12px;display:none;border:2px solid #FFC107">
-
+<label class="lbl">Upload ID Front Photo *</label>
+<label class="uploadBtn" for="suIdFile"><span>🪪</span> Upload ID Photo — Tap to Choose</label>
+<input id="suIdFile" type="file" accept="image/*" onchange="previewID(this)" style="display:none">
+<div id="idFileName" class="fileName">✅ ID Photo Selected</div>
+<img id="idPreview" class="preview">
 <label class="lbl">Live Selfie Holding ID * Opens Camera Only</label>
-<button class="btnGold" onclick="document.getElementById('suSelfieFile').click()" style="padding:12px;font-size:14px">📷 Take Live Selfie Now — Camera</button>
+<label class="uploadBtn" for="suSelfieFile" style="background:#FFC107;color:#000"><span>📷</span> Take Live Selfie Now — Camera</label>
 <input id="suSelfieFile" type="file" accept="image/*" capture="user" onchange="previewSelfie(this)" style="display:none">
-<img id="selfiePreview" style="width:120px;height:120px;object-fit:cover;border-radius:50%;display:none;border:3px solid #2E7D32;margin:8px auto">
+<div id="selfieFileName" class="fileName">✅ Live Selfie Taken</div>
+<img id="selfiePreview" class="selfiePreview">
 <button class="btnGold" onclick="doSignup()">Create Account — Get 10 Free Keys</button>
 <div id="signupMsg" class="small"></div>
-<button class="btnWhite" onclick="backToWelcome()" style="color:var(--text)">← Back to Welcome</button>
+<button class="btnWhite" onclick="backToWelcome()" style="color:#111">← Back to Welcome</button>
 </div>
 
-<!-- LOGIN -->
-<div id="loginBox" class="card hidden">
-<h3 style="margin:0">🔐 Login</h3>
+<div id="loginBox" class="page hidden">
+<h3>🔐 Login</h3>
 <p class="small">Login with Phone + Password.</p>
 <label class="lbl">Phone Number</label>
 <input id="loginPhone" placeholder="e.g. 08031234567" type="tel">
 <label class="lbl">Password</label>
-<div style="position:relative"><input id="loginPass" placeholder="Password" type="password" style="padding-right:44px"><span onclick="togglePass('loginPass')" style="position:absolute;right:12px;top:16px;cursor:pointer">👁️</span></div>
+<div style="position:relative"><input id="loginPass" placeholder="Password" type="password" style="padding-right:44px"><span onclick="togglePass('loginPass')" style="position:absolute;right:12px;top:18px;cursor:pointer">👁️</span></div>
 <button class="btnGold" onclick="doLogin()">Login</button>
 <div id="loginMsg" class="small"></div>
-<button class="btnWhite" onclick="backToWelcome()" style="color:var(--text)">← Back to Welcome</button>
-<button class="btnWhite" onclick="showSignupFromLogin()" style="color:var(--text)">No account? Create Account →</button>
+<button class="btnWhite" onclick="backToWelcome()" style="color:#111">← Back to Welcome</button>
+<button class="btnWhite" onclick="showSignupFromLogin()" style="color:#111">No account? Create Account →</button>
 </div>
 </div>
 <script>
@@ -143,8 +152,8 @@ function declineNDPC(){document.getElementById('ndpcMsg').innerHTML='<b style="c
 function showSignupFromLogin(){hideAll();document.getElementById('ndpcBox').classList.remove('hidden');}
 function skipEmail(){document.getElementById('suEmail').value='';showMsg('Email skipped. Account will still work.');}
 let idImage='',selfieImage='';
-function previewID(input){let f=input.files[0];if(!f) return;let r=new FileReader();r.onload=e=>{idImage=e.target.result;let img=document.getElementById('idPreview');img.src=idImage;img.style.display='block';};r.readAsDataURL(f);}
-function previewSelfie(input){let f=input.files[0];if(!f) return;let r=new FileReader();r.onload=e=>{selfieImage=e.target.result;let img=document.getElementById('selfiePreview');img.src=selfieImage;img.style.display='block';};r.readAsDataURL(f);}
+function previewID(input){let f=input.files[0];if(!f) return;let r=new FileReader();r.onload=e=>{idImage=e.target.result;let img=document.getElementById('idPreview');img.src=idImage;img.style.display='block';document.getElementById('idFileName').style.display='block';};r.readAsDataURL(f);}
+function previewSelfie(input){let f=input.files[0];if(!f) return;let r=new FileReader();r.onload=e=>{selfieImage=e.target.result;let img=document.getElementById('selfiePreview');img.src=selfieImage;img.style.display='block';document.getElementById('selfieFileName').style.display='block';};r.readAsDataURL(f);}
 function doSignup(){
 let phone=document.getElementById('suPhone').value.trim();
 let surname=document.getElementById('suSurname').value.trim();
@@ -170,21 +179,21 @@ let verifs=getK('ILIVE_VERIFS',[]);
 verifs.push({phone:phone,fullName:name,surname:surname,first:first,idType:idType,idImage:idImage,selfieImage:selfieImage,when:new Date().toLocaleString(),status:'PENDING'});
 setK('ILIVE_VERIFS',verifs);
 lifeLog(name,'Created Account + Submitted ID + Selfie — Passport '+passport,'Signup','Create Account Button');
-document.getElementById('signupMsg').innerHTML='<b style="color:#2E7D32">✅ Account Created! You got 10 Free Keys. Status: Waiting — Admin will check in 24hrs. Your Passport: '+passport+'</b>';
+document.getElementById('signupMsg').innerHTML='<b style="color:#0A7A4A">✅ Account Created! You got 10 Free Keys. Status: Waiting — Admin will check in 24hrs. Your Passport: '+passport+'</b>';
 setTimeout(()=>{hideAll();document.getElementById('loginBox').classList.remove('hidden');},1200);
 }
 function doLogin(){
 let phone=document.getElementById('loginPhone').value.trim();
 let pass=document.getElementById('loginPass').value.trim();
-if(!phone||!pass){document.getElementById('loginMsg').innerHTML='<b style="color:#FFC107">⚠️ Enter Phone + Password</b>';return;}
+if(!phone||!pass){document.getElementById('loginMsg').innerHTML='<b style="color:#B77900">⚠️ Enter Phone + Password</b>';return;}
 let users=getK('ILIVE_USERS',[]);
 let u=users.find(x=>x.phone===phone&&x.pass===pass);
 if(!u){document.getElementById('loginMsg').innerHTML='<b style="color:#E53935">Wrong Phone / Password.</b>';return;}
-if(u.status==='PENDING'){document.getElementById('loginMsg').innerHTML='<b style="color:#FFC107">⏳ Waiting — Admin will check your ID + Selfie in 24hrs. You have 10 Free Keys.</b>';lifeLog(u.name,'Tried Login — Still PENDING','Login','Login Button');return;}
+if(u.status==='PENDING'){document.getElementById('loginMsg').innerHTML='<b style="color:#B77900">⏳ Waiting — Admin will check your ID + Selfie in 24hrs. You have 10 Free Keys.</b>';lifeLog(u.name,'Tried Login — Still PENDING','Login','Login Button');return;}
 if(u.status==='REJECTED'){document.getElementById('loginMsg').innerHTML='<b style="color:#E53935">❌ Rejected. Upload Again / Request New Selfie.</b>';return;}
 lifeLog(u.name,'Logged In — Status APPROVED','Login','Login Button');
-document.getElementById('loginMsg').innerHTML='<b style="color:#2E7D32">✅ Welcome '+u.name+'! Login Success. Keys: '+u.keys+' | Passport: '+u.passport+' — Next: Live Market Home coming in Page 2.</b>';
+document.getElementById('loginMsg').innerHTML='<b style="color:#0A7A4A">✅ Welcome '+u.name+'! Login Success. Keys: '+u.keys+' | Passport: '+u.passport+' — Next: Live Market Home coming in Page 2.</b>';
 }
 </script>
 </body>
-  </html>
+</html>
