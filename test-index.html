@@ -6,51 +6,68 @@
 <title>iLIVE MARKET - Welcome</title>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#07130D;--card:rgba(255,255,255,.98);--gold:#FFC107;--green:#0A3D2A;--green2:#0E5A3A;--text:#111;--muted:#667085}
-body{margin:0;font-family:Arial,system-ui;background:radial-gradient(900px 500px at 20% -10%, #1A7A4A 0%, transparent 55%),radial-gradient(800px 500px at 90% 0%, #FFC10733 0%, transparent 50%),linear-gradient(180deg,#0A3D2A 0%,#07130D 55%,#07130D 100%);color:var(--text);min-height:100vh;min-height:100svh}
-body.light{background:radial-gradient(900px 500px at 20% -10%, #D6F0DE 0%, transparent 55%),linear-gradient(180deg,#F6F3E6 0%,#FFFFFF 60%);color:#111}
-.wrap{width:100%;min-height:100vh;min-height:100svh;padding:22px 18px 28px;display:flex;flex-direction:column}
-.topbar{display:flex;justify-content:space-between;align-items:center;color:#fff}
-body.light .topbar{color:#111}
-.brand{font-weight:900;letter-spacing:1px}
-.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px 12px;border-radius:999px;font-size:12px}
-body.light .pill{background:#fff;border-color:#E5E5E5;color:#111}
-.hero{color:#fff;text-align:center;padding:28px 6px 18px}
-body.light .hero{color:#111}
-.logo{width:92px;height:92px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;margin:0 auto;box-shadow:0 0 0 6px rgba(255,255,255,.18),0 18px 40px rgba(0,0,0,.35)}
-h1{margin:16px 0 4px;font-size:32px;letter-spacing:1px}
+:root{--bg:#0B0B0C;--card:#FFFFFF;--gold:#FFC107;--green:#0A3D2A;--text:#111}
+body{margin:0;font-family:Arial,system-ui;background:linear-gradient(180deg,#111111 0%,#0B0B0C 55%,#0B0B0C 100%);color:#fff;min-height:100vh;min-height:100svh}
+body.light{background:linear-gradient(180deg,#FFFFFF 0%,#F6F6F2 100%);color:#111}
+.wrap{width:100%;min-height:100vh;min-height:100svh;padding:18px 16px 26px;display:flex;flex-direction:column}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.menuBtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:22px;width:48px;height:48px;border-radius:12px;cursor:pointer}
+body.light .menuBtn{background:#fff;border-color:#E5E5E5;color:#111}
+.brand{font-weight:900;letter-spacing:1px;font-size:15px}
+.brand span{color:#FFC107}
+.folder{position:fixed;top:70px;left:16px;z-index:9999;background:#1A1A1A;border:1px solid #FFC10755;border-radius:16px;padding:14px;width:230px;display:none;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+body.light .folder{background:#fff}
+.folder h4{margin:0 0 10px;color:#FFC107;font-size:13px}
+.folder button{width:100%;padding:12px;border-radius:10px;border:1px solid #E5E5E5;background:#F7F7F7;color:#111;font-weight:700;font-size:13px;margin:5px 0;cursor:pointer}
+.folder .close{ background:#FFC107;color:#000;border:0}
+.hero{text-align:center;padding:18px 4px 10px}
+.logo{width:86px;height:86px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;margin:0 auto;box-shadow:0 0 0 6px rgba(255,255,255,.15),0 16px 36px rgba(0,0,0,.4)}
+h1{margin:14px 0 4px;font-size:30px;letter-spacing:1px}
 .sub{color:#FFC107;font-size:13px;margin:0;font-weight:700}
-.promise{margin:16px 0 6px;font-size:18px;font-weight:800}
-.small{font-size:12.5px;color:#CBD5CE;line-height:1.6}
-body.light .small{color:#667085}
-.benefits{display:flex;gap:10px;margin:20px 0}
-.benefit{flex:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;padding:14px 8px;border-radius:16px;font-size:12px;font-weight:700;backdrop-filter:blur(8px)}
-body.light .benefit{background:#fff;border-color:#EDEDED;color:#111;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.promise{margin:14px 0 4px;font-size:19px;font-weight:800}
+.caption{font-size:14px;color:#D1D1D1;line-height:1.6}
+body.light .caption{color:#555}
+.crowd{font-size:34px;line-height:1.2;margin:14px 0 6px;letter-spacing:2px}
+.crowdLabel{font-size:11px;color:#FFC107;font-weight:800;letter-spacing:1px}
+.boxes{display:flex;gap:10px;margin:18px 0}
+.box{flex:1;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:16px;padding:14px 8px;font-size:12.5px;font-weight:800;line-height:1.4}
+body.light .box{background:#fff;border-color:#EDEDED;color:#111;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.box small{display:block;font-weight:400;color:#CFCFCF;margin-top:4px;font-size:11px}
+body.light .box small{color:#666}
 button{width:100%;padding:16px;border:0;border-radius:14px;font-weight:800;font-size:16px;margin:7px 0;cursor:pointer}
-.btnGold{background:#FFC107;color:#000;box-shadow:0 10px 24px rgba(255,193,7,.35)}
+.btnGold{background:#FFC107;color:#000;box-shadow:0 10px 24px rgba(255,193,7,.30)}
 .btnWhite{background:transparent;color:#fff;border:2px solid #FFC107}
 body.light .btnWhite{color:#111}
-.row{display:flex;gap:10px;justify-content:center;margin-top:14px}
-.toggle{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;padding:10px 14px;border-radius:999px;font-size:12px;width:auto}
-body.light .toggle{background:#fff;border-color:#E5E5E5;color:#111}
-.page{background:var(--card);border-radius:22px 22px 0 0;padding:20px 18px 26px;margin:8px -4px -28px;flex:1;box-shadow:0 -12px 40px rgba(0,0,0,.25);color:#111}
+.small{font-size:12.5px;color:#AAA;line-height:1.6;text-align:center}
+body.light .small{color:#666}
+.page{background:var(--card);border-radius:22px 22px 0 0;padding:20px 18px 26px;margin:10px -4px -26px;flex:1;color:#111;box-shadow:0 -12px 40px rgba(0,0,0,.25)}
 .page h3{margin:0;font-size:20px;color:#0A3D2A}
-.page .small{color:#667085}
+.page .small{color:#666;text-align:left}
 input,select{width:100%;padding:14px;border-radius:12px;margin:6px 0;border:1.5px solid #E6E6E6;background:#F8F8F8;color:#111;font-size:15px;outline:none}
 input:focus,select:focus{border-color:#FFC107;background:#fff}
 .hidden{display:none!important}
 .lbl{display:block;text-align:left;font-size:13px;font-weight:800;margin:14px 0 4px;color:#111}
 .uploadBtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#0A3D2A;color:#fff;padding:14px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;margin:6px 0}
-.uploadBtn span{font-size:18px}
 .fileName{font-size:12px;color:#0A7A4A;font-weight:700;margin:4px 0 0;text-align:center;display:none}
 .preview{width:100%;max-height:200px;object-fit:cover;border-radius:14px;display:none;border:2px solid #FFC107;margin-top:8px}
 .selfiePreview{width:128px;height:128px;object-fit:cover;border-radius:50%;display:none;border:4px solid #0A7A4A;margin:10px auto}
 </style>
 </head>
 <body>
-<div id="toast" style="display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;background:#FFC107;color:#000;padding:12px 16px;border-radius:12px;font-weight:800;font-size:14px;max-width:90%;text-align:center;box-shadow:0 8px 30px #00000088"></div>
+<div id="toast" style="display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99999;background:#FFC107;color:#000;padding:12px 16px;border-radius:12px;font-weight:800;font-size:14px;max-width:90%;text-align:center;box-shadow:0 8px 30px #00000088"></div>
 <div class="wrap">
-<div class="topbar"><div class="brand">iLIVE MARKET</div><div class="pill">🌐 English • Auto</div></div>
+<div class="topbar">
+<button class="menuBtn" onclick="toggleFolder()">☰</button>
+<div class="brand">iLIVE <span>MARKET</span></div>
+<div style="width:48px"></div>
+</div>
+<div id="folder" class="folder">
+<h4>📁 MENU — Settings</h4>
+<button onclick="toggleMode();toggleFolder()">🌙 / ☀️ Dark / Light — Tap to Switch</button>
+<button onclick="toggleEasy();toggleFolder()">👴 EASY MODE: <span id="easyLabel">OFF</span></button>
+<button>🌐 English • Auto</button>
+<button class="close" onclick="toggleFolder()">Close Menu ✕</button>
+</div>
 
 <div id="welcomeBox">
 <div class="hero">
@@ -58,20 +75,18 @@ input:focus,select:focus{border-color:#FFC107;background:#fff}
 <h1>iLIVE MARKET</h1>
 <p class="sub">Organized Nigerian LIVE Market</p>
 <p class="promise">No One Is Invisible.</p>
-<p class="small">Real Work • Real Trust • Real Pay</p>
-<div class="benefits">
-<div class="benefit">🔍<br>Find Real Work</div>
-<div class="benefit">🛡️<br>Prove Trust</div>
-<div class="benefit">🔑<br>Earn Keys</div>
+<p class="caption">Real Work. Real People. Real Pay.<br>Every Skill Counts.</p>
+<div class="crowd">👨🏾‍⚕️ 👩🏾‍⚕️ 👨🏾‍🔧 👩🏾‍🍳 👨🏾‍🌾 👩🏾‍💼 👨🏾‍🏭 👩🏾‍🎨</div>
+<div class="crowdLabel">DOCTOR • NURSE • PLUMBER • CHEF • FARMER • TAILOR • WELDER • DRIVER</div>
+<div class="boxes">
+<div class="box">🔍 Find Work<small>Jobs near you, verified</small></div>
+<div class="box">📝 Post Work<small>Hire trusted workers</small></div>
+<div class="box">🛡️ Prove Trust<small>ID + Selfie verified</small></div>
 </div>
 </div>
 <button class="btnGold" onclick="goGetStarted()">Get Started →</button>
 <button class="btnWhite" onclick="goLogin()">I Have Account — Login</button>
-<p class="small" style="text-align:center">By continuing you agree to NDPC Terms.<br>We never sell your data.</p>
-<div class="row">
-<button class="toggle" onclick="toggleMode()">🌙 / ☀️ Dark / Light</button>
-<button class="toggle" onclick="toggleEasy()">👴 EASY MODE: <span id="easyLabel">OFF</span></button>
-</div>
+<p class="small">By continuing you agree to NDPC Terms.<br>We never sell your data.</p>
 </div>
 
 <div id="ndpcBox" class="page hidden">
@@ -84,7 +99,7 @@ input:focus,select:focus{border-color:#FFC107;background:#fff}
 
 <div id="signupBox" class="page hidden">
 <h3>📝 Create Account — Verified Only</h3>
-<p class="small">All fields required. ID + Live Selfie must match. Admin will approve you. You get <b>10 Free Keys</b> on signup.</p>
+<p class="small">All fields required. ID + Live Selfie must match. Admin will approve you.</p>
 <label class="lbl">Phone Number * +234</label>
 <input id="suPhone" placeholder="e.g. 08031234567" type="tel">
 <label class="lbl">Surname * As on ID</label>
@@ -116,7 +131,7 @@ input:focus,select:focus{border-color:#FFC107;background:#fff}
 <input id="suSelfieFile" type="file" accept="image/*" capture="user" onchange="previewSelfie(this)" style="display:none">
 <div id="selfieFileName" class="fileName">✅ Live Selfie Taken</div>
 <img id="selfiePreview" class="selfiePreview">
-<button class="btnGold" onclick="doSignup()">Create Account — Get 10 Free Keys</button>
+<button class="btnGold" onclick="doSignup()">Create Account →</button>
 <div id="signupMsg" class="small"></div>
 <button class="btnWhite" onclick="backToWelcome()" style="color:#111">← Back to Welcome</button>
 </div>
@@ -139,11 +154,12 @@ function getK(k,d){try{let v=localStorage.getItem(k);return v?JSON.parse(v):(d||
 function setK(k,v){localStorage.setItem(k,JSON.stringify(v));}
 function lifeLog(who,what,where,how){let a=getK('ILIVE_LIFE_RECORD',[]);a.unshift({when:new Date().toLocaleString(),who:who,what:what,where:where,how:how});setK('ILIVE_LIFE_RECORD',a.slice(0,500));}
 function showMsg(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>{t.style.display='none';},3500);}
+function toggleFolder(){let f=document.getElementById('folder');f.style.display=f.style.display==='block'?'none':'block';}
 function toggleMode(){document.body.classList.toggle('light');localStorage.setItem('ILIVE_MODE',document.body.classList.contains('light')?'light':'dark');}
 if(localStorage.getItem('ILIVE_MODE')==='light') document.body.classList.add('light');
-function toggleEasy(){let el=document.getElementById('easyLabel');let on=el.textContent==='OFF';el.textContent=on?'ON':'OFF';document.body.style.fontSize=on?'18px':'16px';if(on) showMsg('EASY MODE ON: Large text, Simple English, Voice reads aloud. ADA will speak simply.');}
+function toggleEasy(){let el=document.getElementById('easyLabel');let on=el.textContent==='OFF';el.textContent=on?'ON':'OFF';document.body.style.fontSize=on?'18px':'16px';if(on) showMsg('EASY MODE ON: Large text, Simple English.');}
 function togglePass(id){let e=document.getElementById(id);e.type=e.type==='password'?'text':'password';}
-function hideAll(){['welcomeBox','ndpcBox','signupBox','loginBox'].forEach(id=>{let e=document.getElementById(id);if(e) e.classList.add('hidden');});}
+function hideAll(){['welcomeBox','ndpcBox','signupBox','loginBox'].forEach(id=>{let e=document.getElementById(id);if(e) e.classList.add('hidden');});document.getElementById('folder').style.display='none';}
 function goGetStarted(){hideAll();document.getElementById('ndpcBox').classList.remove('hidden');lifeLog('Visitor','Tapped Get Started','Welcome','Button');}
 function goLogin(){hideAll();document.getElementById('loginBox').classList.remove('hidden');}
 function backToWelcome(){hideAll();document.getElementById('welcomeBox').classList.remove('hidden');}
@@ -173,13 +189,13 @@ if(!idImage||!selfieImage){showMsg('Upload ID Photo + Take Live Selfie — Both 
 let users=getK('ILIVE_USERS',[]);
 if(users.find(u=>u.phone===phone)){showMsg('Phone already registered. Login instead.');return;}
 let passport='ILIVE-NG-'+String(Math.floor(100000+Math.random()*900000));
-let user={phone:phone,surname:surname,first:first,middle:middle,name:name,pass:pass,email:email,state:state,lga:lga,idType:idType,idImage:idImage,selfieImage:selfieImage,passport:passport,keys:10,status:'PENDING',trust:100,created:new Date().toLocaleString()};
+let user={phone:phone,surname:surname,first:first,middle:middle,name:name,pass:pass,email:email,state:state,lga:lga,idType:idType,idImage:idImage,selfieImage:selfieImage,passport:passport,status:'PENDING',trust:100,created:new Date().toLocaleString()};
 users.push(user);setK('ILIVE_USERS',users);
 let verifs=getK('ILIVE_VERIFS',[]);
 verifs.push({phone:phone,fullName:name,surname:surname,first:first,idType:idType,idImage:idImage,selfieImage:selfieImage,when:new Date().toLocaleString(),status:'PENDING'});
 setK('ILIVE_VERIFS',verifs);
 lifeLog(name,'Created Account + Submitted ID + Selfie — Passport '+passport,'Signup','Create Account Button');
-document.getElementById('signupMsg').innerHTML='<b style="color:#0A7A4A">✅ Account Created! You got 10 Free Keys. Status: Waiting — Admin will check in 24hrs. Your Passport: '+passport+'</b>';
+document.getElementById('signupMsg').innerHTML='<b style="color:#0A7A4A">✅ Account Created! Status: Waiting — Admin will check in 24hrs. Your Passport: '+passport+'</b>';
 setTimeout(()=>{hideAll();document.getElementById('loginBox').classList.remove('hidden');},1200);
 }
 function doLogin(){
@@ -189,10 +205,10 @@ if(!phone||!pass){document.getElementById('loginMsg').innerHTML='<b style="color
 let users=getK('ILIVE_USERS',[]);
 let u=users.find(x=>x.phone===phone&&x.pass===pass);
 if(!u){document.getElementById('loginMsg').innerHTML='<b style="color:#E53935">Wrong Phone / Password.</b>';return;}
-if(u.status==='PENDING'){document.getElementById('loginMsg').innerHTML='<b style="color:#B77900">⏳ Waiting — Admin will check your ID + Selfie in 24hrs. You have 10 Free Keys.</b>';lifeLog(u.name,'Tried Login — Still PENDING','Login','Login Button');return;}
+if(u.status==='PENDING'){document.getElementById('loginMsg').innerHTML='<b style="color:#B77900">⏳ Waiting — Admin will check your ID + Selfie in 24hrs.</b>';lifeLog(u.name,'Tried Login — Still PENDING','Login','Login Button');return;}
 if(u.status==='REJECTED'){document.getElementById('loginMsg').innerHTML='<b style="color:#E53935">❌ Rejected. Upload Again / Request New Selfie.</b>';return;}
 lifeLog(u.name,'Logged In — Status APPROVED','Login','Login Button');
-document.getElementById('loginMsg').innerHTML='<b style="color:#0A7A4A">✅ Welcome '+u.name+'! Login Success. Keys: '+u.keys+' | Passport: '+u.passport+' — Next: Live Market Home coming in Page 2.</b>';
+document.getElementById('loginMsg').innerHTML='<b style="color:#0A7A4A">✅ Welcome '+u.name+'! Login Success. Passport: '+u.passport+' — Next: Live Market Home coming in Page 2.</b>';
 }
 </script>
 </body>
