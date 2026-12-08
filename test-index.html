@@ -49,5 +49,124 @@ input{width:100%;padding:12px;border-radius:10px;margin:6px 0;border:1px solid #
 <select id="langSel" onchange="changeLang(this.value)"><option>English</option><option>Hausa</option><option>Yoruba</option><option>Igbo</option><option>Pidgin</option><option>French</option></select>
 </div>
 <button class="toggle" onclick="toggleEasy()">👴 EASY MODE: <span id="easyLabel">OFF</span></button>
+</div><!-- NDPC CONSENT - MUST APPEAR BEFORE ANY DATA -->
+<div id="ndpcBox" class="card hidden">
+<h3 style="margin:0">🛡️ NDPC Consent — Must Agree To Continue</h3>
+<p class="small">We collect your phone, name, and ID photo to verify you. We never sell your data. We protect your data under NDPC. Tap [I Agree] to continue.</p>
+<button class="btnGold" onclick="agreeNDPC()">I Agree — Continue</button>
+<button class="btnWhite" onclick="declineNDPC()" style="color:var(--text);border:2px solid #E53935">Decline — Cannot Continue</button>
+<div id="ndpcMsg" class="small"></div>
 </div>
+
+<!-- SIGNUP -->
+<div id="signupBox" class="card hidden">
+<h3 style="margin:0">📝 Create Account — Verified Only</h3>
+<p class="small">All fields required. ID + Selfie must match. Admin will approve you. You get <b>10 Free Keys</b> on signup.</p>
+<label class="small">Phone Number * +234</label>
+<input id="suPhone" placeholder="e.g. 0803..." type="tel">
+<button class="btnGold" onclick="sendOTP()" style="padding:10px;font-size:13px">Send OTP — 6 Digits</button>
+<label class="small">Enter OTP *</label>
+<input id="suOTP" placeholder="Enter 6-digit OTP" type="number">
+<label class="small">Full Name * Must match ID</label>
+<input id="suName" placeholder="Full Name as on ID">
+<label class="small">Password * Min 6 characters</label>
+<input id="suPass" placeholder="Create Password" type="password">
+<label class="small">Email (Optional)</label>
+<input id="suEmail" placeholder="Email or leave empty">
+<button class="btnWhite" onclick="skipEmail()" style="padding:10px;font-size:13px;color:var(--text)">SKIP Email — Continue Without Email</button>
+<label class="small">State *</label>
+<select id="suState"><option value="">Select State</option><option>Lagos</option><option>Abuja FCT</option><option>Kano</option><option>Kaduna</option><option>Rivers</option><option>Oyo</option><option>Enugu</option><option>Delta</option><option>Anambra</option><option>Other</option></select>
+<label class="small">LGA *</label>
+<input id="suLga" placeholder="e.g. Ikeja">
+<label class="small">ID Type *</label>
+<select id="suIdType"><option value="">Select ID Type</option><option>NIN Slip</option><option>Voter Card</option><option>Passport</option><option>Driver Licence</option></select>
+<label class="small">Upload ID Front Photo *</label>
+<input id="suIdFile" type="file" accept="image/*" onchange="previewID(this)">
+<img id="idPreview" style="width:100%;max-height:180px;object-fit:cover;border-radius:12px;display:none;border:2px solid #FFC107">
+<label class="small">Live Selfie Holding ID *</label>
+<input id="suSelfieFile" type="file" accept="image/*" onchange="previewSelfie(this)">
+<img id="selfiePreview" style="width:120px;height:120px;object-fit:cover;border-radius:50%;display:none;border:3px solid #2E7D32;margin:8px auto">
+<button class="btnGold" onclick="doSignup()">Create Account — Get 10 Free Keys</button>
+<div id="signupMsg" class="small"></div>
+<button class="btnWhite" onclick="backToWelcome()" style="color:var(--text)">← Back to Welcome</button>
+</div>
+
+<!-- LOGIN -->
+<div id="loginBox" class="card hidden">
+<h3 style="margin:0">🔐 Login</h3>
+<p class="small">Login with Phone + Password.</p>
+<label class="small">Phone Number</label>
+<input id="loginPhone" placeholder="e.g. 0803..." type="tel">
+<label class="small">Password</label>
+<input id="loginPass" placeholder="Password" type="password">
+<button class="btnGold" onclick="doLogin()">Login</button>
+<div id="loginMsg" class="small"></div>
+<button class="btnWhite" onclick="backToWelcome()" style="color:var(--text)">← Back to Welcome</button>
+<button class="btnWhite" onclick="showSignupFromLogin()" style="color:var(--text)">No account? Create Account →</button>
+</div>
+</div><script>
+function getK(k,d){try{let v=localStorage.getItem(k);return v?JSON.parse(v):(d||[]);}catch(e){return d||[];}}
+function setK(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function lifeLog(who,what,where,how){
+let a=getK('ILIVE_LIFE_RECORD',[]);
+a.unshift({when:new Date().toLocaleString(),who:who,what:what,where:where,how:how});
+setK('ILIVE_LIFE_RECORD',a.slice(0,500));
+}
+function toggleMode(){document.body.classList.toggle('light');localStorage.setItem('ILIVE_MODE',document.body.classList.contains('light')?'light':'dark');}
+if(localStorage.getItem('ILIVE_MODE')==='light') document.body.classList.add('light');
+function toggleEasy(){let el=document.getElementById('easyLabel');let on=el.textContent==='OFF';el.textContent=on?'ON':'OFF';document.body.style.fontSize=on?'18px':'16px';if(on) alert('EASY MODE ON: Large text, Simple English, Voice reads aloud. ADA will speak simply.');}
+function changeLang(v){lifeLog('Visitor','Changed Language to '+v,'Welcome','Dropdown');}
+function hideAll(){['welcomeBox','ndpcBox','signupBox','loginBox'].forEach(id=>{let e=document.getElementById(id);if(e) e.classList.add('hidden');});}
+function goGetStarted(){hideAll();document.getElementById('ndpcBox').classList.remove('hidden');lifeLog('Visitor','Tapped Get Started','Welcome','Button');}
+function goLogin(){hideAll();document.getElementById('loginBox').classList.remove('hidden');}
+function backToWelcome(){hideAll();document.getElementById('welcomeBox').classList.remove('hidden');}
+function agreeNDPC(){hideAll();document.getElementById('signupBox').classList.remove('hidden');lifeLog('New User','Agreed NDPC Consent','Signup','Button I Agree');}
+function declineNDPC(){document.getElementById('ndpcMsg').innerHTML='<b style="color:#E53935">You declined. You cannot continue without NDPC consent.</b>';}
+function showSignupFromLogin(){hideAll();document.getElementById('ndpcBox').classList.remove('hidden');}
+function sendOTP(){let phone=document.getElementById('suPhone').value.trim();if(!phone) return alert('Enter Phone first');let otp=Math.floor(100000+Math.random()*900000);sessionStorage.setItem('ILIVE_OTP',otp);sessionStorage.setItem('ILIVE_OTP_PHONE',phone);alert('Demo OTP for '+phone+' is: '+otp+' — In live version, this comes by SMS. Type it below.');lifeLog(phone,'Requested OTP','Signup','Send OTP Button');}
+function skipEmail(){document.getElementById('suEmail').value='';alert('Email skipped. Account will still work.');}
+let idImage='',selfieImage='';
+function previewID(input){let f=input.files[0];if(!f) return;let r=new FileReader();r.onload=e=>{idImage=e.target.result;let img=document.getElementById('idPreview');img.src=idImage;img.style.display='block';};r.readAsDataURL(f);}
+function previewSelfie(input){let f=input.files[0];if(!f) return;let r=new FileReader();r.onload=e=>{selfieImage=e.target.result;let img=document.getElementById('selfiePreview');img.src=selfieImage;img.style.display='block';};r.readAsDataURL(f);}
+function doSignup(){
+let phone=document.getElementById('suPhone').value.trim();
+let otp=document.getElementById('suOTP').value.trim();
+let name=document.getElementById('suName').value.trim();
+let pass=document.getElementById('suPass').value.trim();
+let email=document.getElementById('suEmail').value.trim();
+let state=document.getElementById('suState').value;
+let lga=document.getElementById('suLga').value.trim();
+let idType=document.getElementById('suIdType').value;
+if(!phone||!otp||!name||!pass||!state||!lga||!idType) return alert('Fill ALL required fields: Phone, OTP, Name, Password, State, LGA, ID Type');
+if(pass.length<6) return alert('Password min 6 characters');
+if(otp!==sessionStorage.getItem('ILIVE_OTP')) return alert('Wrong OTP. Tap Send OTP again.');
+if(!idImage||!selfieImage) return alert('Upload ID Photo + Selfie Holding ID — Both required');
+let users=getK('ILIVE_USERS',[]);
+if(users.find(u=>u.phone===phone)) return alert('Phone already registered. Login instead.');
+let passport='ILIVE-NG-'+String(Math.floor(100000+Math.random()*900000));
+let user={phone:phone,name:name,pass:pass,email:email,state:state,lga:lga,idType:idType,idImage:idImage,selfieImage:selfieImage,passport:passport,keys:10,status:'PENDING',trust:100,created:new Date().toLocaleString()};
+users.push(user);setK('ILIVE_USERS',users);
+let verifs=getK('ILIVE_VERIFS',[]);
+verifs.push({phone:phone,fullName:name,idType:idType,idImage:idImage,selfieImage:selfieImage,when:new Date().toLocaleString(),status:'PENDING'});
+setK('ILIVE_VERIFS',verifs);
+lifeLog(name,'Created Account + Submitted ID + Selfie — Passport '+passport,'Signup','Create Account Button');
+document.getElementById('signupMsg').innerHTML='<b style="color:#2E7D32">✅ Account Created! You got 10 Free Keys. Status: Waiting — Admin will check in 24hrs. Your Passport: '+passport+'</b>';
+setTimeout(()=>{hideAll();document.getElementById('loginBox').classList.remove('hidden');},1200);
+}
+function doLogin(){
+let phone=document.getElementById('loginPhone').value.trim();
+let pass=document.getElementById('loginPass').value.trim();
+if(!phone||!pass) return alert('Enter Phone + Password');
+let users=getK('ILIVE_USERS',[]);
+let u=users.find(x=>x.phone===phone&&x.pass===pass);
+if(!u) return document.getElementById('loginMsg').innerHTML='<b style="color:#E53935">Wrong Phone / Password.</b>';
+if(u.status==='PENDING'){document.getElementById('loginMsg').innerHTML='<b style="color:#FFC107">⏳ Waiting — Admin will check your ID + Selfie in 24hrs. You have 10 Free Keys.</b>';lifeLog(u.name,'Tried Login — Still PENDING','Login','Login Button');return;}
+if(u.status==='REJECTED'){document.getElementById('loginMsg').innerHTML='<b style="color:#E53935">❌ Rejected. Upload Again / Request New Selfie.</b>';return;}
+lifeLog(u.name,'Logged In — Status APPROVED','Login','Login Button');
+document.getElementById('loginMsg').innerHTML='<b style="color:#2E7D32">✅ Welcome '+u.name+'! Login Success. Keys: '+u.keys+' | Passport: '+u.passport+' — Next: Live Market Home coming in Page 2.</b>';
+}
+</script>
+</body>
+</html>
+<!-- === PART 3 BELOW === -->
 <!-- === PART 2 BELOW === -->
