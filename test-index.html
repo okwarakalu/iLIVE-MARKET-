@@ -1,105 +1,867 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>iLIVE MARKET</title><style>
-*{box-sizing:border-box}html,body{margin:0;padding:0;height:100%;height:100dvh}body{font-family:Arial,system-ui;background:#0B0B0C;color:#fff;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
-body.light{background:#F6F6F2;color:#111}.bgDark{background-color:#111;background-image:radial-gradient(rgba(255,193,7,.12) 1px,transparent 1px);background-size:24px 24px}.bgDesign{background-color:#141414;background-image:radial-gradient(rgba(255,193,7,.12) 1px,transparent 1px);background-size:24px 24px}.bgCity{background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.45)),#0A3D2A}.bgTools{background-color:#FFF8E1;background-image:radial-gradient(rgba(10,61,42,.18) 2px,transparent 2px);background-size:30px 30px}.bgCustom{background-size:cover!important;background-position:center!important}
-.wrap{width:100%;flex:1;min-height:100dvh;overflow-y:auto;padding:10px 12px 16px;display:flex;flex-direction:column;justify-content:space-between}
-.menuBtn{position:fixed;top:10px;left:10px;z-index:999999;background:#1A1A1A;border:1px solid #FFC107;color:#FFC107;font-size:14px;width:32px;height:32px;border-radius:8px;cursor:pointer}
-.folder{position:fixed;top:0;left:0;bottom:0;width:210px;z-index:999999;background:#0B0B0C;color:#fff;padding:60px 14px 14px;display:none;box-shadow:4px 0 20px rgba(0,0,0,.6)}
-.folder h4{margin:2px 0 14px;color:#FFC107;font-size:13px;border-bottom:1px solid #FFC107;padding-bottom:8px}.folder button{width:100%;padding:11px 6px;border-radius:8px;border:0;background:transparent;color:#fff;font-weight:700;font-size:13px;margin:2px 0;cursor:pointer;text-align:left}.folder .sub{padding-left:38px;font-size:13px;color:#DDD}.folder .close{background:#FFC107;color:#000;text-align:center}
-.brand{font-weight:900;font-size:14px}.brand span{color:#FFC107}.hero{text-align:center;padding:10px 4px 6px;flex:1;display:flex;flex-direction:column;justify-content:center}.logo{width:68px;height:68px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;margin:0 auto}
-h1{margin:8px 0 2px;font-size:26px}.sub{color:#FFC107;font-size:13px;margin:0;font-weight:700}.promise{margin:8px 0 2px;font-size:17px;font-weight:800}.caption{font-size:14px;color:#D1D1D1;line-height:1.5}body.light .caption{color:#555}.crowd{font-size:28px;margin:8px 0 4px}.crowdLabel{font-size:11px;color:#FFC107;font-weight:800}
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iLIVE MARKET</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;height:100dvh}
+body{font-family:Arial,system-ui;background:#0B0B0C;color:#fff;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body.light{background:#F6F6F2;color:#111}
+.bgDark{background-color:#111;background-image:radial-gradient(rgba(255,193,7,.12) 1px,transparent 1px);background-size:24px 24px}
+.bgDesign{background-color:#141414;background-image:radial-gradient(rgba(255,193,7,.12) 1px,transparent 1px);background-size:24px 24px}
+.bgCity{background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.45)),#0A3D2A}
+.bgTools{background-color:#FFF8E1;background-image:radial-gradient(rgba(10,61,42,.18) 2px,transparent 2px);background-size:30px 30px}
+.wrap{width:100%;flex:1;overflow-y:auto;padding:10px 12px 90px}
+/* FIXED TOP HEADER - NEVER SCROLLS */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:7000;background:#0B0B0C;border-bottom:1px solid #FFC10755;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;padding-left:48px}
+.brand{font-weight:900;font-size:14px}.brand span{color:#FFC107}
+.menuBtn{position:fixed;top:10px;left:10px;z-index:9000;background:#1A1A1A;border:1px solid #FFC107;color:#FFC107;font-size:14px;width:32px;height:32px;border-radius:8px;cursor:pointer}
+/* PORTABLE FOLDER - SMALL, NOT FULL SCREEN */
+.folder{position:fixed;top:0;left:0;bottom:0;width:210px;z-index:999999;background:#0B0B0C;color:#fff;padding:60px 14px 14px;display:none;box-shadow:4px 0 20px rgba(0,0,0,.6);overflow-y:auto}
+.folder h4{margin:2px 0 14px;color:#FFC107;font-size:13px;border-bottom:1px solid #FFC107;padding-bottom:8px}
+.folder button{width:100%;padding:11px 6px;border-radius:8px;border:0;background:transparent;color:#fff;font-weight:700;font-size:13px;margin:2px 0;cursor:pointer;text-align:left}
+.folder .sub{padding-left:38px;font-size:13px;color:#DDD}
+.folder .close{background:#FFC107;color:#000;text-align:center}
+.hero{text-align:center;padding:10px 4px 6px}
+.logo{width:68px;height:68px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;margin:0 auto}
+h1{margin:8px 0 2px;font-size:26px}.sub{color:#FFC107;font-size:13px;margin:0;font-weight:700}
+.promise{margin:8px 0 2px;font-size:17px;font-weight:800}
+.caption{font-size:14px;color:#D1D1D1;line-height:1.5}body.light .caption{color:#555}
+.crowd{font-size:28px;margin:8px 0 4px}.crowdLabel{font-size:11px;color:#FFC107;font-weight:800}
 .boxes{display:flex;gap:8px;margin:12px 0}.box{flex:1;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:14px;padding:10px 6px;font-size:12px;font-weight:800}.box small{display:block;font-weight:400;color:#CFCFCF;margin-top:4px;font-size:11px}
-button{width:100%;padding:13px;border:0;border-radius:14px;font-weight:800;font-size:14px;margin:5px 0;cursor:pointer}.btnGold{background:linear-gradient(180deg,#FFD54A,#FFC107);color:#000}.btnGreen{background:linear-gradient(180deg,#0E7A4A,#0A3D2A);color:#fff}.btnWhite{background:#fff;color:#111;border:2px solid #FFC107;padding:11px;font-size:13px}.btnOutline{background:transparent;color:#FFC107;border:2px solid #FFC107}
-.page{position:fixed;inset:0;z-index:5000;padding:56px 12px 16px;color:#fff;overflow-y:auto;display:flex;flex-direction:column;min-height:100dvh;background:#111}.page h3{margin:0;font-size:19px}.page .small{color:#BBB;text-align:left}.small{font-size:12px;color:#AAA;line-height:1.6;text-align:center}
+button{width:100%;padding:13px;border:0;border-radius:14px;font-weight:800;font-size:14px;margin:5px 0;cursor:pointer}
+.btnGold{background:linear-gradient(180deg,#FFD54A,#FFC107);color:#000}
+.btnGreen{background:linear-gradient(180deg,#0E7A4A,#0A3D2A);color:#fff}
+.btnWhite{background:#fff;color:#111;border:2px solid #FFC107;padding:11px;font-size:13px}
+.btnOutline{background:transparent;color:#FFC107;border:2px solid #FFC107}
+.page{position:fixed;inset:0;z-index:5000;padding:60px 12px 100px;color:#fff;overflow-y:auto;background:#111}
+.page h3{margin:0;font-size:19px}.page .small{color:#BBB;text-align:left}
+.small{font-size:12px;color:#AAA;line-height:1.6;text-align:center}
 input,select,textarea{width:100%;padding:11px;border-radius:10px;margin:4px 0;border:1.5px solid #333;background:#1E1E1E;color:#fff;font-size:13px;outline:none}
-.hidden{display:none!important}.lbl{display:block;text-align:left;font-size:11px;font-weight:800;margin:9px 0 3px;color:#FFC107}.uploadBtn{display:flex;align-items:center;justify-content:center;gap:8px;background:#0A3D2A;color:#fff;padding:12px;border-radius:12px;font-weight:800;font-size:12px;cursor:pointer;margin:4px 0}.fileName{font-size:11px;color:#0A7A4A;font-weight:700;text-align:center;display:none}.preview{width:100%;max-height:160px;object-fit:cover;border-radius:10px;display:none;border:2px solid #FFC107;margin-top:6px}.selfiePreview{width:100px;height:100px;object-fit:cover;border-radius:50%;display:none;border:4px solid #0A7A4A;margin:8px auto}
-.card{background:#1E1E1E;border:1px solid #2A2A2A;border-radius:14px;padding:12px;margin:6px 0}.stickyHead{position:sticky;top:-56px;z-index:100;background:linear-gradient(135deg,#0B0B0C,#0A3D2A);color:#fff;margin:-56px -12px 0;padding:56px 12px 8px;border-radius:0 0 14px 14px}.stickyHead h3{font-size:16px!important}.stickyHead .small{color:#D1D1D1!important;font-size:11px!important}
-.chip{display:inline-block;background:#1E1E1E;border:1px solid #333;padding:5px 8px;border-radius:999px;font-size:10px;font-weight:700;margin:2px;cursor:pointer;color:#fff}.chip.active{background:#FFC107;color:#000}
-.job{background:#1E1E1E;border:1px solid #2A2A2A;border-radius:12px;padding:10px;margin:6px 0}.job b{font-size:14px}.job .poster{display:flex;align-items:center;gap:8px;background:#2A2A2A;border:1px solid #FFC10755;border-radius:9px;padding:6px 8px;margin:6px 0}.job .poster .ava{width:32px;height:32px;border-radius:50%;background:#0A3D2A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;overflow:hidden}.job .row{font-size:11px;color:#CCC;margin:2px 0}.job .row span{color:#FFC107;font-weight:800}.price{color:#FFC107;font-weight:900;font-size:14px}
-.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#1A1A1A;border-top:1px solid #FFC10755;display:flex;padding:7px 6px;z-index:6000;gap:8px}.bottomNav button{background:#222;color:#AAA;padding:10px 4px;font-size:12px;font-weight:800;margin:0;border-radius:12px}.bottomNav button.on{background:#2A2A2A;color:#FFC107;border:1px solid #FFC107}
-.fullChat{position:fixed;inset:0;z-index:9999999;background:#ECE5DD;color:#111;display:flex;flex-direction:column}.chatBg{background-color:#ECE5DD;background-image:radial-gradient(rgba(10,61,42,.08) 1px,transparent 1px);background-size:22px 22px}.fullChatHead{background:#0A3D2A;color:#fff;padding:10px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px}.profileChip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:999px;padding:3px 8px 3px 3px}.profileChip .ava{width:30px;height:30px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}.profileChip b{font-size:11px}.profileChip small{font-size:9px;color:#D1D1D1}.chatMsgs{flex:1;overflow-y:auto;padding:10px}.msg{background:#fff;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13px;max-width:82%}.msg.me{background:#DCF8C6;margin-left:auto}.msg small{font-size:10px;color:#888;display:block;text-align:right;margin-top:3px}.recBar{display:none;background:#fff;border-top:2px solid #E53935;padding:10px;text-align:center}.recDot{display:inline-block;width:12px;height:12px;background:#E53935;border-radius:50%;margin-right:6px;animation:blink .8s infinite}@keyframes blink{0%{opacity:1}50%{opacity:.2}100%{opacity:1}}.payModal{position:fixed;inset:0;z-index:99999999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}.payCard{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:340px;text-align:center;color:#111}
-.stickyProfile{position:sticky;top:-56px;z-index:200;background:#1A1A1A;color:#fff;margin:-56px -12px 0;padding:56px 12px 10px}.bellBtn{position:relative;background:#1E1E1E;color:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;flex-shrink:0}.bellBadge{position:absolute;top:-4px;right:-4px;background:#E53935;color:#fff;font-size:10px;font-weight:900;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.drawerOverlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:8000;display:none}.drawer{position:fixed;top:0;left:0;bottom:0;width:86%;max-width:320px;background:#111;color:#fff;z-index:8001;transform:translateX(-100%);transition:transform .28s ease;overflow-y:auto;padding:14px 12px}.drawer.open{transform:translateX(0)}.drawerHead{background:linear-gradient(135deg,#0A3D2A,#0E7A4A);color:#fff;border-radius:14px;padding:12px;margin-bottom:10px}.menuItem{display:flex;align-items:center;gap:10px;background:#1E1E1E;border:1px solid #2A2A2A;border-radius:12px;padding:10px;margin:6px 0;cursor:pointer}.menuItem .pic{width:42px;height:42px;border-radius:12px;background:#2A2A2A;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}.menuItem b{font-size:13px;display:block}.menuItem small{font-size:11px;color:#AAA;display:block}.menuItem .arrow{margin-left:auto;font-size:14px;color:#AAA}
-.sepMenu{position:fixed;inset:0;z-index:9000;background:#111;padding:56px 12px 16px;color:#fff;overflow-y:auto;display:flex;flex-direction:column;min-height:100dvh}.sepHead{display:flex;align-items:center;gap:10px;margin-bottom:10px}.sepHead button{width:40px;padding:10px;background:#FFC107;color:#000}.profilePic{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #FFC107;display:block;margin:8px auto;background:#0A3D2A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900}.keyBagCard{background:linear-gradient(135deg,#B8860B,#FFC107);border-radius:16px;padding:14px;text-align:center;color:#000}.officeGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:10px 0}.officeBox{background:#1E1E1E;border:1px solid #2A2A2A;border-radius:16px;padding:14px 6px;text-align:center;cursor:pointer}.officeBox .pic{font-size:28px;display:block}.officeBox b{font-size:11px;display:block;margin-top:6px;color:#fff}.officeBox small{font-size:9px;color:#AAA;display:block}
+.hidden{display:none!important}
+.lbl{display:block;text-align:left;font-size:11px;font-weight:800;margin:9px 0 3px;color:#FFC107}
+.uploadBtn{display:flex;align-items:center;justify-content:center;gap:8px;background:#0A3D2A;color:#fff;padding:12px;border-radius:12px;font-weight:800;font-size:12px;cursor:pointer;margin:4px 0}
+.fileName{font-size:11px;color:#0A7A4A;font-weight:700;text-align:center;display:none}
+.preview{width:100%;max-height:160px;object-fit:cover;border-radius:10px;display:none;border:2px solid #FFC107;margin-top:6px}
+.selfiePreview{width:100px;height:100px;object-fit:cover;border-radius:50%;display:none;border:4px solid #0A7A4A;margin:8px auto}
+.card{background:#1E1E1E;border:1px solid #2A2A2A;border-radius:14px;padding:12px;margin:6px 0}
+.chip{display:inline-block;background:#1E1E1E;border:1px solid #333;padding:7px 10px;border-radius:999px;font-size:11px;font-weight:700;margin:2px;cursor:pointer;color:#fff}
+.chip.active{background:#FFC107;color:#000}
+.job{background:#1E1E1E;border:1px solid #2A2A2A;border-radius:12px;padding:10px;margin:6px 0}
+.job b{font-size:14px}
+.job .poster{display:flex;align-items:center;gap:8px;background:#2A2A2A;border:1px solid #FFC10755;border-radius:9px;padding:6px 8px;margin:6px 0}
+.job .poster .ava{width:36px;height:36px;border-radius:50%;background:#0A3D2A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;overflow:hidden;flex-shrink:0}
+.job .row{font-size:11px;color:#CCC;margin:2px 0}.job .row span{color:#FFC107;font-weight:800}
+.price{color:#FFC107;font-weight:900;font-size:14px}
+/* PORTABLE BOTTOM NAV - SMALL PILL, NOT TOO LARGE */
+.bottomNav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:auto;max-width:330px;background:#1A1A1A;border:1px solid #FFC10755;display:none;padding:6px;z-index:6000;gap:6px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.bottomNav button{background:#222;color:#AAA;padding:9px 16px;font-size:12px;font-weight:800;margin:0;border-radius:999px;width:auto;white-space:nowrap}
+.bottomNav button.on{background:#2A2A2A;color:#FFC107;border:1px solid #FFC107}
+.fullChat{position:fixed;inset:0;z-index:9999999;background:#ECE5DD;color:#111;display:flex;flex-direction:column}
+.chatBg{background-color:#ECE5DD;background-image:radial-gradient(rgba(10,61,42,.08) 1px,transparent 1px);background-size:22px 22px}
+.fullChatHead{background:#0A3D2A;color:#fff;padding:10px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.profileChip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:999px;padding:3px 8px 3px 3px}
+.profileChip .ava{width:30px;height:30px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+.profileChip b{font-size:11px}.profileChip small{font-size:9px;color:#D1D1D1}
+.chatMsgs{flex:1;overflow-y:auto;padding:10px}.msg{background:#fff;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13px;max-width:82%}.msg.me{background:#DCF8C6;margin-left:auto}.msg small{font-size:10px;color:#888;display:block;text-align:right;margin-top:3px}
+.recBar{display:none;background:#fff;border-top:2px solid #E53935;padding:10px;text-align:center}
+.recDot{display:inline-block;width:12px;height:12px;background:#E53935;border-radius:50%;margin-right:6px;animation:blink .8s infinite}@keyframes blink{0%{opacity:1}50%{opacity:.2}100%{opacity:1}}
+.payModal{position:fixed;inset:0;z-index:99999999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.payCard{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:340px;text-align:center;color:#111}
+.stickyProfile{position:sticky;top:0;z-index:200;background:#1A1A1A;color:#fff;margin:-60px -12px 0;padding:60px 12px 10px}
+.bellBtn{position:relative;background:#1E1E1E;color:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;flex-shrink:0}
+.bellBadge{position:absolute;top:-4px;right:-4px;background:#E53935;color:#fff;font-size:10px;font-weight:900;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.drawerOverlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:8000;display:none}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:86%;max-width:320px;background:#111;color:#fff;z-index:8001;transform:translateX(-100%);transition:transform .28s ease;overflow-y:auto;padding:14px 12px}
+.drawer.open{transform:translateX(0)}
+.drawerHead{background:linear-gradient(135deg,#0A3D2A,#0E7A4A);color:#fff;border-radius:14px;padding:12px;margin-bottom:10px}
+.menuItem{display:flex;align-items:center;gap:10px;background:#1E1E1E;border:1px solid #2A2A2A;border-radius:12px;padding:10px;margin:6px 0;cursor:pointer}
+.menuItem .pic{width:42px;height:42px;border-radius:12px;background:#2A2A2A;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.menuItem b{font-size:13px;display:block}.menuItem small{font-size:11px;color:#AAA;display:block}.menuItem .arrow{margin-left:auto;font-size:14px;color:#AAA}
+.sepMenu{position:fixed;inset:0;z-index:9000;background:#111;padding:60px 12px 100px;color:#fff;overflow-y:auto}
+.sepHead{display:flex;align-items:center;gap:10px;margin-bottom:10px}.sepHead button{width:40px;padding:10px;background:#FFC107;color:#000}
+.profilePic{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #FFC107;display:block;margin:8px auto;background:#0A3D2A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900}
+.keyBagCard{background:linear-gradient(135deg,#B8860B,#FFC107);border-radius:16px;padding:14px;text-align:center;color:#000}
+.officeGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:10px 0}
+.officeBox{background:#1E1E1E;border:1px solid #2A2A2A;border-radius:16px;padding:14px 6px;text-align:center;cursor:pointer}
+.officeBox .pic{font-size:28px;display:block}.officeBox b{font-size:11px;display:block;margin-top:6px;color:#fff}.officeBox small{font-size:9px;color:#AAA;display:block}
+.onlineRow{display:flex;gap:10px;overflow-x:auto;padding:6px 0}.onlineRow .onUser{text-align:center;flex-shrink:0;width:62px}.onlineRow .onAva{width:52px;height:52px;border-radius:50%;border:2px solid #25D366;background:#0A3D2A;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto}.onlineRow small{font-size:10px;display:block;margin-top:3px}
 </style></head><body>
-<!-- === CHUNK 2 BELOW === --><div id="toast" style="display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99999999;background:#FFC107;color:#000;padding:9px 12px;border-radius:10px;font-weight:800;font-size:12px;max-width:90%;text-align:center"></div>
-<button class="menuBtn" onclick="toggleDrawer()">☰</button>
-<div id="folder" class="folder"><h4>MY OFFICE MENU</h4><button onclick="openSepFromFolder('bg')">🏠 My Background</button><button onclick="openSepFromFolder('help')">❓ Help</button><button onclick="openSepFromFolder('settings')">⚙️ Settings</button><button onclick="openSepFromFolder('profile')">👤 My Profile</button><button onclick="openSepFromFolder('verify')">🪪 ID Verify</button><button onclick="toggleMode();toggleFolder()">🌙 Dark / Light</button><button onclick="toggleContact()">📞 Contact Us ▼</button><div id="contactSub" style="display:none"><button class="sub" onclick="openContact('email')">✉️ Email</button><button class="sub" onclick="openContact('telegram')">✈️ Telegram</button><button class="sub" onclick="openContact('google')">💬 Google Chat</button></div><button onclick="inviteFriend();toggleFolder()">👥 Invite Friend</button><button onclick="doLogout()" style="color:#FF6B6B">🚪 Logout</button><button class="close" onclick="toggleFolder()">Close ✕</button></div>
-<div id="payModal" class="payModal hidden"><div class="payCard"><h3 id="payTitle" style="margin:0;font-size:16px">Pay Keys?</h3><p class="small" id="payText" style="text-align:center;color:#444"></p><button class="btnGold" onclick="confirmPay()">Pay & Continue →</button><button class="btnWhite" onclick="closePay()">Cancel</button></div></div>
-<div id="keyPayModal" class="payModal hidden"><div class="payCard"><h3 id="keyPayTitle" style="margin:0;font-size:16px">Buy Keys</h3><p class="small" id="keyPayText" style="text-align:center;color:#444"></p><div id="keyPayBody"></div><button class="btnWhite" onclick="closeKeyPay()">Cancel</button></div></div>
-<div id="fullChat" class="fullChat hidden"><div class="fullChatHead"><button onclick="closeChat()" style="width:36px;background:transparent;color:#fff;padding:8px;margin:0">←</button><div style="flex:1;display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;gap:6px"><div class="profileChip"><div class="ava" id="myAva">Y</div><div><b id="myChatName">You</b><br><small>You • Online</small></div></div><div class="profileChip"><div class="ava" id="otherAva">O</div><div><b id="otherChatName">Other</b><br><small>Verified • Online</small></div></div></div><div id="chatHeadTitle" style="font-size:12px;font-weight:700;text-align:center">Chat</div></div><div style="width:36px"></div></div><div id="replyBar" style="display:none;background:#FFF3CD;padding:8px 10px;font-size:12px;border-left:4px solid #FFC107">Replying to: <b id="replyText"></b> <span onclick="cancelReply()" style="float:right;cursor:pointer">✕</span></div><div id="chatMsgsFull" class="chatMsgs chatBg"></div><div id="recBar" class="recBar"><span class="recDot"></span><b style="color:#E53935">● RECORDING</b> <span id="recTimer">00:00</span> <button onclick="stopAudio()" style="width:auto;padding:8px 14px;background:#E53935;color:#fff;margin-left:8px">⏹️ Stop</button></div><div style="display:flex;gap:6px;padding:10px;background:#fff;border-top:1px solid #EEE;align-items:center"><label for="chatFile" style="font-size:22px;cursor:pointer">📎</label><input id="chatFile" type="file" accept="image/*,.pdf,.doc,.docx" onchange="shareFile(this)" style="display:none"><input id="chatInputFull" placeholder="Type message..." style="flex:1"><button onclick="sendChatFull()" style="width:64px;background:#FFC107;color:#000">Send</button><button id="micBtn" onclick="startAudio()" style="width:44px;background:#0A3D2A;color:#fff">🎤</button></div></div>
-<div id="drawerOverlay" class="drawerOverlay" onclick="closeDrawer()"></div>
-<div id="drawer" class="drawer"><div class="drawerHead"><div style="display:flex;justify-content:space-between;align-items:center"><h3>👤 MY OFFICE — Menu</h3><button onclick="closeDrawer()" style="width:36px;padding:6px;background:rgba(255,255,255,.2);color:#fff;margin:0">✕</button></div><div id="drawerInfo" style="font-size:12px;color:#E8F5E9;margin-top:6px"></div><div style="background:rgba(255,255,255,.15);border-radius:10px;padding:8px;margin-top:8px;font-size:12px">🔑 <b id="drawerKeys">0</b> Keys • <span id="drawerStatus">PENDING</span></div></div><div id="drawerMenu"></div><button class="btnGold" onclick="closeDrawer();goLive()">🔴 Back to LIVE MARKET →</button><button class="btnOutline" onclick="doLogout()">🚪 Logout</button></div>
-<div id="sepMenu" class="sepMenu hidden"><div class="sepHead"><button onclick="closeSepMenu()">←</button><h3 id="sepTitle" style="flex:1;color:#fff">Menu</h3><div class="bellBtn" onclick="openNotif()">🔔<span class="bellBadge">3</span></div></div><div id="sepBody" style="flex:1"></div></div>
-<div id="notifDrawer" class="sepMenu hidden"><div class="sepHead"><button onclick="closeNotif()">←</button><h3 style="flex:1;color:#fff">🔔 Notifications</h3></div><div id="notifBody" style="flex:1"></div></div>
-<!-- === CHUNK 3 BELOW === --><div class="wrap"><div class="topbar"><div style="width:32px"></div><div class="brand">iLIVE <span>MARKET</span></div><div style="width:32px"></div></div>
-<div id="welcomeBox" style="flex:1;display:flex;flex-direction:column;justify-content:space-between"><div class="hero"><div class="logo">iL</div><h1>iLIVE MARKET</h1><p class="sub">Organized Nigerian LIVE Market</p><p class="promise">No One Is Invisible.</p><p class="caption">Real Work. Real People. Real Pay.<br>Every Skill Counts.</p><div class="crowd">👨🏾‍⚕️ 👩🏾‍⚕️ 👨🏾‍🔧 👩🏾‍🍳 👨🏾‍🌾 👩🏾‍💼 👨🏾‍🏭 👩🏾‍🎨</div><div class="crowdLabel">DOCTOR • NURSE • PLUMBER • CHEF • FARMER • TAILOR • WELDER • DRIVER</div><div class="boxes"><div class="box">🔍 Find Work<small>Jobs near you</small></div><div class="box">📝 Post Work<small>Hire trusted</small></div><div class="box">🛡️ Prove Trust<small>ID verified</small></div></div></div><div><button class="btnGold" onclick="goGetStarted()">Get Started →</button><button class="btnWhite" onclick="goLogin()">I Have Account — Login</button><p class="small">By continuing you agree to NDPC Terms.<br>We never sell your data.</p></div></div>
-<div id="ndpcBox" class="page hidden bgDark" style="justify-content:space-between"><div class="card"><h3>🛡️ NDPC Consent</h3><p class="small">We collect your phone, name, and ID photo to verify you. We never sell your data. Tap [I Agree] to continue.</p><div style="text-align:center;font-size:28px;margin:10px 0">🇳🇬 🛡️ 🤝 📜</div></div><div><button class="btnGold" onclick="agreeNDPC()">I Agree — Continue</button><button class="btnWhite" onclick="declineNDPC()" style="border-color:#E53935">Decline — Cannot Continue</button><div id="ndpcMsg" class="small"></div></div></div>
-<div id="signupBox" class="page hidden bgDark"><div class="card"><h3>📝 Create Account</h3><p class="small">ID + Live Selfie must match. After signup you can VIEW market, but you CANNOT do tasks until Admin approves.</p><div style="text-align:center;font-size:22px">🪪 📷 ✅</div></div><div class="card"><label class="lbl">Phone Number * +234</label><input id="suPhone" placeholder="e.g. 08031234567" type="tel"><label class="lbl">Surname * As on ID</label><input id="suSurname" placeholder="Surname"><label class="lbl">First Name * As on ID</label><input id="suFirst" placeholder="First Name"><label class="lbl">Middle Name (Optional)</label><input id="suMiddle" placeholder="Middle Name"><label class="lbl">Password * Min 6</label><div style="position:relative"><input id="suPass" placeholder="Create Password" type="password" style="padding-right:44px"><span onclick="togglePass('suPass')" style="position:absolute;right:12px;top:14px;cursor:pointer">👁️</span></div><label class="lbl">Confirm Password *</label><div style="position:relative"><input id="suPass2" placeholder="Type Again" type="password" style="padding-right:44px"><span onclick="togglePass('suPass2')" style="position:absolute;right:12px;top:14px;cursor:pointer">👁️</span></div><label class="lbl">Email (Optional)</label><input id="suEmail" placeholder="Email or leave empty"><button class="btnWhite" onclick="skipEmail()">SKIP Email</button></div>
-<!-- === CHUNK 4 BELOW === --><div class="card"><label class="lbl">State *</label><select id="suState"><option value="">Select State</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option><option>FCT - Abuja</option></select><label class="lbl">LGA *</label><input id="suLga" placeholder="e.g. Ohafia, Ikeja"><label class="lbl">ID Type *</label><select id="suIdType"><option value="">Select ID Type</option><option>NIN Slip</option><option>Voter Card</option><option>Passport</option><option>Driver Licence</option></select></div><div class="card"><label class="lbl">Upload ID Front Photo *</label><label class="uploadBtn" for="suIdFile">🪪 Upload ID Photo</label><input id="suIdFile" type="file" accept="image/*" onchange="previewID(this)" style="display:none"><div id="idFileName" class="fileName">✅ ID Selected</div><img id="idPreview" class="preview"><label class="lbl">Live Selfie Holding ID * Camera Only</label><label class="uploadBtn" for="suSelfieFile" style="background:#FFC107;color:#000">📷 Take Live Selfie — Camera</label><input id="suSelfieFile" type="file" accept="image/*" capture="user" onchange="previewSelfie(this)" style="display:none"><div id="selfieFileName" class="fileName">✅ Selfie Taken</div><img id="selfiePreview" class="selfiePreview"></div><div style="margin-top:auto;padding-top:10px"><button class="btnGold" onclick="doSignup()">✨ Create Account →</button><div id="signupMsg" class="small" style="background:#2A2A2A;padding:10px;border-radius:10px"></div><button class="btnOutline" onclick="backToWelcome()">← Back to Welcome</button></div></div>
-<div id="loginBox" class="page hidden bgDark"><div class="card"><h3>🔐 Login</h3><p class="small">Login with Phone + Password.</p><div style="text-align:center;font-size:26px">🔐 🇳🇬</div></div><div class="card"><label class="lbl">Phone Number</label><input id="loginPhone" placeholder="e.g. 08031234567" type="tel"><label class="lbl">Password</label><div style="position:relative"><input id="loginPass" placeholder="Password" type="password" style="padding-right:44px"><span onclick="togglePass('loginPass')" style="position:absolute;right:12px;top:14px;cursor:pointer">👁️</span></div><div id="loginMsg" class="small"></div></div><div style="margin-top:auto;padding-top:10px"><button class="btnGold" onclick="doLogin()">🔓 Login</button><button class="btnGreen" onclick="approveForTest()">✅ Approve Me For Test — Demo Admin</button><button class="btnWhite" style="border-color:#E53935" onclick="rejectForTest()">❌ Reject Me For Test — Demo Admin</button><button class="btnOutline" onclick="backToWelcome()">← Back to Welcome</button><button class="btnWhite" onclick="showSignupFromLogin()">No account? Create Account →</button></div></div>
-<div id="homeBox" class="page hidden bgDark" style="padding-bottom:0;overflow:hidden"><div class="stickyHead"><div id="viewOnlyBanner" style="display:none;background:#FFF3CD;border:1px solid #FFC107;padding:6px;border-radius:8px;font-size:11px;color:#664d03;margin-bottom:6px">⏳ <b>VIEW ONLY — Waiting Approval.</b> You can see LIVE market, but you CANNOT do tasks until Admin approves.</div><div style="display:flex;justify-content:space-between;align-items:center"><div><h3>LIVE MARKET 🔴</h3><div class="small">Real jobs near you — Updated LIVE</div></div><div style="display:flex;gap:8px;align-items:center"><div class="bellBtn" onclick="openNotif()" style="background:#1E1E1E">🔔<span class="bellBadge">3</span></div><span style="background:#0A7A4A;color:#fff;padding:5px 8px;border-radius:999px;font-size:10px;font-weight:800">● LIVE</span></div></div><label class="lbl" style="color:#fff;margin-top:8px">Search Work</label><input id="searchInput" placeholder="Search e.g. Plumber, Lagos..." oninput="renderJobs()" style="background:#1E1E1E;margin-bottom:6px"><div style="background:rgba(255,255,255,.08);padding:5px;border-radius:9px"><span class="chip active" onclick="setCat('All',this)">All</span><span class="chip" onclick="setCat('Plumber',this)">🔧 Plumber</span><span class="chip" onclick="setCat('Electrician',this)">⚡ Electrician</span><span class="chip" onclick="setCat('Doctor',this)">🩺 Doctor</span><span class="chip" onclick="setCat('Nurse',this)">👩🏾‍⚕️ Nurse</span><span class="chip" onclick="setCat('Tailor',this)">✂️ Tailor</span><span class="chip" onclick="setCat('Driver',this)">🚗 Driver</span><span class="chip" onclick="setCat('Chef',this)">👨🏾‍🍳 Chef</span><span class="chip" onclick="setCat('Farmer',this)">🌾 Farmer</span><span class="chip" onclick="setCat('Custom',this)">✏️ Custom</span></div></div><div style="flex:1;overflow-y:auto;padding:6px 2px 80px"><div id="jobsList"></div></div></div>
-<!-- === CHUNK 5 BELOW === --><div id="officeBox" class="page hidden bgDark" style="padding-bottom:0;overflow:hidden"><div class="stickyProfile"><div style="display:flex;align-items:center;gap:10px"><div id="officeAvatar" style="width:54px;height:54px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;flex-shrink:0;overflow:hidden">O</div><div style="flex:1;min-width:0"><div style="font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="officeName">Okwara Kalu</div><div style="font-size:11px;color:#AAA">Passport: <span id="officePassport">ILIVE-NG-945322</span></div><div style="margin-top:4px"><span style="background:#0A7A4A;color:#fff;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800" id="officeStatus">✅ APPROVED</span></div></div><div style="display:flex;gap:8px"><div class="bellBtn" onclick="openNotif()">🔔<span class="bellBadge">3</span></div><div class="bellBtn" onclick="openSepMenu('settings')">⚙️</div></div></div><div class="keyBagCard" style="margin-top:12px"><div style="font-size:12px;font-weight:800">🔑 KEY BAG</div><div style="font-size:26px;font-weight:900"><span id="officeKeys">256</span> Keys</div><div style="font-size:11px;font-weight:700">No Wallet — Keys Only • Keys Never Expire</div></div></div>
-<div style="flex:1;overflow-y:auto;padding:6px 2px 90px"><div style="display:flex;justify-content:space-between;align-items:center;margin:8px 2px"><b style="font-size:14px">MY OFFICE</b><span style="font-size:11px;color:#FFC107;font-weight:800" onclick="toggleDrawer()">☰ Open Menu →</span></div><div class="officeGrid"><div class="officeBox" onclick="goPostWork()"><span class="pic">📝</span><b>Post Work</b><small>Hire Someone</small></div><div class="officeBox" onclick="goMyJobs()"><span class="pic">💼</span><b>My Jobs</b><small>Your Work</small></div><div class="officeBox" onclick="openChats()"><span class="pic">💬</span><b>Chats</b><small>Messages</small></div><div class="officeBox" onclick="openKeyBag()"><span class="pic">🔑</span><b>Key Bag</b><small><span id="gridKeys">256</span> Keys</small></div><div class="officeBox" onclick="openSepMenu('skills')"><span class="pic">🛠️</span><b>My Skills</b><small>What You Do</small></div><div class="officeBox" onclick="openSepMenu('reviews')"><span class="pic">⭐</span><b>Reviews</b><small>Your Stars</small></div><div class="officeBox" onclick="openSepMenu('saved')"><span class="pic">❤️</span><b>Saved Jobs</b><small>Saved</small></div><div class="officeBox" onclick="openSepMenu('history')"><span class="pic">📜</span><b>History</b><small>Past Work</small></div><div class="officeBox" onclick="openSepMenu('avail')"><span class="pic">🟢</span><b>Availability</b><small>Online / Busy</small></div><div class="officeBox" onclick="inviteFriend()"><span class="pic">👥</span><b>Invite Friends</b><small>Get Keys</small></div><div class="officeBox" onclick="openSepMenu('help')"><span class="pic">❓</span><b>Help</b><small>Support</small></div></div><div class="card"><b style="font-size:13px">💡 How Keys Work</b><p class="small" style="text-align:left">1 Key = 1 Job Unlock. Buy Keys in Key Bag. Keys Never Expire. No Wallet. No Bank Inside App.</p></div></div></div>
-<div class="bottomNav" id="bottomNav" style="display:none"><button id="navLive" onclick="goLive()">🔴 LIVE MARKET</button><button id="navOffice" onclick="goOffice()">👤 MY OFFICE</button></div>
+<div id="toast" style="display:none;position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:99999999;background:#FFC107;color:#000;padding:9px 12px;border-radius:10px;font-weight:800;font-size:12px;max-width:90%;text-align:center"></div>
+
+<!-- FIXED TOP HEADER - NEVER SCROLLS -->
+<div class="topbar">
+  <div style="width:32px"></div>
+  <div class="brand">iLIVE <span>MARKET</span></div>
+  <div class="bellBtn" onclick="openNotif()">🔔<span class="bellBadge" id="notifCount">0</span></div>
 </div>
-<!-- === CHUNK 6 BELOW === --><script>
-let users=JSON.parse(localStorage.getItem('ilive_users')||'[]'),currentUser=JSON.parse(localStorage.getItem('ilive_current')||'null'),jobs=JSON.parse(localStorage.getItem('ilive_jobs')||'null'),keys=parseInt(localStorage.getItem('ilive_keys')||'256'),curCat='All',curChat=null,replyTo=null,recTimer=null,recSec=0,pendingPay=null;
-if(!jobs){jobs=[{id:1,title:'Plumber Needed in Ikeja',cat:'Plumber',price:15000,loc:'Ikeja, Lagos',poster:'Adaeze O.',desc:'Fix leaking pipe.',img:'🔧'},{id:2,title:'Nurse for Home Care - Lekki',cat:'Nurse',price:25000,loc:'Lekki, Lagos',poster:'Tunde B.',desc:'Home care 8am-4pm.',img:'👩🏾‍⚕️'},{id:3,title:'Tailor - 3 Ankara Gowns',cat:'Tailor',price:18000,loc:'Surulere, Lagos',poster:'Funke A.',desc:'3 Ankara gowns.',img:'✂️'},{id:4,title:'Driver - Abuja to Kaduna',cat:'Driver',price:35000,loc:'Abuja',poster:'Musa K.',desc:'Drive family.',img:'🚗'},{id:5,title:'Chef for Party - 50 People',cat:'Chef',price:40000,loc:'Lekki, Lagos',poster:'Chiamaka N.',desc:'Jollof + Rice.',img:'👨🏾‍🍳'}];localStorage.setItem('ilive_jobs',JSON.stringify(jobs));}
-function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
-function hideAll(){['welcomeBox','ndpcBox','signupBox','loginBox','homeBox','officeBox'].forEach(id=>{let e=document.getElementById(id);if(e)e.classList.add('hidden')})}
-function showBottom(v){document.getElementById('bottomNav').style.display=v?'flex':'none'}
-function goGetStarted(){hideAll();document.getElementById('ndpcBox').classList.remove('hidden')}
-function agreeNDPC(){hideAll();document.getElementById('signupBox').classList.remove('hidden')}
-function declineNDPC(){document.getElementById('ndpcMsg').textContent='❌ You must agree to continue.'}
-function backToWelcome(){hideAll();document.getElementById('welcomeBox').classList.remove('hidden');showBottom(false)}
-function goLogin(){hideAll();document.getElementById('loginBox').classList.remove('hidden')}
-function showSignupFromLogin(){hideAll();document.getElementById('signupBox').classList.remove('hidden')}
-function togglePass(id){let e=document.getElementById(id);e.type=e.type==='password'?'text':'password'}
-function toggleMode(){document.body.classList.toggle('light');toast('Theme Changed')}
-function toggleFolder(){let f=document.getElementById('folder');f.style.display=f.style.display==='block'?'none':'block'}
-function toggleDrawer(){let d=document.getElementById('drawer'),o=document.getElementById('drawerOverlay');d.classList.toggle('open');o.style.display=d.classList.contains('open')?'block':'none';updateDrawer()}
-function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerOverlay').style.display='none'}
-function updateDrawer(){if(!currentUser)return;document.getElementById('drawerInfo').innerHTML='<b>'+currentUser.first+' '+currentUser.surname+'</b><br>'+currentUser.phone+' • '+currentUser.state;document.getElementById('drawerKeys').textContent=keys;document.getElementById('drawerStatus').textContent=currentUser.status||'PENDING';let m=document.getElementById('drawerMenu');m.innerHTML='';[['🏠','My Background','bg'],['❓','Help','help'],['⚙️','Settings','settings'],['👤','My Profile','profile'],['🪪','ID Verify','verify'],['🛠️','My Skills','skills'],['⭐','Reviews','reviews'],['❤️','Saved Jobs','saved'],['📜','History','history'],['🟢','Availability','avail']].forEach(it=>{m.innerHTML+='<div class="menuItem" onclick="closeDrawer();openSepMenu(\''+it[2]+'\')"><div class="pic">'+it[0]+'</div><div><b>'+it[1]+'</b></div><div class="arrow">›</div></div>'});m.innerHTML+='<div class="menuItem" onclick="toggleMode()"><div class="pic">🌙</div><div><b>Dark / Light</b></div></div><div class="menuItem" onclick="openContact(\'email\')"><div class="pic">📞</div><div><b>Contact Us</b><small>Email / Telegram / Google Chat</small></div></div><div class="menuItem" onclick="inviteFriend()"><div class="pic">👥</div><div><b>Invite Friend</b></div></div>';}
-function toggleContact(){let e=document.getElementById('contactSub');e.style.display=e.style.display==='block'?'none':'block'}
-function openContact(t){toast(t==='email'?'✉️ support@ilivemarket.ng':t==='telegram'?'✈️ @iLIVEMARKET':'💬 Google Chat');document.getElementById('folder').style.display='none';closeDrawer()}
-function inviteFriend(){let txt='Join iLIVE MARKET - Real Work, Real Pay! '+location.href;if(navigator.share){navigator.share({title:'iLIVE MARKET',text:txt})}else{navigator.clipboard.writeText(txt);toast('📋 Link Copied')}}
-function doLogout(){localStorage.removeItem('ilive_current');currentUser=null;closeDrawer();document.getElementById('folder').style.display='none';hideAll();document.getElementById('welcomeBox').classList.remove('hidden');showBottom(false);toast('Logged Out')}
-function openSepFromFolder(k){document.getElementById('folder').style.display='none';openSepMenu(k)}
-function skipEmail(){document.getElementById('suEmail').value='';toast('Email Skipped')}
-function previewID(el){if(el.files[0]){document.getElementById('idFileName').style.display='block';let r=new FileReader();r.onload=e=>{let p=document.getElementById('idPreview');p.src=e.target.result;p.style.display='block'};r.readAsDataURL(el.files[0])}}
-function previewSelfie(el){if(el.files[0]){document.getElementById('selfieFileName').style.display='block';let r=new FileReader();r.onload=e=>{let p=document.getElementById('selfiePreview');p.src=e.target.result;p.style.display='block'};r.readAsDataURL(el.files[0])}}
-function doSignup(){let ph=document.getElementById('suPhone').value.trim(),sur=document.getElementById('suSurname').value.trim(),fir=document.getElementById('suFirst').value.trim(),p1=document.getElementById('suPass').value,p2=document.getElementById('suPass2').value,st=document.getElementById('suState').value,lga=document.getElementById('suLga').value.trim(),idt=document.getElementById('suIdType').value;if(!ph||!sur||!fir||!st||!lga||!idt){toast('❌ Fill all * fields');return}if(p1.length<6){toast('❌ Password min 6');return}if(p1!==p2){toast('❌ Passwords do not match');return}if(users.find(u=>u.phone===ph)){toast('❌ Phone exists - Login');return}let u={phone:ph,surname:sur,first:fir,pass:p1,state:st,lga:lga,idType:idt,status:'PENDING',passport:'ILIVE-NG-'+Math.floor(100000+Math.random()*899999)};users.push(u);localStorage.setItem('ilive_users',JSON.stringify(users));currentUser=u;localStorage.setItem('ilive_current',JSON.stringify(u));toast('✅ Account Created');goHome(true)}
-function doLogin(){let ph=document.getElementById('loginPhone').value.trim(),p=document.getElementById('loginPass').value;let u=users.find(x=>x.phone===ph&&x.pass===p);if(!u){document.getElementById('loginMsg').textContent='❌ Wrong Phone or Password';return}currentUser=u;localStorage.setItem('ilive_current',JSON.stringify(u));toast('Welcome '+u.first);goHome(false)}
-function approveForTest(){if(!currentUser){let u=users[users.length-1];if(!u){toast('Create account first');return}currentUser=u}currentUser.status='APPROVED';localStorage.setItem('ilive_current',JSON.stringify(currentUser));users=users.map(x=>x.phone===currentUser.phone?currentUser:x);localStorage.setItem('ilive_users',JSON.stringify(users));toast('✅ APPROVED');goHome(false)}
-function rejectForTest(){if(!currentUser){toast('Create account first');return}currentUser.status='REJECTED';localStorage.setItem('ilive_current',JSON.stringify(currentUser));toast('❌ REJECTED');goHome(true)}
-function goHome(v){hideAll();document.getElementById('homeBox').classList.remove('hidden');showBottom(true);document.getElementById('navLive').classList.add('on');document.getElementById('navOffice').classList.remove('on');document.getElementById('viewOnlyBanner').style.display=(!currentUser||currentUser.status!=='APPROVED')?'block':'none';renderJobs();updateOffice()}
-function goLive(){if(!currentUser){goLogin();return}goHome(false)}
-function goOffice(){if(!currentUser){goLogin();return}if(currentUser.status!=='APPROVED'){toast('⏳ Waiting Approval');goHome(true);return}hideAll();document.getElementById('officeBox').classList.remove('hidden');showBottom(true);document.getElementById('navOffice').classList.add('on');document.getElementById('navLive').classList.remove('on');updateOffice()}
-function updateOffice(){if(!currentUser)return;document.getElementById('officeName').textContent=currentUser.first+' '+currentUser.surname;document.getElementById('officePassport').textContent=currentUser.passport;document.getElementById('officeStatus').textContent=currentUser.status==='APPROVED'?'✅ APPROVED':'⏳ '+currentUser.status;document.getElementById('officeAvatar').textContent=currentUser.first.charAt(0).toUpperCase();document.getElementById('officeKeys').textContent=keys;document.getElementById('gridKeys').textContent=keys}
-function setCat(c,el){curCat=c;document.querySelectorAll('#homeBox .chip').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderJobs()}
-function renderJobs(){let q=(document.getElementById('searchInput')?.value||'').toLowerCase();let list=document.getElementById('jobsList');if(!list)return;list.innerHTML='';jobs.filter(j=>(curCat==='All'||j.cat===curCat)&&(j.title.toLowerCase().includes(q)||j.loc.toLowerCase().includes(q))).forEach(j=>{list.innerHTML+='<div class="job"><div style="display:flex;justify-content:space-between"><b>'+j.img+' '+j.title+'</b><span class="price">₦'+j.price.toLocaleString()+'</span></div><div class="poster"><div class="ava">'+j.poster.charAt(0)+'</div><div><b style="font-size:12px">'+j.poster+'</b><br><span style="font-size:10px;color:#AAA">✅ Verified • '+j.loc+'</span></div></div><div class="row">'+j.desc+'</div><div style="display:flex;gap:6px;margin-top:8px"><button class="btnGold" style="flex:1;margin:0;padding:10px" onclick="unlockJob('+j.id+')">🔑 Unlock - 1 Key</button><button class="btnWhite" style="flex:1;margin:0;padding:10px" onclick="chatJob('+j.id+')">💬 Chat</button></div></div>'});if(!list.innerHTML)list.innerHTML='<div class="card" style="text-align:center">No jobs found.</div>'}
-function unlockJob(id){if(!currentUser||currentUser.status!=='APPROVED'){toast('⏳ Waiting Approval');return}let j=jobs.find(x=>x.id===id);if(keys<1){openKeyBag();return}pendingPay={type:'unlock',job:j};document.getElementById('payTitle').textContent='Unlock Job - 1 Key?';document.getElementById('payText').textContent=j.title+' • ₦'+j.price.toLocaleString();document.getElementById('payModal').classList.remove('hidden')}
-function confirmPay(){if(pendingPay&&pendingPay.type==='unlock'){keys--;localStorage.setItem('ilive_keys',keys);updateOffice();toast('✅ Unlocked!')}closePay()}
-function closePay(){document.getElementById('payModal').classList.add('hidden')}
-function openKeyBag(){document.getElementById('keyPayTitle').textContent='Buy Keys - Balance: '+keys;document.getElementById('keyPayText').textContent='Keys Never Expire. No Wallet.';document.getElementById('keyPayBody').innerHTML='<button class="btnGold" onclick="buyKeys(1)">1 Key - ₦1,000</button><button class="btnGold" onclick="buyKeys(5)">5 Keys - ₦4,500 ⭐ BEST</button><button class="btnGold" onclick="buyKeys(10)">10 Keys - ₦8,000</button><button class="btnGold" onclick="buyKeys(20)">20 Keys - ₦15,000</button>';document.getElementById('keyPayModal').classList.remove('hidden')}
-function buyKeys(n){keys+=n;localStorage.setItem('ilive_keys',keys);updateOffice();closeKeyPay();toast('✅ +'+n+' Keys! Balance: '+keys)}
-function closeKeyPay(){document.getElementById('keyPayModal').classList.add('hidden')}
-function chatJob(id){let j=jobs.find(x=>x.id===id);curChat=j;document.getElementById('otherChatName').textContent=j.poster;document.getElementById('otherAva').textContent=j.poster.charAt(0);document.getElementById('myChatName').textContent=currentUser?currentUser.first:'You';document.getElementById('myAva').textContent=currentUser?currentUser.first.charAt(0):'Y';document.getElementById('chatHeadTitle').textContent=j.title+' • ₦'+j.price.toLocaleString();document.getElementById('fullChat').classList.remove('hidden');renderChat()}
-function renderChat(){let box=document.getElementById('chatMsgsFull');let msgs=JSON.parse(localStorage.getItem('ilive_chat_'+(curChat?.id||0))||'[]');box.innerHTML='';if(!msgs.length)box.innerHTML='<div class="msg">👋 Hello! I am interested. Is it still available?</div>';msgs.forEach(m=>{box.innerHTML+='<div class="msg '+(m.me?'me':'')+'">'+m.text+'<small>'+m.time+'</small></div>'});box.scrollTop=box.scrollHeight}
-function sendChatFull(){let inp=document.getElementById('chatInputFull');let t=inp.value.trim();if(!t||!curChat)return;let msgs=JSON.parse(localStorage.getItem('ilive_chat_'+curChat.id)||'[]');msgs.push({text:t,me:true,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});localStorage.setItem('ilive_chat_'+curChat.id,JSON.stringify(msgs));inp.value='';renderChat();setTimeout(()=>{let m2=JSON.parse(localStorage.getItem('ilive_chat_'+curChat.id)||'[]');m2.push({text:'Thanks! I will reply soon. ✅',me:false,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});localStorage.setItem('ilive_chat_'+curChat.id,JSON.stringify(m2));renderChat()},1200)}
-function cancelReply(){replyTo=null;document.getElementById('replyBar').style.display='none'}
-function closeChat(){document.getElementById('fullChat').classList.add('hidden')}
-function shareFile(el){if(el.files[0])toast('📎 Shared: '+el.files[0].name)}
-function startAudio(){document.getElementById('recBar').style.display='block';recSec=0;recTimer=setInterval(()=>{recSec++;document.getElementById('recTimer').textContent=String(Math.floor(recSec/60)).padStart(2,'0')+':'+String(recSec%60).padStart(2,'0')},1000);toast('🎤 Recording...')}
-function stopAudio(){clearInterval(recTimer);document.getElementById('recBar').style.display='none';toast('✅ Voice Note Sent')}
-function openNotif(){document.getElementById('notifDrawer').classList.remove('hidden');document.getElementById('notifBody').innerHTML='<div class="card">🔔 <b>New Job Near You!</b><p class="small" style="text-align:left">Plumber in Ikeja - ₦15,000</p></div><div class="card">✅ <b>Admin Approved You!</b><p class="small" style="text-align:left">You can now do tasks.</p></div><div class="card">💬 <b>New Message</b><p class="small" style="text-align:left">Adaeze: Is job available?</p></div>'}
-function closeNotif(){document.getElementById('notifDrawer').classList.add('hidden')}
-function openSepMenu(k){let t={bg:'🏠 My Background',help:'❓ Help',settings:'⚙️ Settings',profile:'👤 My Profile',verify:'🪪 ID Verify',skills:'🛠️ My Skills',reviews:'⭐ Reviews',saved:'❤️ Saved Jobs',history:'📜 History',avail:'🟢 Availability'};document.getElementById('sepTitle').textContent=t[k]||'Menu';let b=document.getElementById('sepBody');let u=currentUser||{first:'Guest',surname:'',phone:'',state:'',passport:'-'};if(k==='bg'){b.innerHTML='<div class="card"><b>Choose Background</b><button class="btnGold" onclick="setBg(\'dark\')">🌑 Dark Premium</button><button class="btnWhite" onclick="setBg(\'design\')">🎨 Design</button><button class="btnWhite" onclick="setBg(\'city\')">🏙️ City</button><button class="btnWhite" onclick="setBg(\'tools\')">🔧 Tools</button><label class="lbl">Upload Your Own</label><input type="file" accept="image/*" onchange="setCustomBg(this)"></div>'}else if(k==='help'){b.innerHTML='<div class="card"><b>How iLIVE Works</b><p class="small" style="text-align:left">1. Find / Post Work<br>2. Unlock with 1 Key<br>3. Chat + Agree Price<br>4. Do Work + Get Paid</p><button class="btnGold" onclick="openContact(\'email\')">📞 Contact Us</button></div>'}else if(k==='settings'){b.innerHTML='<div class="card"><b>Settings</b><button class="btnGold" onclick="toggleMode()">🌙 Dark / Light</button><button class="btnWhite" onclick="toast(\'Notifications ON\')">🔔 Notifications ON</button></div>'}else if(k==='profile'){b.innerHTML='<div class="card" style="text-align:center"><div class="profilePic">'+(u.first||'G').charAt(0)+'</div><b>'+u.first+' '+u.surname+'</b><p class="small">'+u.phone+' • '+u.state+' • '+u.passport+'</p><p class="small">Status: '+(u.status||'PENDING')+'</p></div>'}else if(k==='verify'){b.innerHTML='<div class="card"><b>ID Verify</b><p class="small" style="text-align:left">Status: '+(u.status||'PENDING')+'<br>ID Type: '+(u.idType||'-')+'</p><button class="btnGold" onclick="toast(\'ID Re-submitted\')">Re-submit ID</button></div>'}else if(k==='skills'){b.innerHTML='<div class="card"><b>My Skills</b><div><span class="chip" onclick="this.classList.toggle(\'active\')">🔧 Plumber</span><span class="chip" onclick="this.classList.toggle(\'active\')">⚡ Electrician</span><span class="chip" onclick="this.classList.toggle(\'active\')">✂️ Tailor</span><span class="chip" onclick="this.classList.toggle(\'active\')">🚗 Driver</span><span class="chip" onclick="this.classList.toggle(\'active\')">👨🏾‍🍳 Chef</span></div><button class="btnGold" onclick="toast(\'Skills Saved\')">Save Skills</button></div>'}else if(k==='reviews'){b.innerHTML='<div class="card"><b>⭐ Reviews - 4.8</b><p class="small" style="text-align:left">⭐⭐⭐⭐⭐ Very good! - Adaeze</p></div>'}else if(k==='saved'){b.innerHTML='<div class="card"><b>Saved Jobs</b><p class="small">No saved jobs yet.</p></div>'}else if(k==='history'){b.innerHTML='<div class="card"><b>History</b><p class="small">No past jobs yet.</p></div>'}else if(k==='avail'){b.innerHTML='<div class="card"><b>Availability</b><button class="btnGold" onclick="toast(\'You are ONLINE\')">🟢 Go ONLINE</button><button class="btnWhite" onclick="toast(\'You are BUSY\')">🔴 Go BUSY</button></div>'}else{b.innerHTML='<div class="card"><b>Menu</b></div>'}document.getElementById('sepMenu').classList.remove('hidden')}
-function closeSepMenu(){document.getElementById('sepMenu').classList.add('hidden')}
-function setBg(t){document.body.className='';if(t==='dark')document.body.classList.add('bgDark');if(t==='design')document.body.classList.add('bgDesign');if(t==='city')document.body.classList.add('bgCity');if(t==='tools')document.body.classList.add('bgTools');toast('Background Changed')}
-function setCustomBg(el){if(el.files[0]){let r=new FileReader();r.onload=e=>{document.body.style.backgroundImage='url('+e.target.result+')';document.body.classList.add('bgCustom')};r.readAsDataURL(el.files[0])}}
-function goPostWork(){if(!currentUser||currentUser.status!=='APPROVED'){toast('⏳ Waiting Approval');return}let tt=prompt('What work?');if(!tt)return;let p=prompt('Price?');let l=prompt('Location?');jobs.unshift({id:Date.now(),title:tt,cat:'Custom',price:parseInt(p)||0,loc:l||'Lagos',poster:currentUser.first+' '+currentUser.surname,desc:tt,img:'✏️'});localStorage.setItem('ilive_jobs',JSON.stringify(jobs));toast('✅ Job Posted!');goLive()}
-function goMyJobs(){toast('My Jobs - Check History');openSepMenu('history')}
-function openChats(){if(jobs.length)chatJob(jobs[0])}
-document.addEventListener('DOMContentLoaded',()=>{if(currentUser){goHome(currentUser.status!=='APPROVED')}else{hideAll();document.getElementById('welcomeBox').classList.remove('hidden')}});
-</script></body></html>
+
+<!-- ☰ BUTTON - OPENS PORTABLE FOLDER (FIXED) -->
+<button class="menuBtn" onclick="toggleFolder()">☰</button>
+
+<!-- PORTABLE FOLDER - SMALL, NOT FULL SCREEN -->
+<div id="folder" class="folder">
+  <h4>MY OFFICE MENU</h4>
+  <button onclick="openSepFromFolder('bg')">🏠 My Background</button>
+  <button onclick="openSepFromFolder('help')">❓ Help</button>
+  <button onclick="openSepFromFolder('settings')">⚙️ Settings</button>
+  <button onclick="openSepFromFolder('profile')">👤 My Profile</button>
+  <button onclick="openSepFromFolder('verify')">🪪 ID Verify</button>
+  <button onclick="toggleMode();toggleFolder()">🌙 Dark / Bright Mode</button>
+  <button onclick="toggleContact()">📞 Contact Us ▼</button>
+  <div id="contactSub" style="display:none">
+    <button class="sub" onclick="openContact('email')">✉️ Email</button>
+    <button class="sub" onclick="openContact('telegram')">✈️ Telegram</button>
+    <button class="sub" onclick="openContact('google')">💬 Google Chat</button>
+  </div>
+  <button onclick="openSepFromFolder('legal')">📜 Platform Legal Policies</button>
+  <button onclick="openSepFromFolder('usage')">📋 Platform Usage Policies</button>
+  <button onclick="openSepFromFolder('keysInfo')">🔑 What Are Keys + How Keys Are Used</button>
+  <button onclick="inviteFriend();toggleFolder()">👥 Invite Friend</button>
+  <button onclick="doLogout()" style="color:#FF6B6B">🚪 Logout</button>
+  <button class="close" onclick="toggleFolder()">Close ✕</button>
+</div>
+
+<!-- PAY MODAL - UNLOCK CHAT KEY -->
+<div id="payModal" class="payModal hidden">
+  <div class="payCard">
+    <h3 id="payTitle" style="margin:0;font-size:16px">Pay Keys?</h3>
+    <p class="small" id="payText" style="text-align:center;color:#444"></p>
+    <button class="btnGold" onclick="confirmPay()">Pay & Continue →</button>
+    <button class="btnWhite" onclick="closePay()">Cancel</button>
+  </div>
+</div>
+
+<!-- KEY SHOP MODAL - 3 STEPS -->
+<div id="keyPayModal" class="payModal hidden">
+  <div class="payCard">
+    <h3 id="keyPayTitle" style="margin:0;font-size:16px">Buy Keys</h3>
+    <p class="small" id="keyPayText" style="text-align:center;color:#444">Step 1 of 3: Select Keys</p>
+    <div id="keyPayBody"></div>
+    <button class="btnWhite" onclick="closeKeyPay()">Cancel</button>
+  </div>
+</div>
+
+<!-- FULL CHAT - TEXT + VOICE + GALLERY - ONLY AFTER UNLOCK -->
+<div id="fullChat" class="fullChat hidden">
+  <div class="fullChatHead">
+    <button onclick="closeChat()" style="width:36px;background:transparent;color:#fff;padding:8px;margin:0">←</button>
+    <div style="flex:1;display:flex;flex-direction:column;gap:4px">
+      <div style="display:flex;justify-content:space-between;gap:6px">
+        <div class="profileChip"><div class="ava" id="myAva">Y</div><div><b id="myChatName">You</b><br><small>You • Online</small></div></div>
+        <div class="profileChip"><div class="ava" id="otherAva">O</div><div><b id="otherChatName">Other</b><br><small>Verified • Online</small></div></div>
+      </div>
+      <div id="chatHeadTitle" style="font-size:12px;font-weight:700;text-align:center">Chat</div>
+    </div>
+    <div style="width:36px"></div>
+  </div>
+  <div id="replyBar" style="display:none;background:#FFF3CD;padding:8px 10px;font-size:12px;border-left:4px solid #FFC107">Replying to: <b id="replyText"></b> <span onclick="cancelReply()" style="float:right;cursor:pointer">✕</span></div>
+  <div id="chatMsgsFull" class="chatMsgs chatBg"></div>
+  <div id="recBar" class="recBar"><span class="recDot"></span><b style="color:#E53935">● RECORDING</b> <span id="recTimer">00:00</span> <button onclick="stopAudio()" style="width:auto;padding:8px 14px;background:#E53935;color:#fff;margin-left:8px">⏹️ Stop</button></div>
+  <div style="display:flex;gap:6px;padding:10px;background:#fff;border-top:1px solid #EEE;align-items:center">
+    <label for="chatFile" style="font-size:22px;cursor:pointer">📎</label>
+    <input id="chatFile" type="file" accept="image/*,.pdf,.doc,.docx" onchange="shareFile(this)" style="display:none">
+    <input id="chatInputFull" placeholder="Type message..." style="flex:1">
+    <button onclick="sendChatFull()" style="width:64px;background:#FFC107;color:#000">Send</button>
+    <button id="micBtn" onclick="startAudio()" style="width:44px;background:#0A3D2A;color:#fff">🎤</button>
+  </div>
+</div>
+
+<!-- MY OFFICE DRAWER -->
+<div id="drawerOverlay" class="drawerOverlay" onclick="closeDrawer()"></div>
+<div id="drawer" class="drawer">
+  <div class="drawerHead">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>👤 MY OFFICE — Menu</h3><button onclick="closeDrawer()" style="width:36px;padding:6px;background:rgba(255,255,255,.2);color:#fff;margin:0">✕</button></div>
+    <div id="drawerInfo" style="font-size:12px;color:#E8F5E9;margin-top:6px"></div>
+    <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:8px;margin-top:8px;font-size:12px">🔑 <b id="drawerKeys">0</b> Keys • <span id="drawerStatus">PENDING</span></div>
+  </div>
+  <div id="drawerMenu"></div>
+  <button class="btnGold" onclick="closeDrawer();goLive()">🔴 Back to LIVE MARKET →</button>
+  <button class="btnOutline" onclick="doLogout()">🚪 Logout</button>
+</div>
+
+<!-- SEPARATE MENU + NOTIF -->
+<div id="sepMenu" class="sepMenu hidden">
+  <div class="sepHead"><button onclick="closeSepMenu()">←</button><h3 id="sepTitle" style="flex:1;color:#fff">Menu</h3><div class="bellBtn" onclick="openNotif()">🔔<span class="bellBadge" id="notifCount2">0</span></div></div>
+  <div id="sepBody" style="flex:1"></div>
+</div>
+<div id="notifDrawer" class="sepMenu hidden">
+  <div class="sepHead"><button onclick="closeNotif()">←</button><h3 style="flex:1;color:#fff">🔔 Notifications</h3></div>
+  <div id="notifBody" style="flex:1"></div>
+      </div><div class="wrap">
+<div id="welcomeBox" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-top:50px">
+  <div class="hero">
+    <div class="logo">iL</div>
+    <h1>iLIVE MARKET</h1>
+    <p class="sub">Organized Nigerian LIVE Market</p>
+    <p class="promise">No One Is Invisible.</p>
+    <p class="caption">Real Work. Real People. Real Pay.<br>Every Skill Counts.</p>
+    <div class="crowd">👨🏾‍⚕️ 👩🏾‍⚕️ 👨🏾‍🔧 👩🏾‍🍳 👨🏾‍🌾 👩🏾‍💼 👨🏾‍🏭 👩🏾‍🎨</div>
+    <div class="crowdLabel">DOCTOR • NURSE • PLUMBER • CHEF • FARMER • TAILOR • WELDER • DRIVER</div>
+    <div class="boxes">
+      <div class="box">🔍 Find Work<small>Jobs near you</small></div>
+      <div class="box">📝 Post Work<small>Hire trusted</small></div>
+      <div class="box">🛡️ Prove Trust<small>ID verified</small></div>
+    </div>
+  </div>
+  <div>
+    <button class="btnGold" onclick="goGetStarted()">Get Started →</button>
+    <button class="btnWhite" onclick="goLogin()">I Have Account — Login</button>
+    <p class="small">By continuing you agree to NDPC Terms.<br>We never sell your data.</p>
+  </div>
+</div>
+
+<div id="ndpcBox" class="page hidden bgDark" style="justify-content:space-between">
+  <div class="card"><h3>🛡️ NDPC Consent</h3><p class="small">We collect your phone, name, and ID photo to verify you. We never sell your data. Tap [I Agree] to continue.</p><div style="text-align:center;font-size:28px;margin:10px 0">🇳🇬 🛡️ 🤝 📜</div></div>
+  <div><button class="btnGold" onclick="agreeNDPC()">I Agree — Continue</button><button class="btnWhite" onclick="declineNDPC()" style="border-color:#E53935">Decline — Cannot Continue</button><div id="ndpcMsg" class="small"></div></div>
+</div>
+
+<div id="signupBox" class="page hidden bgDark">
+  <div class="card"><h3>📝 Create Account</h3><p class="small">ID + Live Selfie must match. After signup you can VIEW market, but you CANNOT do tasks until Admin approves.</p><div style="text-align:center;font-size:22px">🪪 📷 ✅</div></div>
+  <div class="card">
+    <label class="lbl">Phone Number * +234</label><input id="suPhone" placeholder="e.g. 08031234567" type="tel">
+    <label class="lbl">Surname * As on ID</label><input id="suSurname" placeholder="Surname">
+    <label class="lbl">First Name * As on ID</label><input id="suFirst" placeholder="First Name">
+    <label class="lbl">Middle Name (Optional)</label><input id="suMiddle" placeholder="Middle Name">
+    <label class="lbl">Password * Min 6</label><div style="position:relative"><input id="suPass" placeholder="Create Password" type="password" style="padding-right:44px"><span onclick="togglePass('suPass')" style="position:absolute;right:12px;top:14px;cursor:pointer">👁️</span></div>
+    <label class="lbl">Confirm Password *</label><div style="position:relative"><input id="suPass2" placeholder="Type Again" type="password" style="padding-right:44px"><span onclick="togglePass('suPass2')" style="position:absolute;right:12px;top:14px;cursor:pointer">👁️</span></div>
+    <label class="lbl">Email (Optional)</label><input id="suEmail" placeholder="Email or leave empty"><button class="btnWhite" onclick="skipEmail()">SKIP Email</button>
+  </div>
+  <div class="card">
+    <label class="lbl">State *</label>
+    <select id="suState"><option value="">Select State</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option><option>FCT - Abuja</option></select>
+    <label class="lbl">LGA *</label><input id="suLga" placeholder="e.g. Ohafia, Ikeja">
+    <label class="lbl">ID Type *</label><select id="suIdType"><option value="">Select ID Type</option><option>NIN Slip</option><option>Voter Card</option><option>Passport</option><option>Driver Licence</option></select>
+  </div>
+  <div class="card">
+    <label class="lbl">Upload ID Front Photo *</label>
+    <label class="uploadBtn" for="suIdFile">🪪 Upload ID Photo</label>
+    <input id="suIdFile" type="file" accept="image/*" onchange="previewID(this)" style="display:none">
+    <div id="idFileName" class="fileName">✅ ID Selected</div><img id="idPreview" class="preview">
+    <label class="lbl">Live Selfie Holding ID * Camera Only</label>
+    <label class="uploadBtn" for="suSelfieFile" style="background:#FFC107;color:#000">📷 Take Live Selfie — Camera</label>
+    <input id="suSelfieFile" type="file" accept="image/*" capture="user" onchange="previewSelfie(this)" style="display:none">
+    <div id="selfieFileName" class="fileName">✅ Selfie Taken</div><img id="selfiePreview" class="selfiePreview">
+  </div>
+  <div style="margin-top:auto;padding-top:10px"><button class="btnGold" onclick="doSignup()">✨ Create Account →</button><div id="signupMsg" class="small" style="background:#2A2A2A;padding:10px;border-radius:10px"></div><button class="btnOutline" onclick="backToWelcome()">← Back to Welcome</button></div>
+</div>
+
+<div id="loginBox" class="page hidden bgDark">
+  <div class="card"><h3>🔐 Login</h3><p class="small">Login with Phone + Password.</p><div style="text-align:center;font-size:26px">🔐 🇳🇬</div></div>
+  <div class="card">
+    <label class="lbl">Phone Number</label><input id="loginPhone" placeholder="e.g. 08031234567" type="tel">
+    <label class="lbl">Password</label><div style="position:relative"><input id="loginPass" placeholder="Password" type="password" style="padding-right:44px"><span onclick="togglePass('loginPass')" style="position:absolute;right:12px;top:14px;cursor:pointer">👁️</span></div>
+    <div id="loginMsg" class="small"></div>
+  </div>
+  <div style="margin-top:auto;padding-top:10px">
+    <button class="btnGold" onclick="doLogin()">🔓 Login</button>
+    <button class="btnGreen" onclick="approveForTest()">✅ Approve Me For Test — Demo Admin</button>
+    <button class="btnWhite" style="border-color:#E53935" onclick="rejectForTest()">❌ Reject Me For Test — Demo Admin</button>
+    <button class="btnOutline" onclick="backToWelcome()">← Back to Welcome</button>
+    <button class="btnWhite" onclick="showSignupFromLogin()">No account? Create Account →</button>
+  </div><div id="homeBox" class="page hidden bgDark" style="padding-bottom:110px;overflow-y:auto">
+  <!-- FIXED HEADER INSIDE LIVE MARKET - PART OF ALGORITHM -->
+  <div style="position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#0B0B0C,#0A3D2A);margin:-60px -12px 0;padding:12px;border-radius:0 0 14px 14px">
+    <div id="viewOnlyBanner" style="display:none;background:#FFF3CD;border:1px solid #FFC107;padding:6px;border-radius:8px;font-size:11px;color:#664d03;margin-bottom:6px">⏳ <b>VIEW ONLY — Waiting Approval.</b> You can see LIVE market, but you CANNOT do tasks until Admin approves.</div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><h3>LIVE MARKET 🔴</h3><div class="small">Real jobs near you — Updated LIVE</div></div>
+      <div style="background:#FFC107;color:#000;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:900">🔴 <span id="liveCount">12</span> New</div>
+    </div>
+    <input id="searchInput" placeholder="🔍 Search skill, name, location..." oninput="renderJobs()" style="margin-top:8px">
+  </div>
+
+  <!-- SKILLED WORKERS - ONLINE NOW - BLACK NIGERIANS -->
+  <div class="card" style="margin-top:10px">
+    <b style="font-size:13px">👨🏾‍🔧 Skilled Workers — Online Now</b>
+    <div class="onlineRow" id="onlineRow"></div>
+  </div>
+
+  <!-- CATEGORIES - TEXT LIST, NOT IMAGES -->
+  <div class="card">
+    <b style="font-size:13px">📂 Categories</b>
+    <div style="margin-top:6px" id="catRow">
+      <span class="chip active" onclick="setCat('All',this)">All</span>
+      <span class="chip" onclick="setCat('Post Vacancy',this)">Post Vacancy</span>
+      <span class="chip" onclick="setCat('Hire Me',this)">Hire Me</span>
+      <span class="chip" onclick="setCat('Sell Property',this)">Sell Property</span>
+      <span class="chip" onclick="setCat('Sell Product',this)">Sell Product</span>
+      <span class="chip" onclick="setCat('Post Errand',this)">Post Errand</span>
+      <span class="chip" onclick="setCat('Rent Me',this)">Rent Me</span>
+    </div>
+  </div>
+
+  <!-- POST ACTIONS -->
+  <div style="display:flex;gap:8px">
+    <button class="btnGold" style="flex:1" onclick="openPostForm('Post Vacancy')">+ Post Vacancy</button>
+    <button class="btnGreen" style="flex:1" onclick="openPostForm('Hire Me')">+ Hire Me</button>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button class="btnWhite" style="flex:1" onclick="openPostForm('Sell Property')">🏠 Sell Property</button>
+    <button class="btnWhite" style="flex:1" onclick="openPostForm('Sell Product')">🛍️ Sell Product</button>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button class="btnWhite" style="flex:1" onclick="openPostForm('Post Errand')">🏃 Post Errand</button>
+    <button class="btnWhite" style="flex:1" onclick="openPostForm('Rent Me')">⏰ Rent Me</button>
+  </div>
+
+  <!-- LIVE FEED - 12+ UPDATES, RECYCLING -->
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 2px 2px">
+    <b style="font-size:13px">🔴 Live Updates</b>
+    <span style="font-size:11px;color:#FFC107;font-weight:800" onclick="renderJobs()">↻ Refresh</span>
+  </div>
+  <div id="jobsList"></div>
+
+  <div class="card" style="text-align:center">
+    <b>Join a Club? 🤝</b>
+    <p class="small" style="text-align:center">Find your people. Plumbers Club, Nurses Club, Drivers Club...</p>
+    <button class="btnGold" onclick="openSepFromFolder('clubs')">🤝 Join Club →</button>
+    <button class="btnOutline" onclick="openSepFromFolder('username')">🏷️ Rent Username →</button>
+  </div>
+</div>
+
+<!-- PORTABLE BOTTOM NAV - SMALL PILL -->
+<div class="bottomNav" id="bottomNav">
+  <button id="navLive" class="on" onclick="goLive()">🔴 Live Market</button>
+  <button id="navOffice" onclick="openOffice()">👤 My Office</button>
+</div>
+</div><!-- POST FORM - ONE FORM FOR ALL 6 TYPES -->
+<div id="postBox" class="sepMenu hidden">
+  <div class="sepHead">
+    <button onclick="closePostForm()">←</button>
+    <h3 id="postTitle" style="flex:1;color:#fff">Post Work</h3>
+  </div>
+  <div style="flex:1">
+    <div class="card">
+      <p class="small" id="postHint">Fill this form. It will appear in LIVE MARKET immediately.</p>
+      <label class="lbl">Category *</label>
+      <select id="pwCat" onchange="updatePostHint()">
+        <option>Post Vacancy</option>
+        <option>Hire Me</option>
+        <option>Sell Property</option>
+        <option>Sell Product</option>
+        <option>Post Errand</option>
+        <option>Rent Me</option>
+      </select>
+      <label class="lbl" id="pwTitleLbl">Title * e.g. Need Plumber in Ikeja</label>
+      <input id="pwTitle" placeholder="Enter title">
+      <label class="lbl">Location *</label>
+      <input id="pwLoc" placeholder="e.g. Ikeja, Lagos">
+      <label class="lbl">Price * e.g. ₦1,200 / ₦1,200/hr / ₦150,000</label>
+      <input id="pwPrice" placeholder="e.g. ₦1,200/hr">
+      <label class="lbl">Description *</label>
+      <textarea id="pwDesc" rows="3" placeholder="Describe the work, product, property or errand..."></textarea>
+      <label class="lbl">Photo (Optional) - Product / Property / Work</label>
+      <label class="uploadBtn" for="pwPhoto">📷 Add Photo</label>
+      <input id="pwPhoto" type="file" accept="image/*" onchange="previewPostPhoto(this)" style="display:none">
+      <img id="pwPhotoPreview" class="preview">
+      <div id="pwExtra"></div>
+    </div>
+    <div class="card" style="background:#FFF3CD;border-color:#FFC107">
+      <p class="small" style="color:#664d03;text-align:left">💡 <b>How it works:</b><br>
+      • <b>Post Vacancy:</b> You hire someone<br>
+      • <b>Hire Me:</b> You offer your skill<br>
+      • <b>Sell Property / Product:</b> You sell<br>
+      • <b>Post Errand:</b> Someone runs errand for you<br>
+      • <b>Rent Me:</b> Rent your time / service per hour/day</p>
+    </div>
+  </div>
+  <button class="btnGold" onclick="goPostWork()">🚀 Post To Live Market →</button>
+  <button class="btnOutline" onclick="closePostForm()">Cancel</button>
+</div>
+
+<!-- CLUBS + RENT USERNAME - INSIDE SAME ALGORITHM -->
+<div id="clubBox" class="sepMenu hidden">
+  <div class="sepHead"><button onclick="closeSepMenu()">←</button><h3 style="flex:1;color:#fff">🤝 Join Club</h3></div>
+  <div id="clubBody" style="flex:1"></div>
+</div>
+<div id="usernameBox" class="sepMenu hidden">
+  <div class="sepHead"><button onclick="closeSepMenu()">←</button><h3 style="flex:1;color:#fff">🏷️ Rent Username</h3></div>
+  <div style="flex:1">
+    <div class="card"><h3>Rent a Username</h3><p class="small">Rent a unique name for 30 days. Others see it in Live Market.</p></div>
+    <div class="card">
+      <label class="lbl">Choose Username *</label>
+      <input id="rentUserInput" placeholder="e.g. @BestPlumberLagos">
+      <label class="lbl">Duration</label>
+      <select id="rentUserDays"><option value="30">30 Days - 2 Keys</option><option value="7">7 Days - 1 Key</option></select>
+      <button class="btnGold" onclick="rentUsername()">🔑 Rent With Keys →</button>
+      <div id="rentUserMsg" class="small"></div>
+    </div>
+    <div class="card"><b>🔥 Popular Usernames</b><div id="popularUsernames" style="margin-top:6px"></div></div>
+  </div>
+  </div><script>
+// ===== PHASE 6: KEYS - FIXED ALGORITHM =====
+var keyStep = 1, keySelected = 1, keyPrice = 500;
+var pendingPay = null; // {type:'unlock', jobId:0}
+
+function getKeys(){ return parseInt(localStorage.getItem('ilive_keys')||'0'); }
+function setKeys(n){ localStorage.setItem('ilive_keys', String(n)); updateKeysUI(); }
+function updateKeysUI(){
+  var k = getKeys();
+  var d = document.getElementById('drawerKeys'); if(d) d.textContent = k;
+}
+
+// --- KEY SHOP: STEP 1 SELECT ---
+function openKeyBag(){
+  keyStep = 1; keySelected = 1; keyPrice = 500;
+  renderKeyStep1();
+  document.getElementById('keyPayModal').classList.remove('hidden');
+}
+function renderKeyStep1(){
+  document.getElementById('keyPayTitle').textContent = 'Buy Keys';
+  document.getElementById('keyPayText').textContent = 'Step 1 of 3: Select Keys';
+  document.getElementById('keyPayBody').innerHTML =
+    '<button class="btnGold" onclick="selectKeyPack(1,500)">1 Key - ₦500</button>'+
+    '<button class="btnWhite" onclick="selectKeyPack(4,1500)">4 Keys - ₦1,500 (Save ₦500)</button>'+
+    '<button class="btnWhite" onclick="selectKeyPack(6,2000)">6 Keys - ₦2,000 (Save ₦1,000)</button>'+
+    '<div style="display:flex;gap:6px"><input id="customKeyN" type="number" min="1" value="2" placeholder="Custom number"><button class="btnGreen" style="width:120px" onclick="selectCustomKey()">Custom</button></div>'+
+    '<p class="small" style="text-align:center">Custom: ₦400 per Key</p>';
+}
+function selectKeyPack(n,p){ keySelected=n; keyPrice=p; renderKeyStep2(); }
+function selectCustomKey(){
+  var n = parseInt(document.getElementById('customKeyN').value||'2');
+  if(!n || n<1) return toast('Enter number of Keys');
+  keySelected=n; keyPrice=n*400; renderKeyStep2();
+}
+// --- STEP 2 PAYMENT ---
+function renderKeyStep2(){
+  document.getElementById('keyPayText').textContent = 'Step 2 of 3: Payment';
+  document.getElementById('keyPayBody').innerHTML =
+    '<div class="card" style="color:#111"><b>'+keySelected+' Key(s) - ₦'+keyPrice.toLocaleString()+'</b><p class="small" style="text-align:center;color:#555">Choose payment method</p></div>'+
+    '<button class="btnGold" onclick="renderKeyStep3(\'Transfer\')">🏦 Bank Transfer</button>'+
+    '<button class="btnWhite" onclick="renderKeyStep3(\'Card\')">💳 Card</button>'+
+    '<button class="btnWhite" onclick="renderKeyStep3(\'USSD\')">📱 USSD</button>'+
+    '<button class="btnOutline" onclick="renderKeyStep1()">← Back</button>';
+}
+// --- STEP 3 CONFIRM ---
+function renderKeyStep3(method){
+  document.getElementById('keyPayText').textContent = 'Step 3 of 3: Confirm';
+  document.getElementById('keyPayBody').innerHTML =
+    '<div class="card" style="color:#111"><b>Confirm Payment</b><p class="small" style="text-align:center;color:#555">'+keySelected+' Key(s) - ₦'+keyPrice.toLocaleString()+' via '+method+'</p><p class="small" style="text-align:center">Demo: Tap Confirm to add Keys (Backend will verify in live version)</p></div>'+
+    '<button class="btnGold" onclick="confirmKeyBuy()">✅ Confirm & Get Keys</button>'+
+    '<button class="btnWhite" onclick="renderKeyStep2()">← Back</button>';
+}
+function confirmKeyBuy(){
+  setKeys(getKeys()+keySelected);
+  closeKeyPay(); toast('✅ '+keySelected+' Keys added. Balance: '+getKeys());
+}
+function closeKeyPay(){ document.getElementById('keyPayModal').classList.add('hidden'); }
+
+// --- UNLOCK CHAT KEY - NO BYPASS FIX ---
+function unlockJob(id){
+  if(!isApproved()) return toast('⏳ Waiting Approval. You cannot unlock yet.');
+  var job = jobs.find(function(j){return j.id==id});
+  if(!job) return;
+  // Already unlocked? Go straight to chat
+  var unlocked = JSON.parse(localStorage.getItem('ilive_unlocked')||'[]');
+  if(unlocked.includes(id)) return openChatDirect(id);
+  if(getKeys()<1){
+    pendingPay={type:'unlock',jobId:id};
+    document.getElementById('payTitle').textContent='Need 1 Key to Unlock Chat';
+    document.getElementById('payText').textContent='You have '+getKeys()+' Keys. Buy Keys to chat with '+job.poster+'?';
+    document.getElementById('payModal').classList.remove('hidden');
+    return;
+  }
+  pendingPay={type:'unlock',jobId:id};
+  document.getElementById('payTitle').textContent='Unlock Chat Key?';
+  document.getElementById('payText').textContent='Pay 1 Key to chat with '+job.poster+' about: '+job.title;
+  document.getElementById('payModal').classList.remove('hidden');
+}
+function confirmPay(){
+  if(!pendingPay) return closePay();
+  if(pendingPay.type==='unlock'){
+    if(getKeys()<1) return toast('No Keys. Buy Keys first.');
+    setKeys(getKeys()-1);
+    var unlocked = JSON.parse(localStorage.getItem('ilive_unlocked')||'[]');
+    if(!unlocked.includes(pendingPay.jobId)) unlocked.push(pendingPay.jobId);
+    localStorage.setItem('ilive_unlocked', JSON.stringify(unlocked));
+    var id = pendingPay.jobId; pendingPay=null; closePay(); openChatDirect(id);
+  }
+}
+function closePay(){ pendingPay=null; document.getElementById('payModal').classList.add('hidden'); }
+
+// --- GIFT KEY ---
+function giftKey(){
+  var phone = prompt('Enter friend phone to gift 1 Key:');
+  if(!phone) return;
+  if(getKeys()<1) return toast('No Keys to gift.');
+  setKeys(getKeys()-1); toast('🎁 1 Key gifted to '+phone);
+}
+  </script><script>
+// ===== PHASE 7: MY OFFICE + SEP MENU =====
+function openSepFromFolder(type){
+  toggleFolder(); // close portable folder
+  var sep = document.getElementById('sepMenu');
+  var title = document.getElementById('sepTitle');
+  var body = document.getElementById('sepBody');
+  sep.classList.remove('hidden');
+  if(type==='bg'){
+    title.textContent='🏠 My Background';
+    body.innerHTML='<div class="card"><b>Choose Background</b></div>'
+      +'<button class="btnGold" onclick="setBg(\'bgDark\')">🌑 Dark Dots</button>'
+      +'<button class="btnWhite" onclick="setBg(\'bgDesign\')">✨ Design</button>'
+      +'<button class="btnGreen" onclick="setBg(\'bgCity\')">🏙️ City Green</button>'
+      +'<button class="btnWhite" onclick="setBg(\'bgTools\')">🧰 Tools Light</button>';
+  }
+  if(type==='help'){
+    title.textContent='❓ Help';
+    body.innerHTML='<div class="card"><b>How iLIVE MARKET Works</b><p class="small" style="text-align:left">1. Create account + ID + Selfie<br>2. Wait for Admin Approval<br>3. Browse Live Market<br>4. Unlock Chat with 1 Key<br>5. Chat, agree, get paid<br>6. Buy more Keys in Key Shop</p></div>';
+  }
+  if(type==='settings'){
+    title.textContent='⚙️ Settings';
+    body.innerHTML='<div class="card"><b>Settings</b></div>'
+      +'<button class="btnWhite" onclick="toggleMode()">🌙 Dark / Bright Mode</button>'
+      +'<button class="btnOutline" onclick="toast(\'Notifications: ON\')">🔔 Notifications</button>';
+  }
+  if(type==='profile'){
+    title.textContent='👤 My Profile';
+    var u = currentUser||{};
+    body.innerHTML='<div class="profilePic">'+((u.first||'Y').charAt(0))+'</div>'
+      +'<div class="card" style="text-align:center"><b>'+(u.first||'')+' '+(u.surname||'')+'</b><p class="small" style="text-align:center">'+(u.phone||'')+'<br>'+(u.state||'')+' - '+(u.lga||'')+'<br>Status: '+(u.status||'PENDING')+'</p><p class="small" style="text-align:center">🔑 Keys: '+getKeys()+'</p></div>'
+      +'<button class="btnGold" onclick="openKeyBag()">🔑 Buy Keys</button>'
+      +'<button class="btnWhite" onclick="giftKey()">🎁 Gift Key</button>';
+  }
+  if(type==='verify'){
+    title.textContent='🪪 ID Verify';
+    body.innerHTML='<div class="card"><b>ID Verification</b><p class="small" style="text-align:left">Status: '+(currentUser?currentUser.status:'PENDING')+'<br>Admin checks your ID + Selfie match. If PENDING, wait. If REJECTED, create new account with correct ID.</p></div>';
+  }
+  if(type==='legal'){
+    title.textContent='📜 Platform Legal Policies';
+    body.innerHTML='<div class="card"><h3>Legal Policies</h3><p class="small" style="text-align:left">• NDPC Compliant - We never sell your data.<br>• You must use real ID.<br>• No fraud, no scam. Offenders are banned.<br>• Payments are between users. iLIVE MARKET connects people.</p></div>';
+  }
+  if(type==='usage'){
+    title.textContent='📋 Platform Usage Policies';
+    body.innerHTML='<div class="card"><h3>Usage Policies</h3><p class="small" style="text-align:left">• Be respectful in chat.<br>• No fake posts.<br>• 1 Key = 1 Chat Unlock.<br>• Do not share Keys outside app.<br>• Report abuse via Contact Us.</p></div>';
+  }
+  if(type==='keysInfo'){
+    title.textContent='🔑 What Are Keys?';
+    body.innerHTML='<div class="card"><h3>What Are Keys?</h3><p class="small" style="text-align:left">Keys unlock chats.<br>• 1 Key = 1 Chat Unlock<br>• 1 Key = ₦500, 4 Keys = ₦1,500, 6 Keys = ₦2,000<br>• Buy in Key Shop<br>• Gift Keys to friends<br>• Keys are per account, not per phone.</p></div><button class="btnGold" onclick="openKeyBag()">🔑 Buy Keys →</button>';
+  }
+  if(type==='clubs'){
+    title.textContent='🤝 Join Club';
+    body.innerHTML='<div class="card"><b>Choose a Club</b><p class="small" style="text-align:left">Join your trade. Meet people, get jobs faster.</p></div>'
+      +['👨🏾‍🔧 Plumbers Club','👩🏾‍⚕️ Nurses Club','👨🏾‍🌾 Farmers Club','🚗 Drivers Club','👩🏾‍🍳 Chefs Club','👨🏾‍🏭 Welders Club','💇🏾‍♀️ Beauty Club','📚 Teachers Club'].map(function(c){
+        return '<div class="menuItem" onclick="joinClub(\''+c+'\')"><div class="pic">'+c.split(' ')[0]+'</div><div><b>'+c+'</b><small>Tap to Join</small></div><div class="arrow">→</div></div>';
+      }).join('');
+  }
+  if(type==='username'){
+    title.textContent='🏷️ Rent Username';
+    document.getElementById('sepMenu').classList.add('hidden');
+    document.getElementById('usernameBox').classList.remove('hidden');
+    renderPopularUsernames(); return;
+  }
+}
+function closeSepMenu(){
+  document.getElementById('sepMenu').classList.add('hidden');
+  document.getElementById('clubBox').classList.add('hidden');
+  document.getElementById('usernameBox').classList.add('hidden');
+  document.getElementById('postBox').classList.add('hidden');
+}
+function joinClub(name){ toast('✅ Joined '+name); closeSepMenu(); }
+function setBg(cls){
+  document.body.classList.remove('bgDark','bgDesign','bgCity','bgTools');
+  document.body.classList.add(cls);
+  localStorage.setItem('ilive_bg',cls); toast('Background changed ✅');
+}
+function renderPopularUsernames(){
+  var list=['@BestPlumberLagos','@NurseFunke','@ChefTunde','@DriverEmeka','@TailorAisha','@PainterChidi'];
+  document.getElementById('popularUsernames').innerHTML=list.map(function(n){return '<span class="chip" onclick="document.getElementById(\'rentUserInput\').value=\''+n+'\'">'+n+'</span>';}).join('');
+}
+function rentUsername(){
+  var name=document.getElementById('rentUserInput').value.trim();
+  if(!name) return toast('Enter username');
+  var need=document.getElementById('rentUserDays').value==='30'?2:1;
+  if(getKeys()<need) return toast('Need '+need+' Keys. Buy Keys.');
+  setKeys(getKeys()-need);
+  localStorage.setItem('ilive_username',name);
+  document.getElementById('rentUserMsg').textContent='✅ @ Rented: '+name+' - Keys left: '+getKeys();
+  toast('✅ Username rented: '+name);
+}
+function openOffice(){
+  // Open drawer as My Office
+  closeSepMenu();
+  var d=document.getElementById('drawer'); var o=document.getElementById('drawerOverlay');
+  document.getElementById('drawerInfo').innerHTML = currentUser ? (currentUser.first+' '+currentUser.surname+'<br>'+currentUser.phone) : 'Guest - Please Login';
+  document.getElementById('drawerStatus').textContent = currentUser?currentUser.status:'PENDING';
+  updateKeysUI();
+  // Drawer menu
+  document.getElementById('drawerMenu').innerHTML =
+    '<div class="menuItem" onclick="closeDrawer();openSepFromFolder(\'profile\')"><div class="pic">👤</div><div><b>My Profile</b><small>View / Edit</small></div><div class="arrow">→</div></div>'+
+    '<div class="menuItem" onclick="closeDrawer();openChats()"><div class="pic">💬</div><div><b>My Chats</b><small>Unlocked chats only</small></div><div class="arrow">→</div></div>'+
+    '<div class="menuItem" onclick="closeDrawer();showMyPosts()"><div class="pic">📝</div><div><b>My Posts</b><small>Your Live Market posts</small></div><div class="arrow">→</div></div>'+
+    '<div class="menuItem" onclick="closeDrawer();openKeyBag()"><div class="pic">🔑</div><div><b>Key Bag - '+getKeys()+' Keys</b><small>Buy / Gift Keys</small></div><div class="arrow">→</div></div>'+
+    '<div class="menuItem" onclick="closeDrawer();openSepFromFolder(\'clubs\')"><div class="pic">🤝</div><div><b>Join Club</b><small>Find your people</small></div><div class="arrow">→</div></div>'+
+    '<div class="menuItem" onclick="closeDrawer();openSepFromFolder(\'username\')"><div class="pic">🏷️</div><div><b>Rent Username</b><small>'+(localStorage.getItem('ilive_username')||'No username yet')+'</small></div><div class="arrow">→</div></div>'+
+    '<div class="menuItem" onclick="closeDrawer();openSepFromFolder(\'bg\')"><div class="pic">🏠</div><div><b>My Background</b><small>Change theme</small></div><div class="arrow">→</div></div>';
+  d.classList.add('open'); o.style.display='block';
+  // Bottom nav state
+  document.getElementById('navLive').classList.remove('on'); document.getElementById('navOffice').classList.add('on');
+}
+function showMyPosts(){
+  var sep=document.getElementById('sepMenu'); sep.classList.remove('hidden');
+  document.getElementById('sepTitle').textContent='📝 My Posts';
+  var me = currentUser? currentUser.first+' '+currentUser.surname : 'You';
+  var mine = jobs.filter(function(j){return j.poster===me});
+  document.getElementById('sepBody').innerHTML = mine.length? mine.map(function(j){return '<div class="job"><b>'+j.title+'</b><div class="row">'+j.cat+' • '+j.loc+'</div><div class="price">'+j.price+'</div></div>';}).join('') : '<div class="card"><p class="small">No posts yet. Post in Live Market.</p></div><button class="btnGold" onclick="closeSepMenu();openPostForm(\'Hire Me\')">+ Post Now</button>';
+}
+  </script><script>
+// ===== PHASE 8: CORE ALGORITHM - FIXED =====
+var currentUser = null;
+var curCat = 'All';
+var jobs = [];
+var chats = {};
+var currentChatId = null;
+var notifs = [];
+
+// --- NIGERIAN DEFAULT JOBS - 12 - BLACK NIGERIANS ONLY - ₦ ---
+var defaultJobs = [
+{id:1,cat:'Hire Me',title:'Expert Plumber - Fix Leaks, Install Tanks',loc:'Ikeja, Lagos',desc:'10 years experience. Fix all pipe leaks, install water tanks, bathrooms.',price:'₦1,200/hr',poster:'Aisha Bello',rating:'⭐ 4.8',avatar:'👩🏾‍🔧'},
+{id:2,cat:'Hire Me',title:'Licensed Electrician - Wiring & Solar',loc:'Surulere, Lagos',desc:'House wiring, inverter & solar installation, repairs.',price:'₦1,500/hr',poster:'Chinedu Okafor',rating:'⭐ 4.9',avatar:'👨🏾‍🔧'},
+{id:3,cat:'Hire Me',title:'Home Cleaner - Deep Cleaning',loc:'Lekki, Lagos',desc:'Deep cleaning for homes, offices, post-construction.',price:'₦900/hr',poster:'Funke Adeyemi',rating:'⭐ 4.7',avatar:'👩🏾‍💼'},
+{id:4,cat:'Hire Me',title:'Painter - Interior & Exterior',loc:'Garki, Abuja',desc:'Clean painting, POP, wall design.',price:'₦1,100/hr',poster:'Tunde Bakare',rating:'⭐ 4.6',avatar:'👨🏾‍🎨'},
+{id:5,cat:'Hire Me',title:'Car Mechanic - Engine & Diagnostics',loc:'Port Harcourt, Rivers',desc:'Engine repair, diagnostics, servicing.',price:'₦2,000/hr',poster:'Emeka Nwosu',rating:'⭐ 4.8',avatar:'👨🏾‍🔧'},
+{id:6,cat:'Post Vacancy',title:'Need Driver - School Bus, Ikeja',loc:'Ikeja, Lagos',desc:'Need reliable driver, valid licence, 5 days/week.',price:'₦80,000/mo',poster:'Grace Eze',rating:'⭐ 4.9',avatar:'👩🏾'},
+{id:7,cat:'Post Vacancy',title:'Need Tailor - Fashion House',loc:'Yaba, Lagos',desc:'Tailor for ankara & suits. Full time.',price:'₦60,000/mo',poster:'Musa Ibrahim',rating:'⭐ 4.7',avatar:'👨🏾'},
+{id:8,cat:'Sell Property',title:'2 Bedroom Flat - Lekki',loc:'Lekki, Lagos',desc:'2 bed, POP, parking, water. Inspection free.',price:'₦1,200,000/yr',poster:'Adaobi Okonkwo',rating:'⭐ 5.0',avatar:'🏠'},
+{id:9,cat:'Sell Property',title:'Plot of Land - Abuja',loc:'Kubwa, Abuja',desc:'Full plot, C of O, fenced.',price:'₦4,500,000',poster:'Yusuf Bello',rating:'⭐ 4.8',avatar:'🏡'},
+{id:10,cat:'Sell Product',title:'Fresh Catfish - Farm Direct',loc:'Ibadan, Oyo',desc:'Fresh catfish, 1kg+. Delivery available.',price:'₦3,500/kg',poster:'Blessing Ojo',rating:'⭐ 4.9',avatar:'🐟'},
+{id:11,cat:'Post Errand',title:'Pick Up Parcel - Computer Village',loc:'Ikeja, Lagos',desc:'Pick parcel and deliver to Surulere today.',price:'₦2,500',poster:'Kola Ade',rating:'⭐ 4.6',avatar:'🏃🏾'},
+{id:12,cat:'Rent Me',title:'Rent Me - Event MC & DJ',loc:'Lagos',desc:'MC + DJ for weddings, birthdays. Full setup.',price:'₦25,000/day',poster:'Femi Alabi',rating:'⭐ 4.9',avatar:'🎤'}
+];
+function loadJobs(){
+  var saved = localStorage.getItem('ilive_jobs');
+  if(saved){ try{ jobs = JSON.parse(saved); if(!jobs.length) jobs = defaultJobs.slice(); }catch(e){ jobs = defaultJobs.slice(); } }
+  else jobs = defaultJobs.slice();
+}
+function saveJobs(){ localStorage.setItem('ilive_jobs', JSON.stringify(jobs)); }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// --- RENDER - FIXED AND FILTER ---
+function renderJobs(){
+  var q=(document.getElementById('searchInput').value||'').toLowerCase();
+  var list=jobs.filter(function(j){
+    var catOk=(curCat==='All'||j.cat===curCat);
+    var qOk=!q||(j.title||'').toLowerCase().includes(q)||(j.loc||'').toLowerCase().includes(q)||(j.poster||'').toLowerCase().includes(q);
+    return catOk && qOk; // FIX: AND, not OR
+  });
+  document.getElementById('liveCount').textContent=list.length;
+  document.getElementById('jobsList').innerHTML=list.map(function(j){
+    return '<div class="job"><div class="poster"><div class="ava">'+j.avatar+'</div><div style="flex:1"><b>'+esc(j.poster)+'</b><br><span style="font-size:11px;color:#CCC">'+esc(j.loc)+' • '+j.rating+'</span></div><span class="price">'+esc(j.price)+'</span></div><b>'+esc(j.title)+'</b><div class="row"><span>'+esc(j.cat)+'</span> • '+esc(j.desc)+'</div><button class="btnGold" onclick="unlockJob('+j.id+')">🔑 Unlock Chat Key</button></div>';
+  }).join('') || '<div class="card"><p class="small">No results. Try All or another search.</p></div>';
+  // Online row
+  document.getElementById('onlineRow').innerHTML=defaultJobs.slice(0,8).map(function(j){return '<div class="onUser"><div class="onAva">'+j.avatar+'</div><small>'+esc(j.poster.split(' ')[0])+'</small><small style="color:#25D366">● Online</small></div>';}).join('');
+}
+function setCat(c,el){
+  curCat=c;
+  document.querySelectorAll('#catRow .chip').forEach(function(ch){ch.classList.remove('active')});
+  if(el) el.classList.add('active');
+  renderJobs();
+}
+
+// --- AUTH - FIXED VALIDATION ---
+function isApproved(){ return currentUser && currentUser.status==='APPROVED'; }
+function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(function(){t.style.display='none'},3000); }
+function togglePass(id){ var i=document.getElementById(id); i.type=i.type==='password'?'text':'password'; }
+function hideAll(){ ['welcomeBox','ndpcBox','signupBox','loginBox','homeBox'].forEach(function(id){document.getElementById(id).classList.add('hidden')}); }
+function goGetStarted(){ hideAll(); document.getElementById('ndpcBox').classList.remove('hidden'); }
+function agreeNDPC(){ hideAll(); document.getElementById('signupBox').classList.remove('hidden'); }
+function declineNDPC(){ document.getElementById('ndpcMsg').textContent='You must agree to continue.'; }
+function backToWelcome(){ hideAll(); document.getElementById('welcomeBox').classList.remove('hidden'); }
+function goLogin(){ hideAll(); document.getElementById('loginBox').classList.remove('hidden'); }
+function showSignupFromLogin(){ hideAll(); document.getElementById('signupBox').classList.remove('hidden'); }
+function skipEmail(){ document.getElementById('suEmail').value=''; toast('Email skipped ✅'); }
+
+function doSignup(){
+  var phone=document.getElementById('suPhone').value.trim();
+  var sur=document.getElementById('suSurname').value.trim();
+  var first=document.getElementById('suFirst').value.trim();
+  var pass=document.getElementById('suPass').value;
+  var pass2=document.getElementById('suPass2').value;
+  var state=document.getElementById('suState').value;
+  var lga=document.getElementById('suLga').value.trim();
+  var idType=document.getElementById('suIdType').value;
+  var idFile=document.getElementById('suIdFile').files.length;
+  var selfieFile=document.getElementById('suSelfieFile').files.length;
+  if(!phone||phone.length<10) return toast('Enter valid phone');
+  if(!sur||!first) return toast('Enter Surname + First Name');
+  if(!pass||pass.length<6) return toast('Password min 6');
+  if(pass!==pass2) return toast('Passwords do not match');
+  if(!state||!lga) return toast('Select State + LGA');
+  if(!idType) return toast('Select ID Type');
+  if(!idFile) return toast('⚠️ Upload ID Photo - Required');
+  if(!selfieFile) return toast('⚠️ Take Live Selfie - Required');
+  var users=JSON.parse(localStorage.getItem('ilive_users')||'[]');
+  if(users.find(function(u){return u.phone===phone})) return toast('Phone already exists. Login.');
+  var user={phone:phone,surname:sur,first:first,middle:document.getElementById('suMiddle').value,pass:pass,email:document.getElementById('suEmail').value,state:state,lga:lga,idType:idType,status:'PENDING'};
+  users.push(user); localStorage.setItem('ilive_users',JSON.stringify(users));
+  currentUser=user; localStorage.setItem('ilive_current',phone);
+  document.getElementById('signupMsg').textContent='✅ Account created. Status: PENDING. Waiting Admin approval.';
+  toast('Account created ✅ Waiting Approval');
+  setTimeout(function(){ goLive(); },800);
+}
+function doLogin(){
+  var phone=document.getElementById('loginPhone').value.trim();
+  var pass=document.getElementById('loginPass').value;
+  var users=JSON.parse(localStorage.getItem('ilive_users')||'[]');
+  var u=users.find(function(x){return x.phone===phone && x.pass===pass});
+  if(!u) return document.getElementById('loginMsg').textContent='❌ Wrong phone or password';
+  currentUser=u; localStorage.setItem('ilive_current',phone); goLive();
+}
+function approveForTest(){
+  var users=JSON.parse(localStorage.getItem('ilive_users')||'[]');
+  var phone=localStorage.getItem('ilive_current')||(users.length?users[users.length-1].phone:null);
+  if(!phone) return toast('Create account first');
+  var u=users.find(function(x){return x.phone===phone}); if(!u) return toast('No user');
+  u.status='APPROVED'; localStorage.setItem('ilive_users',JSON.stringify(users)); currentUser=u; toast('✅ Approved for Test'); goLive();
+}
+function rejectForTest(){
+  var users=JSON.parse(localStorage.getItem('ilive_users')||'[]');
+  var phone=localStorage.getItem('ilive_current')||(users.length?users[users.length-1].phone:null);
+  if(!phone) return toast('Create account first');
+  var u=users.find(function(x){return x.phone===phone}); u.status='REJECTED'; localStorage.setItem('ilive_users',JSON.stringify(users)); currentUser=u; toast('❌ Rejected for Test'); goLive();
+}
+function doLogout(){
+  currentUser=null; localStorage.removeItem('ilive_current');
+  closeDrawer(); toggleFolder(); hideAll(); document.getElementById('welcomeBox').classList.remove('hidden');
+  document.getElementById('bottomNav').style.display='none'; toast('Logged out');
+}
+
+// --- NAV ---
+function goLive(){
+  hideAll(); document.getElementById('homeBox').classList.remove('hidden');
+  document.getElementById('bottomNav').style.display='flex';
+  document.getElementById('navLive').classList.add('on'); document.getElementById('navOffice').classList.remove('on');
+  if(currentUser && currentUser.status!=='APPROVED') document.getElementById('viewOnlyBanner').style.display='block'; else document.getElementById('viewOnlyBanner').style.display='none';
+  renderJobs(); updateKeysUI(); renderNotifs();
+}
+function toggleFolder(){ var f=document.getElementById('folder'); f.style.display=(f.style.display==='block'?'none':'block'); }
+function toggleDrawer(){ closeDrawer(); }
+function closeDrawer(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('drawerOverlay').style.display='none'; }
+function toggleContact(){ var s=document.getElementById('contactSub'); s.style.display=(s.style.display==='block'?'none':'block'); }
+function openContact(t){ toggleFolder(); toast(t==='email'?'Email: support@ilivemarket.ng':t==='telegram'?'Telegram: @iLiveMarket':'Google Chat: iLive Market'); }
+function inviteFriend(){ toast('Invite link copied: ilivemarket.ng/join'); }
+function toggleMode(){ document.body.classList.toggle('light'); localStorage.setItem('ilive_mode',document.body.classList.contains('light')?'light':'dark'); }
+function previewID(el){ if(el.files[0]){ document.getElementById('idFileName').style.display='block'; var r=new FileReader(); r.onload=function(e){var p=document.getElementById('idPreview'); p.src=e.target.result; p.style.display='block'}; r.readAsDataURL(el.files[0]); } }
+function previewSelfie(el){ if(el.files[0]){ document.getElementById('selfieFileName').style.display='block'; var r=new FileReader(); r.onload=function(e){var p=document.getElementById('selfiePreview'); p.src=e.target.result; p.style.display='block'}; r.readAsDataURL(el.files[0]); } }
+
+// --- POST FORM ---
+function openPostForm(cat){
+  if(!isApproved()) return toast('⏳ Waiting Approval. You cannot post yet.');
+  document.getElementById('postBox').classList.remove('hidden');
+  document.getElementById('pwCat').value=cat; updatePostHint();
+}
+function closePostForm(){ document.getElementById('postBox').classList.add('hidden'); }
+function updatePostHint(){
+  var c=document.getElementById('pwCat').value;
+  var map={'Post Vacancy':'Title * e.g. Need Driver in Ikeja','Hire Me':'Title * e.g. Expert Plumber in Lagos','Sell Property':'Title * e.g. 2 Bedroom Flat in Lekki','Sell Product':'Title * e.g. Fresh Catfish 1kg','Post Errand':'Title * e.g. Pick Parcel in Ikeja','Rent Me':'Title * e.g. Rent Me - MC & DJ'};
+  document.getElementById('pwTitleLbl').textContent=map[c]||'Title *';
+  document.getElementById('postTitle').textContent=c;
+}
+function previewPostPhoto(el){ if(el.files[0]){ var r=new FileReader(); r.onload=function(e){var p=document.getElementById('pwPhotoPreview'); p.src=e.target.result; p.style.display='block'}; r.readAsDataURL(el.files[0]); } }
+function goPostWork(){
+  if(!isApproved()) return toast('⏳ Waiting Approval.');
+  var t=document.getElementById('pwTitle').value.trim();
+  var cat=document.getElementById('pwCat').value;
+  if(!t) return toast('Enter title');
+  var avatars={'Post Vacancy':'📋','Hire Me':'👨🏾‍🔧','Sell Property':'🏠','Sell Product':'🛍️','Post Errand':'🏃🏾','Rent Me':'⏰'};
+  jobs.unshift({id:Date.now(),cat:cat,title:t,loc:document.getElementById('pwLoc').value||'Lagos',desc:document.getElementById('pwDesc').value||'',price:document.getElementById('pwPrice').value||'₦0',poster:currentUser?currentUser.first+' '+currentUser.surname:'You',rating:'⭐ 5.0',avatar:avatars[cat]||'👤'});
+  saveJobs(); closePostForm(); renderJobs(); addNotif('✅ Your post is live: '+t); toast('Posted ✅');
+  document.getElementById('pwTitle').value=''; document.getElementById('pwDesc').value='';
+}
+
+// --- CHAT - ONLY AFTER UNLOCK (NO BYPASS) ---
+function openChatDirect(id){
+  var job=jobs.find(function(j){return j.id==id}); if(!job) return;
+  var unlocked=JSON.parse(localStorage.getItem('ilive_unlocked')||'[]');
+  if(!unlocked.includes(id)) return toast('🔒 Unlock with 1 Key first.');
+  currentChatId=id;
+  document.getElementById('otherChatName').textContent=job.poster;
+  document.getElementById('otherAva').textContent=(job.poster||'O').charAt(0);
+  document.getElementById('myChatName').textContent=currentUser?currentUser.first:'You';
+  document.getElementById('myAva').textContent=currentUser?(currentUser.first||'Y').charAt(0):'Y';
+  document.getElementById('chatHeadTitle').textContent=job.title+' • '+job.price;
+  document.getElementById('fullChat').classList.remove('hidden');
+  renderChat();
+}
+function openChats(){
+  var unlocked=JSON.parse(localStorage.getItem('ilive_unlocked')||'[]');
+  if(!unlocked.length) return toast('No unlocked chats yet. Unlock a post with 1 Key.');
+  var sep=document.getElementById('sepMenu'); sep.classList.remove('hidden');
+  document.getElementById('sepTitle').textContent='💬 My Chats';
+  document.getElementById('sepBody').innerHTML=unlocked.map(function(id){
+    var j=jobs.find(function(x){return x.id==id}); if(!j) return '';
+    return '<div class="menuItem" onclick="closeSepMenu();openChatDirect('+j.id+')"><div class="pic">'+j.avatar+'</div><div><b>'+esc(j.poster)+'</b><small>'+esc(j.title)+'</small></div><div class="arrow">→</div></div>';
+  }).join('');
+}
+function renderChat(){
+  var key='chat_'+currentChatId;
+  var list=JSON.parse(localStorage.getItem(key)||'[]');
+  document.getElementById('chatMsgsFull').innerHTML=list.map(function(m){return '<div class="msg '+(m.me?'me':'')+'">'+esc(m.text)+'<small>'+m.time+'</small></div>';}).join('')||'<div class="msg">👋 Hello! I saw your post. Let us talk.</div>';
+  document.getElementById('chatMsgsFull').scrollTop=99999;
+}
+function sendChatFull(){
+  var inp=document.getElementById('chatInputFull'); var txt=inp.value.trim(); if(!txt) return;
+  var key='chat_'+currentChatId; var list=JSON.parse(localStorage.getItem(key)||'[]');
+  list.push({text:txt,me:true,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+  localStorage.setItem(key,JSON.stringify(list)); inp.value=''; renderChat();
+}
+function closeChat(){ document.getElementById('fullChat').classList.add('hidden'); }
+function cancelReply(){ document.getElementById('replyBar').style.display='none'; }
+function shareFile(el){ if(el.files[0]) toast('📎 File shared: '+el.files[0].name); }
+var recTimerInt=null, recSec=0;
+function startAudio(){ document.getElementById('recBar').style.display='block'; recSec=0; recTimerInt=setInterval(function(){recSec++; document.getElementById('recTimer').textContent='00:'+String(recSec).padStart(2,'0')},1000); }
+function stopAudio(){ clearInterval(recTimerInt); document.getElementById('recBar').style.display='none'; toast('🎤 Voice note sent'); }
+
+// --- NOTIFS ---
+function addNotif(text){ notifs.unshift(text); localStorage.setItem('ilive_notifs',JSON.stringify(notifs)); renderNotifs(); }
+function renderNotifs(){
+  var saved=JSON.parse(localStorage.getItem('ilive_notifs')||'[]'); if(saved.length) notifs=saved;
+  var c=document.getElementById('notifCount'); if(c) c.textContent=notifs.length;
+  var c2=document.getElementById('notifCount2'); if(c2) c2.textContent=notifs.length;
+}
+function openNotif(){
+  var d=document.getElementById('notifDrawer'); d.classList.remove('hidden');
+  renderNotifs();
+  document.getElementById('notifBody').innerHTML=notifs.length?notifs.map(function(n){return '<div class="card">'+esc(n)+'</div>';}).join(''):'<div class="card"><p class="small">No notifications yet.</p></div>';
+}
+function closeNotif(){ document.getElementById('notifDrawer').classList.add('hidden'); }
+
+// --- INIT ---
+window.addEventListener('DOMContentLoaded',function(){
+  loadJobs();
+  if(localStorage.getItem('ilive_mode')==='light') document.body.classList.add('light');
+  if(localStorage.getItem('ilive_bg')) document.body.classList.add(localStorage.getItem('ilive_bg'));
+  var users=JSON.parse(localStorage.getItem('ilive_users')||'[]');
+  var cur=localStorage.getItem('ilive_current');
+  if(cur){ var u=users.find(function(x){return x.phone===cur}); if(u) currentUser=u; }
+  if(currentUser) goLive(); else { hideAll(); document.getElementById('welcomeBox').classList.remove('hidden'); }
+  renderNotifs(); updateKeysUI();
+});
+  </script><script>
+// ===== PHASE 8B - FINAL FIX + COMMIT SAFETY =====
+// 1. Ensure Bottom Nav hidden on Welcome
+document.addEventListener('DOMContentLoaded', function(){
+  var nav = document.getElementById('bottomNav');
+  if(nav && document.getElementById('welcomeBox') && !document.getElementById('welcomeBox').classList.contains('hidden')){
+    nav.style.display = 'none';
+  }
+  // 2. Auto-clear old 5 jobs if still there, load new 12 Nigerian jobs
+  var j = JSON.parse(localStorage.getItem('ilive_jobs')||'[]');
+  if(j.length>0 && j.length<12 && !j.find(function(x){return x.poster==='Aisha Bello'})){
+    localStorage.removeItem('ilive_jobs');
+    location.reload();
+  }
+  // 3. Sync Keys + Notifs on load
+  if(typeof updateKeysUI==='function') updateKeysUI();
+  if(typeof renderNotifs==='function') renderNotifs();
+  console.log('iLIVE MARKET Test Build - Phases 1-8 + 8B Loaded ✅');
+});
+
+// 4. Safety: If any old function is missing, prevent crash
+function safeCall(fn){ try{ if(typeof window[fn]==='function') window[fn](); }catch(e){ console.log('Missing:',fn); } }
+</script>
+
+<!-- ===== END OF iLIVE MARKET - TEST VERSION - DO NOT ADD BELOW THIS ===== -->
+</body>
+</html>
+                                                                                                                                                                                                                                                                                                                                                                                           </div>
