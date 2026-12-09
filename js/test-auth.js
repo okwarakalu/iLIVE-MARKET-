@@ -1,143 +1,104 @@
-// iLIVE MARKET - TEST AUTH - Phase 3 - COMPLETE
-// Owns ONLY: Welcome / NDPC / Signup / Login / Approval
-// Does NOT touch Market, Keys, Chat, Office. Safe to edit alone.
-
-var currentUser = JSON.parse(localStorage.getItem('ilive_test_user') || 'null');
-
-function toast(m){
-  var t=document.getElementById('toast');
-  if(!t) return;
-  t.textContent=m; t.style.display='block';
-  setTimeout(function(){t.style.display='none'},2800);
-}
-function hideAll(){
-  ['welcomeBox','ndpcBox','signupBox','loginBox','homeBox'].forEach(function(id){
-    var e=document.getElementById(id); if(e) e.classList.add('hidden');
-  });
-  var nav=document.getElementById('bottomNav'); if(nav) nav.style.display='none';
-}
-function showPage(id){
-  hideAll();
-  var el=document.getElementById(id); if(el) el.classList.remove('hidden');
-  if(id==='homeBox'){
-    var nav=document.getElementById('bottomNav'); if(nav) nav.style.display='flex';
-    if(typeof renderJobs==='function') renderJobs();
-  }
-}
-function backToWelcome(){ showPage('welcomeBox'); }
-function goGetStarted(){ showPage('ndpcBox'); }
-function goLogin(){ showPage('loginBox'); }
-function agreeNDPC(){ showPage('signupBox'); }
-function declineNDPC(){
-  var m=document.getElementById('ndpcMsg');
-  if(m) m.textContent='❌ You must agree to continue.';
-}
-function togglePass(id){
-  var e=document.getElementById(id);
-  if(e) e.type = e.type==='password' ? 'text' : 'password';
-}
-function previewID(inp){
-  if(inp.files[0]){
-    var p=document.getElementById('idPreview'); if(p){ p.src=URL.createObjectURL(inp.files[0]); p.classList.add('show'); }
-    var f=document.getElementById('idFileName'); if(f) f.classList.add('show');
-  }
-}
-function previewSelfie(inp){
-  if(inp.files[0]){
-    var p=document.getElementById('selfiePreview'); if(p){ p.src=URL.createObjectURL(inp.files[0]); p.classList.add('show'); }
-    var f=document.getElementById('selfieFileName'); if(f) f.classList.add('show');
-  }
-}
-function skipEmail(){
-  var e=document.getElementById('suEmail'); if(e) e.value='';
-  toast('Email skipped');
-}
-function isApproved(){ return currentUser && currentUser.status==='APPROVED'; }
-
-function doSignup(){
-  var phone=document.getElementById('suPhone').value.trim();
-  var sur=document.getElementById('suSurname').value.trim();
-  var first=document.getElementById('suFirst').value.trim();
-  var pass=document.getElementById('suPass').value;
-  var pass2=document.getElementById('suPass2').value;
-  var state=document.getElementById('suState').value;
-  var lga=document.getElementById('suLga').value.trim();
-  var idType=document.getElementById('suIdType').value;
-  if(!phone||!sur||!first||!pass||!state||!lga||!idType) return toast('Fill all * fields');
-  if(pass.length<6) return toast('Password min 6');
-  if(pass!==pass2) return toast('Passwords do not match');
-  if(!document.getElementById('suIdFile').files[0]) return toast('Upload ID Photo');
-  if(!document.getElementById('suSelfieFile').files[0]) return toast('Take Live Selfie');
-  currentUser={phone:phone,surname:sur,first:first,middle:document.getElementById('suMiddle').value.trim(),email:document.getElementById('suEmail').value.trim(),state:state,lga:lga,idType:idType,pass:pass,status:'PENDING'};
-  localStorage.setItem('ilive_test_user', JSON.stringify(currentUser));
-  toast('✅ Account Created! Status: PENDING');
-  var lp=document.getElementById('loginPhone'); if(lp) lp.value=phone;
-  var lpass=document.getElementById('loginPass'); if(lpass) lpass.value='';
-  showPage('loginBox');
-}
-function doLogin(){
-  currentUser = JSON.parse(localStorage.getItem('ilive_test_user')||'null');
-  var ph=document.getElementById('loginPhone').value.trim();
-  var pw=document.getElementById('loginPass').value;
-  if(!currentUser || String(currentUser.phone).trim()!==ph || String(currentUser.pass)!==pw){
-    var m=document.getElementById('loginMsg'); if(m) m.textContent='❌ Wrong phone or password. Signup first.';
-    return toast('Wrong phone or password');
-  }
-  toast('Welcome '+currentUser.first+'! Status: '+currentUser.status);
-  afterLogin();
-}
-function afterLogin(){
-  showPage('homeBox');
-  var b=document.getElementById('viewOnlyBanner');
-  if(b) b.style.display = isApproved() ? 'none' : 'block';
-  if(!isApproved()) toast('⏳ VIEW ONLY - Waiting Approval');
-  if(typeof updateKeysUI==='function') updateKeysUI();
-}
-function approveForTest(){
-  currentUser = JSON.parse(localStorage.getItem('ilive_test_user')||'null');
-  if(!currentUser) return toast('Signup first');
-  currentUser.status='APPROVED';
-  localStorage.setItem('ilive_test_user', JSON.stringify(currentUser));
-  toast('✅ Approved For Test');
-  afterLogin();
-}
-function rejectForTest(){
-  if(!currentUser) return toast('Signup first');
-  currentUser.status='REJECTED';
-  localStorage.setItem('ilive_test_user', JSON.stringify(currentUser));
-  toast('❌ Rejected For Test');
-  showPage('homeBox');
-}
-function doLogout(){
-  if(typeof closeFolder==='function') closeFolder();
-  if(typeof closeDrawer==='function') closeDrawer();
-  if(typeof closeSepMenu==='function') closeSepMenu();
-  localStorage.removeItem('ilive_test_user');
-  currentUser=null;
-  showPage('welcomeBox');
-  toast('Logged out');
-}
-function showSignupFromLogin(){ showPage('signupBox'); }
-
-// RENDER AUTH PAGES - Auth owns these HTML blocks only
-function renderAuthPages(){
-  var w=document.getElementById('welcomeBox');
-  if(w) w.innerHTML='<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-top:50px"><div class="hero"><div class="logo">iL</div><h1>iLIVE MARKET</h1><p class="sub">Organized Nigerian LIVE Market</p><p class="promise">No One Is Invisible.</p><p class="caption">Real Work. Real People. Real Pay.<br>Every Skill Counts.</p><div class="crowd">👨🏾‍⚕️ 👩🏾‍⚕️ 👨🏾‍🔧 👩🏾‍🍳 👨🏾‍🌾 👩🏾‍💼</div><div class="crowdLabel">DOCTOR • NURSE • PLUMBER • CHEF • FARMER • TAILOR • WELDER • DRIVER</div><div class="boxes"><div class="box">🔍 Find Work<small>Jobs near you</small></div><div class="box">📝 Post Work<small>Hire trusted</small></div><div class="box">🛡️ Prove Trust<small>ID verified</small></div></div></div><div><button class="btnGold" onclick="goGetStarted()">Get Started →</button><button class="btnWhite" onclick="goLogin()">I Have Account — Login</button><p class="small">By continuing you agree to NDPC Terms.<br>We never sell your data.</p></div></div>';
-
-  var n=document.getElementById('ndpcBox');
-  if(n) n.innerHTML='<div class="card"><h3>🛡️ NDPC Consent</h3><p class="small">We collect your phone, name, and ID photo to verify you. We never sell your data. Tap [I Agree] to continue.</p><div style="text-align:center;font-size:28px">🇳🇬 🛡️ 🤝 📜</div></div><div><button class="btnGold" onclick="agreeNDPC()">I Agree — Continue</button><button class="btnWhite" onclick="declineNDPC()" style="border-color:#E53935">Decline — Cannot Continue</button><div id="ndpcMsg" class="small"></div></div>';
-
-  var s=document.getElementById('signupBox');
-  if(s) s.innerHTML='<div class="card"><h3>📝 Create Account</h3><p class="small">ID + Live Selfie must match. After signup you can VIEW market, but you CANNOT do tasks until Admin approves.</p><div style="text-align:center;font-size:22px">🪪 📷 ✅</div></div><div class="card"><label class="lbl">Phone Number * +234</label><input id="suPhone" placeholder="e.g. 08031234567" type="tel"><label class="lbl">Surname * As on ID</label><input id="suSurname" placeholder="Surname"><label class="lbl">First Name * As on ID</label><input id="suFirst" placeholder="First Name"><label class="lbl">Middle Name (Optional)</label><input id="suMiddle" placeholder="Middle Name"><label class="lbl">Password * Min 6</label><div style="position:relative"><input id="suPass" placeholder="Create Password" type="password" style="padding-right:44px"><span onclick="togglePass(\'suPass\')" style="position:absolute;right:12px;top:14px;cursor:pointer">👁️</span></div><label class="lbl">Confirm Password *</label><div style="position:relative"><input id="suPass2" placeholder="Type Again" type="password" style="padding-right:44px"><span onclick="togglePass(\'suPass2\')" style="position:absolute;right:12px;top:14px;cursor:pointer">👁️</span></div><label class="lbl">Email (Optional)</label><input id="suEmail" placeholder="Email or leave empty"><button class="btnWhite" onclick="skipEmail()">SKIP Email</button></div><div class="card"><label class="lbl">State *</label><select id="suState"><option value="">Select State</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option><option>FCT - Abuja</option></select><label class="lbl">LGA *</label><input id="suLga" placeholder="e.g. Ohafia, Ikeja"><label class="lbl">ID Type *</label><select id="suIdType"><option value="">Select ID Type</option><option>NIN Slip</option><option>Voter Card</option><option>Passport</option><option>Driver Licence</option></select></div><div class="card"><label class="lbl">Upload ID Front Photo *</label><label class="uploadBtn" for="suIdFile">🪪 Upload ID Photo</label><input id="suIdFile" type="file" accept="image/*" onchange="previewID(this)" style="display:none"><div id="idFileName" class="fileName">✅ ID Selected</div><img id="idPreview" class="preview"><label class="lbl">Live Selfie Holding ID * Camera Only</label><label class="uploadBtn" for="suSelfieFile" style="background:#FFC107;color:#000">📷 Take Live Selfie — Camera</label><input id="suSelfieFile" type="file" accept="image/*" capture="user" onchange="previewSelfie(this)" style="display:none"><div id="selfieFileName" class="fileName">✅ Selfie Taken</div><img id="selfiePreview" class="selfiePreview"></div><div style="margin-top:auto;padding-top:10px"><button class="btnGold" onclick="doSignup()">✨ Create Account →</button><div id="signupMsg" class="small"></div><button class="btnOutline" onclick="backToWelcome()">← Back to Welcome</button></div>';
-
-  var l=document.getElementById('loginBox');
-  if(l) l.innerHTML='<div class="card"><h3>🔐 Login</h3><p class="small">Login with Phone + Password.</p><div style="text-align:center;font-size:26px">🔐 🇳🇬</div></div><div class="card"><label class="lbl">Phone Number</label><input id="loginPhone" placeholder="e.g. 08031234567" type="tel"><label class="lbl">Password</label><div style="position:relative"><input id="loginPass" placeholder="Password" type="password" style="padding-right:44px"><span onclick="togglePass(\'loginPass\')" style="position:absolute;right:12px;top:14px;cursor:pointer">👁️</span></div><div id="loginMsg" class="small"></div></div><div style="margin-top:auto"><button class="btnGold" onclick="doLogin()">🔓 Login</button><button class="btnGreen" onclick="approveForTest()">✅ Approve Me For Test — Demo Admin</button><button class="btnWhite" style="border-color:#E53935" onclick="rejectForTest()">❌ Reject Me For Test — Demo Admin</button><button class="btnOutline" onclick="backToWelcome()">← Back to Welcome</button><button class="btnWhite" onclick="showSignupFromLogin()">No account? Create Account →</button></div>';
-}
-
-// AUTO-START - Included in this complete file, so Phase 3 works alone
-document.addEventListener('DOMContentLoaded', function(){
-  if(typeof renderAuthPages==='function') renderAuthPages();
-  var saved = localStorage.getItem('ilive_test_user');
-  if(saved){ try{ currentUser=JSON.parse(saved); }catch(e){} }
-  if(currentUser){ showPage('homeBox'); } else { showPage('welcomeBox'); }
-});
+/* iLIVE MARKET - TEST STYLE - Phase 2 COMPLETE - STABLE, NO SHAKE, NO GHOSTING */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:Arial,sans-serif;background:#0B0B0C;color:#fff;padding-top:30px}
+/* NO animation, NO transform on body - this was causing shake */
+body,div,button,input,select{animation:none!important;transition:background .2s ease}
+body.lightMode{background:#F5F5F5;color:#111}
+.bgDark{background:#0B0B0C}
+.bgDesign{background:linear-gradient(135deg,#0A3D2A,#111)}
+.bgCity{background:linear-gradient(135deg,#0A3D2A,#2E7D32)}
+.bgTools{background:#E8E8E8;color:#111}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;padding:0 12px 20px;position:relative}
+/* PAGES - Only ONE visible at a time. Hidden MUST win. */
+.page{display:flex;flex-direction:column;min-height:100vh;padding:60px 12px 20px}
+/* STRONG HIDE - beats .page flex */
+.hidden{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;overflow:hidden!important;padding:0!important;margin:0!important}
+#welcomeBox,#ndpcBox,#signupBox,#loginBox,#homeBox{position:relative;width:100%}
+#welcomeBox.hidden,#ndpcBox.hidden,#signupBox.hidden,#loginBox.hidden,#homeBox.hidden{display:none!important}
+#welcomeBox{display:block}
+.topbar{position:fixed;top:30px;left:0;right:0;z-index:90001;height:50px;background:#0A3D2A;display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.brand{font-weight:900;letter-spacing:1px}
+.brand span{color:#FFC107}
+.bellBtn{position:relative;font-size:20px;cursor:pointer}
+.bellBadge{position:absolute;top:-4px;right:-6px;background:#E53935;color:#fff;font-size:10px;padding:1px 5px;border-radius:999px}
+/* SIDE BUTTON - Fixed, stable, portable - never moves */
+.menuBtn{position:fixed;top:88px;left:10px;z-index:90002;width:40px;height:40px;border-radius:10px;background:#FFC107;color:#000;font-size:20px;border:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.folder{position:fixed;top:0;left:-240px;width:220px;height:100vh;background:#111;z-index:999999;padding:90px 10px 20px;overflow-y:auto}
+.folder.open{left:0}
+.folder h4{color:#FFC107;text-align:center}
+.folder button{width:100%;text-align:left;background:#222;color:#fff;border:none;padding:11px;border-radius:10px;margin:4px 0;cursor:pointer}
+.folder button.sub{background:#333;margin-left:10px;width:calc(100% - 10px)}
+.folder button.close{background:#E53935;text-align:center}
+button{border:none;border-radius:12px;padding:13px;font-weight:800;cursor:pointer;margin:4px 0;width:100%}
+.btnGold{background:#FFC107;color:#000}
+.btnWhite{background:#fff;color:#000}
+.btnGreen{background:#0A7A4A;color:#fff}
+.btnOutline{background:transparent;color:#FFC107;border:1px solid #FFC107}
+input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #333;background:#1A1A1A;color:#fff;margin:5px 0}
+body.lightMode input,body.lightMode select,body.lightMode textarea{background:#fff;color:#111}
+.card{background:#1A1A1A;border-radius:14px;padding:14px;margin:8px 0}
+body.lightMode .card{background:#fff;color:#111}
+.lbl{font-size:12px;font-weight:800;color:#FFC107;display:block;margin-top:10px}
+.small{font-size:12px;color:#AAA;text-align:center}
+body.lightMode .small{color:#555}
+.hero{text-align:center}
+.logo{width:80px;height:80px;background:#FFC107;color:#000;font-size:38px;font-weight:900;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:10px auto}
+.hero h1{margin:5px 0}
+.promise{color:#FFC107;font-weight:900}
+.caption{color:#DDD}
+.crowd{font-size:26px}
+.crowdLabel{font-size:10px;color:#AAA}
+.boxes{display:flex;gap:8px;margin-top:12px}
+.box{flex:1;background:#1A1A1A;border-radius:12px;padding:10px;font-size:12px}
+.box small{display:block;color:#AAA}
+.uploadBtn{display:block;text-align:center;background:#0A7A4A;color:#fff;padding:12px;border-radius:10px;font-weight:800;cursor:pointer;margin:6px 0}
+.fileName{font-size:11px;color:#4CAF50;display:none}
+.fileName.show{display:block}
+.preview,.selfiePreview{width:100%;border-radius:10px;margin-top:6px;display:none}
+.preview.show,.selfiePreview.show{display:block}
+.chip{display:inline-block;background:#222;color:#fff;padding:7px 12px;border-radius:999px;font-size:12px;margin:3px;cursor:pointer}
+.chip.active{background:#FFC107;color:#000}
+.onlineRow{display:flex;gap:10px;overflow-x:auto;padding:6px 0}
+.onlinePerson{text-align:center;font-size:11px}
+.onlineAva{width:44px;height:44px;border-radius:50%;background:#0A7A4A;display:flex;align-items:center;justify-content:center;font-weight:900;border:2px solid #4CAF50}
+.job{background:#1A1A1A;border-radius:14px;padding:12px;margin:8px 0}
+body.lightMode .job{background:#fff;color:#111}
+.jobHead{display:flex;justify-content:space-between}
+.jobCat{background:#FFC107;color:#000;font-size:11px;padding:3px 8px;border-radius:999px;font-weight:800}
+.price{color:#4CAF50;font-weight:900;font-size:16px;margin:6px 0}
+.jobActions{display:flex;gap:6px}
+.jobActions button{flex:1}
+.row{font-size:12px;color:#AAA;margin:4px 0}
+.bottomNav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);background:#111;border:1px solid #333;border-radius:999px;padding:5px;display:flex;gap:5px;z-index:90000}
+.bottomNav button{width:auto;padding:10px 16px;background:transparent;color:#fff}
+.bottomNav button.on{background:#FFC107;color:#000}
+.payModal{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000000;display:flex;align-items:center;justify-content:center;padding:16px}
+.payCard{background:#fff;color:#111;border-radius:16px;padding:16px;width:100%;max-width:400px}
+.fullChat{position:fixed;inset:0;background:#111;z-index:999996;display:flex;flex-direction:column}
+.fullChatHead{background:#0A3D2A;padding:10px;display:flex;align-items:center;gap:6px}
+.profileChip{display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.15);padding:5px 8px;border-radius:999px;font-size:11px;flex:1}
+.ava{width:32px;height:32px;border-radius:50%;background:#FFC107;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900}
+.chatMsgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:80%;padding:10px;border-radius:12px;font-size:13px}
+.msg.me{background:#FFC107;color:#000;align-self:flex-end}
+.msg.other{background:#222;color:#fff;align-self:flex-start}
+.msgTime{font-size:10px;opacity:.7;margin-top:4px}
+.recBar{display:none;align-items:center;gap:8px;background:#111;padding:8px;border-top:1px solid #333}
+.drawer{position:fixed;top:0;right:-340px;width:320px;max-width:88vw;height:100vh;background:#111;z-index:999998;overflow-y:auto;padding-bottom:20px}
+.drawer.open{right:0}
+.drawerOverlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999997;display:none}
+.drawerHead{background:#0A7A4A;padding:16px}
+.drawerHead h3{margin:0}
+.menuItem{display:flex;gap:10px;align-items:center;background:#222;padding:10px;border-radius:12px;margin:6px 10px;cursor:pointer}
+.menuItem .pic{width:38px;height:38px;border-radius:10px;background:#333;display:flex;align-items:center;justify-content:center}
+.menuItem b{font-size:13px}
+.menuItem small{display:block;color:#AAA;font-size:11px}
+.arrow{margin-left:auto}
+.sepMenu{position:fixed;inset:0;background:#0B0B0C;z-index:999995;display:flex;flex-direction:column;overflow-y:auto}
+.sepHead{background:#0A3D2A;padding:10px;display:flex;align-items:center;gap:8px}
+.sepHead button{width:40px;background:#FFC107;color:#000}
+.sepHead h3{margin:0}
+.profilePic{width:80px;height:80px;border-radius:50%;background:#FFC107;color:#000;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:16px auto}
+#toast{position:fixed;top:90px;left:50%;transform:translateX(-50%);z-index:1000001;background:#FFC107;color:#000;padding:9px 12px;border-radius:10px;font-weight:800;font-size:12px;max-width:90%;text-align:center;display:none}
+#testBanner{position:fixed;top:0;left:0;right:0;z-index:2000000}
