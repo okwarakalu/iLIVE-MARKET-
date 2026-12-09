@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="css/test-style.css">
 </head>
 <body>
-<div id="testBanner" style="background:#FFC107;color:#000;text-align:center;font-size:11px;font-weight:900;padding:6px;position:fixed;top:0;left:0;right:0;z-index:2000000;">🧪 TEST SITE - Safe to break - LIVE site is index.html</div>
+<div id="testBanner" style="background:#FFC107;color:#000;text-align:center;font-size:11px;font-weight:900;padding:6px;position:fixed;top:0;left:0;right:0;z-index:2000000;">🧪 TEST SITE - Safe to break - LIVE site is index.html <button onclick="localStorage.clear();location.href='test-index.html?reset=1'" style="width:auto;padding:2px 8px;background:#000;color:#FFC107;font-size:10px;margin-left:6px;">RESET TEST</button></div>
 <div id="toast"></div>
 <div class="topbar">
   <div style="width:32px"></div>
@@ -63,21 +63,17 @@
 <script src="js/test-office.js"></script>
 <script src="js/test-main.js"></script>
 <script>
-// TEST START - Runs immediately, does NOT wait for DOMContentLoaded
-// This is the ONLY starter in TEST. Main will replace it in Phase 8.
+// TEST START - PHASE 3: Always show Welcome, ignore saved login.
+// In Phase 8, Main will handle login properly. For now, Welcome must show.
 (function(){
-  // If auth file loaded, render welcome now
+  if(window.location.search.indexOf('reset=1')!==-1){
+    try{ localStorage.removeItem('ilive_test_user'); localStorage.removeItem('ilive_test_keys'); }catch(e){}
+  }
   if(typeof renderAuthPages === 'function'){
     renderAuthPages();
-    var saved = null;
-    try{ saved = localStorage.getItem('ilive_test_user'); }catch(e){}
-    if(saved){
-      try{ currentUser = JSON.parse(saved); }catch(e){}
-      if(currentUser){ showPage('homeBox'); return; }
-    }
+    // FORCE Welcome for Phase 3 test - do NOT auto-go to empty Home
     showPage('welcomeBox');
   } else {
-    // Auth file failed to load - show error, not blank
     var w = document.getElementById('welcomeBox');
     if(w){ w.classList.remove('hidden'); w.innerHTML = '<div class="card"><h3>⚠️ TEST AUTH NOT LOADED</h3><p class="small">js/test-auth.js did not load. Check file name is exactly js/test-auth.js in GitHub.</p><button class="btnGold" onclick="location.reload()">↻ Reload</button></div>'; }
   }
