@@ -1,4 +1,4 @@
-// iLIVE MARKET - TEST AUTH - Phase 3
+// iLIVE MARKET - TEST AUTH - Phase 3 - COMPLETE
 // Owns ONLY: Welcome / NDPC / Signup / Login / Approval
 // Does NOT touch Market, Keys, Chat, Office. Safe to edit alone.
 
@@ -133,3 +133,11 @@ function renderAuthPages(){
   var l=document.getElementById('loginBox');
   if(l) l.innerHTML='<div class="card"><h3>🔐 Login</h3><p class="small">Login with Phone + Password.</p><div style="text-align:center;font-size:26px">🔐 🇳🇬</div></div><div class="card"><label class="lbl">Phone Number</label><input id="loginPhone" placeholder="e.g. 08031234567" type="tel"><label class="lbl">Password</label><div style="position:relative"><input id="loginPass" placeholder="Password" type="password" style="padding-right:44px"><span onclick="togglePass(\'loginPass\')" style="position:absolute;right:12px;top:14px;cursor:pointer">👁️</span></div><div id="loginMsg" class="small"></div></div><div style="margin-top:auto"><button class="btnGold" onclick="doLogin()">🔓 Login</button><button class="btnGreen" onclick="approveForTest()">✅ Approve Me For Test — Demo Admin</button><button class="btnWhite" style="border-color:#E53935" onclick="rejectForTest()">❌ Reject Me For Test — Demo Admin</button><button class="btnOutline" onclick="backToWelcome()">← Back to Welcome</button><button class="btnWhite" onclick="showSignupFromLogin()">No account? Create Account →</button></div>';
 }
+
+// AUTO-START - Included in this complete file, so Phase 3 works alone
+document.addEventListener('DOMContentLoaded', function(){
+  if(typeof renderAuthPages==='function') renderAuthPages();
+  var saved = localStorage.getItem('ilive_test_user');
+  if(saved){ try{ currentUser=JSON.parse(saved); }catch(e){} }
+  if(currentUser){ showPage('homeBox'); } else { showPage('welcomeBox'); }
+});
