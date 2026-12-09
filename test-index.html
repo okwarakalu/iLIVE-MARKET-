@@ -861,7 +861,33 @@ document.addEventListener('DOMContentLoaded', function(){
 function safeCall(fn){ try{ if(typeof window[fn]==='function') window[fn](); }catch(e){ console.log('Missing:',fn); } }
 </script>
 
-<!-- ===== END OF iLIVE MARKET - TEST VERSION - DO NOT ADD BELOW THIS ===== -->
+<<script>
+// ===== PHASE 10 - FIX BLANK LIVE MARKET + BOTTOM NAV =====
+function fixDuplicates(){
+  var homes = document.querySelectorAll('#homeBox');
+  if(homes.length>1){ for(var i=0;i<homes.length-1;i++){ homes[i].remove(); } }
+  var navs = document.querySelectorAll('#bottomNav');
+  if(navs.length>1){ for(var i=0;i<navs.length-1;i++){ navs[i].remove(); } }
+}
+var _oldGoLive2 = window.goLive;
+window.goLive = function(){
+  fixDuplicates();
+  ['welcomeBox','ndpcBox','signupBox','loginBox'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.classList.add('hidden');
+  });
+  var home=document.getElementById('homeBox');
+  if(home){ home.classList.remove('hidden'); home.style.display='block'; }
+  var nav=document.getElementById('bottomNav');
+  if(nav){ nav.style.display='flex'; nav.style.zIndex='9999'; }
+  var f=document.getElementById('folder'); if(f) f.style.display='none';
+  var d=document.getElementById('drawer'); if(d) d.classList.remove('open');
+  var b=document.getElementById('viewOnlyBanner');
+  if(b){ b.style.display=(currentUser && currentUser.status!=='APPROVED')?'block':'none'; }
+  if(typeof renderJobs==='function'){ try{ renderJobs(); }catch(e){ console.log('renderJobs error',e); } }
+  if(typeof updateKeysUI==='function') updateKeysUI();
+  console.log('LIVE MARKET FORCED ✅');
+};
+</script>!-- ===== END OF iLIVE MARKET - TEST VERSION - DO NOT ADD BELOW THIS ===== -->
 </body>
 </html>
                                                                                                                                                                                                                                                                                                                                                                                            </div>
