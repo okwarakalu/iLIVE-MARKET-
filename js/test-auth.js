@@ -185,7 +185,7 @@ function toggleMode(){
   localStorage.setItem('ilive_mode', document.body.classList.contains('lightMode')?'light':'dark');
   if(typeof applyBackground==='function') applyBackground();
   toast(document.body.classList.contains('lightMode')?'☀️ White Mode':'🌙 Black Mode');
-     }function inviteFriend(){
+    }function inviteFriend(){
   closeFolder();
   var link='https://ilive-market.vercel.app/test-index.html';
   var text='Join iLIVE GENERAL MARKET — No One Is Invisible. Real Work. Real People. Real Pay. '+link;
@@ -231,7 +231,7 @@ function showAboutUs(){
   var sep=document.getElementById('sepMenu'); if(!sep) return toast('iLIVE GENERAL MARKET');
   sep.innerHTML=''; sep.classList.remove('hidden');
   sep.innerHTML='<div class="sepHead"><button onclick="closeSepMenu();goBack()" style="width:40px;background:#fff;color:#000">←</button><h3 style="flex:1;color:#fff">ℹ️ About Us — iLIVE GENERAL MARKET</h3></div><div style="flex:1;padding:0 12px"><div class="card"><h3>iLIVE GENERAL MARKET</h3><p class="small" style="text-align:left"><b>No One Is Invisible.</b><br><br>What is iLIVE GENERAL MARKET?<br>iLIVE GENERAL MARKET is an Organized Nigerian LIVE Market. Real Work. Real People. Real Pay. Every Skill Counts.<br><br>What can you do here?<br>• Post Work — Hire trusted workers near you<br>• Post Errand — Send someone to pick, deliver, buy<br>• Sell Property — Flats, houses, land<br>• Sell Products — Yams, clothes, food, anything<br>• Rent Me — Rent yourself per day — Driver, Barber, Tailor<br>• Hire Me — Show your skill, get hired<br>• Join Club — Men, Women, Mixed rooms, Rent Username<br>• Keys — K — 1 K = Accept Task (includes Chat), 1 K = Recommend, 1 K = Add Member<br><br>How does Trust work?<br>• ID + Live Selfie must match — Admin verifies<br>• Profile ID — IL-XXXX-XXXX — Every user has one<br>• Status — PENDING → APPROVED — Only Approved can Accept + Chat<br>• Gender — Male / Female — Controls Club Rooms<br><br>Contact:<br>✉️ support@ilivegeneralmarket.ng<br>✈️ Telegram @iLiveGeneralMarket<br>💬 Google Chat support@ilivegeneralmarket.ng</p></div><button class="btnOutline" onclick="closeSepMenu();goBack()">← Back — Previous Page</button></div>';
-                                         }function renderAuthPages(){
+    }function renderAuthPages(){
   if(_authRendered) return; _authRendered = true;
   var w=document.getElementById('welcomeBox');
   if(w) w.innerHTML='<div style="display:block;padding-top:20px"><div class="hero"><div class="logo">iL</div><h1>iLIVE GENERAL MARKET</h1><p class="sub">Organized Nigerian LIVE Market</p><p class="promise">No One Is Invisible.</p><p class="caption">Real Work. Real People. Real Pay.<br>Every Skill Counts.</p><div class="crowd">👨🏾‍⚕️ 👩🏾‍⚕️ 👨🏾‍🔧 👩🏾‍🍳 👨🏾‍🌾 👩🏾‍💼</div><div class="crowdLabel">DOCTOR • NURSE • PLUMBER • CHEF • FARMER • TAILOR • WELDER • DRIVER</div><div class="boxes"><div class="box">🔍 Find Work<small>Jobs near you</small></div><div class="box">📝 Post Work<small>Hire trusted</small></div><div class="box">🛡️ Prove Trust<small>ID verified</small></div></div></div><div><button class="btnGold" onclick="goGetStarted()">Get Started →</button><button class="btnWhite" onclick="goLogin()">I Have Account — Login</button><p class="small">By continuing you agree to NDPC Terms.<br>We never sell your data.</p></div></div>';
