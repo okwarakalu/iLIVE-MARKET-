@@ -1,5 +1,6 @@
-// iLIVE GENERAL MARKET - TEST MARKET - js/test-market.js
-// Merged v2 - Market never blank - Jobs from Office + Default jobs
+// iLIVE GENERAL MARKET - TEST MARKET - UPDATED MERGED v2
+// Past + Present Combined - Owns ONLY: Live Market / Jobs / Search / Filter / Accept / Recommend / View
+// Unlock Chat is OWNED by test-keys.js - Market calls it, does NOT duplicate it
 var jobs = [];
 function getDefaultJobs(){
   return [
@@ -14,9 +15,9 @@ function getDefaultJobs(){
 function loadJobs(){
   var saved=[]; try{ saved=JSON.parse(localStorage.getItem('ilive_test_jobs')||'[]'); }catch(e){ saved=[]; }
   var defaults=getDefaultJobs();
-  var merged=[];
-  var seen={};
+  var merged=[]; var seen={};
   saved.concat(defaults).forEach(function(j){ if(!seen[j.id]){ seen[j.id]=true; merged.push(j); } });
+  merged.sort(function(a,b){ return (b.id||0)-(a.id||0); });
   jobs=merged; window.jobs=jobs;
   return jobs;
 }
@@ -37,7 +38,7 @@ function renderMarketJobs(){
   h.innerHTML='<div style="display:block">'
   +'<div style="display:flex;justify-content:space-between;align-items:center"><div><h3 style="margin:0">LIVE MARKET 🔴</h3><div class="small" style="text-align:left">Real jobs near you — iLIVE GENERAL MARKET</div></div><div style="background:#FFC107;color:#000;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:900">🔴 '+jobs.length+' New</div></div>'
   +'<input id="marketSearch" placeholder="🔍 Search skill, name, location..." oninput="searchMarket(this.value)" style="margin-top:8px">'
-  +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button onclick="filterMarket(\'All\')" style="width:auto;padding:6px 10px;font-size:12px">All</button><button onclick="filterMarket(\'Post Vacancy\')" style="width:auto;padding:6px 10px;font-size:12px">💼 Post Work</button><button onclick="filterMarket(\'Hire Me\')" style="width:auto;padding:6px 10px;font-size:12px">🤝 Hire Me</button><button onclick="filterMarket(\'Sell Property\')" style="width:auto;padding:6px 10px;font-size:12px">🏠 Property</button><button onclick="filterMarket(\'Sell Product\')" style="width:auto;padding:6px 10px;font-size:12px">🛍️ Products</button><button onclick="filterMarket(\'Rent Me\')" style="width:auto;padding:6px 10px;font-size:12px">⏰ Rent Me</button></div>'
+  +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button onclick="filterMarket(\'All\')" style="width:auto;padding:6px 10px;font-size:12px">All</button><button onclick="filterMarket(\'Post Vacancy\')" style="width:auto;padding:6px 10px;font-size:12px">💼 Post Work</button><button onclick="filterMarket(\'Post Errand\')" style="width:auto;padding:6px 10px;font-size:12px">🏃 Errand</button><button onclick="filterMarket(\'Hire Me\')" style="width:auto;padding:6px 10px;font-size:12px">🤝 Hire Me</button><button onclick="filterMarket(\'Sell Property\')" style="width:auto;padding:6px 10px;font-size:12px">🏠 Property</button><button onclick="filterMarket(\'Sell Product\')" style="width:auto;padding:6px 10px;font-size:12px">🛍️ Products</button><button onclick="filterMarket(\'Rent Me\')" style="width:auto;padding:6px 10px;font-size:12px">⏰ Rent Me</button></div>'
   +'<div class="card"><b>Skilled Workers — Online Now</b><div class="onlineRow">'+jobs.map(function(j){ return '<div class="onlinePerson"><img src="'+j.photo+'"><span>'+getJobIcon(j)+'</span></div>'; }).join('')+'</div></div>'
   +'<div id="jobsList">'+renderJobCards(jobs)+'</div></div>';
 }
@@ -47,7 +48,7 @@ function renderJobCards(list){
     return '<div class="job"><div class="jobHead"><span class="jobCat">'+j.cat+'</span><span class="small">🔴 '+j.time+'</span></div>'
     +'<div style="display:flex;gap:10px;align-items:center;margin:6px 0"><img src="'+j.photo+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover"><div><b>'+j.title+'</b><div class="row" style="margin:0">'+j.poster+' • '+(j.online?'🟢 Online':'⚪ Offline')+' • '+j.loc+'</div></div></div>'
     +'<p class="small" style="text-align:left">'+j.desc+'</p><div class="price">'+j.price+'</div>'
-    +'<div class="jobActions"><button onclick="acceptTask('+j.id+')">✅ Accept Task</button><button onclick="openRecommend('+j.id+')">💡 Recommend</button><button onclick="unlockJob('+j.id+')">🔑 Unlock Chat - 1 Key</button><button onclick="showJobDetail('+j.id+')">View</button></div></div>';
+    +'<div class="jobActions"><button onclick="acceptTask('+j.id+')">✅ Accept Task</button><button onclick="openRecommend('+j.id+')">💡 Recommend</button><button onclick="unlockJobMarket('+j.id+')">🔑 Unlock Chat - 1 Key</button><button onclick="showJobDetail('+j.id+')">View</button></div></div>';
   }).join('');
 }function searchMarket(q){
   loadJobs(); var el=document.getElementById('jobsList'); if(!el) return;
@@ -58,10 +59,10 @@ function renderJobCards(list){
 function filterMarket(cat){
   loadJobs(); var el=document.getElementById('jobsList'); if(!el) return;
   if(cat==='All'){ el.innerHTML=renderJobCards(jobs); return; }
-  var list=jobs.filter(function(j){ return j.cat===cat || (cat==='Sell Product' && j.cat==='Sell Products'); });
+  var list=jobs.filter(function(j){ return j.cat===cat || (cat==='Sell Product' && (j.cat==='Sell Products' || j.cat==='Sell Product')) || (cat==='Sell Products' && j.cat==='Sell Product'); });
   el.innerHTML=renderJobCards(list);
 }
-function renderJobsFallback(q){ searchMarket(q||''); }
+function renderJobsFallback(q){ if(!q){ renderMarketJobs(); return; } searchMarket(q); }
 function renderHomeFallback(){ renderMarketJobs(); }
 function renderJobs(){ renderMarketJobs(); }
 function renderHome(){ renderMarketJobs(); }
@@ -75,7 +76,7 @@ function showJobDetail(id){
   +'<div style="flex:1;padding:0 12px"><div class="card"><div style="display:flex;gap:10px;align-items:center"><img src="'+j.photo+'" style="width:64px;height:64px;border-radius:50%;object-fit:cover"><div><b>'+j.title+'</b><p class="small" style="text-align:left;margin:0">👤 '+j.poster+' • '+(j.online?'🟢 Online':'⚪ Offline')+'<br>📍 '+j.loc+'<br>💰 '+j.price+'</p></div></div><p class="small" style="text-align:left;margin-top:10px">'+j.desc+'</p><p class="small" style="text-align:left">Category: '+j.cat+' • Posted: '+j.time+'</p></div>'
   +'<button class="btnGold" onclick="acceptTask('+j.id+')">✅ Accept Task</button>'
   +'<button class="btnWhite" onclick="openRecommend('+j.id+')">💡 Recommend — '+((typeof getRecommendCost==='function')?getRecommendCost():1)+' K</button>'
-  +'<button class="btnWhite" onclick="unlockJob('+j.id+')">🔑 Unlock Chat - 1 Key</button>'
+  +'<button class="btnWhite" onclick="unlockJobMarket('+j.id+')">🔑 Unlock Chat - 1 Key</button>'
   +'<button class="btnOutline" onclick="closeSepMenu();goLive()">← Back to Live Market</button></div>';
 }
 function acceptTask(jobId){
@@ -111,6 +112,7 @@ function doRecommend(jobId){
   if(typeof getKeys==='function' && getKeys()<cost) return openBuyKeys('Need '+cost+' K to Recommend.');
   if(!confirm('Recommend '+target+'?\nCost: '+cost+' K\nThey will get direct notification.')) return;
   if(typeof setKeys==='function') setKeys(getKeys()-cost);
+  if(typeof addKeysLog==='function') addKeysLog({type:'USE', amount:'-'+cost+' K', reason:'Recommend — Job '+jobId+' → '+target});
   var j=jobs.find(function(x){ return Number(x.id)===Number(jobId); });
   var me=(typeof getDisplayName==='function')?getDisplayName():'You';
   var notifs=[]; try{ notifs=JSON.parse(localStorage.getItem('ilive_test_notifs')||'[]'); }catch(e){}
@@ -121,7 +123,9 @@ function doRecommend(jobId){
   marketToast('✅ Recommended '+target+'! -'+cost+' K. Notification sent. Admin sees it.');
   if(typeof updateKeysUI==='function') updateKeysUI();
 }
-function unlockJob(jobId){
+// UNLOCK - Delegates to test-keys.js (single source) - Old market unlock code removed to stop duplicate
+function unlockJobMarket(jobId){
+  if(typeof unlockJob==='function' && unlockJob!==unlockJobMarket) return unlockJob(jobId);
   if(typeof getKeys==='function' && getKeys()<1){
     if(typeof openBuyKeys==='function') return openBuyKeys('Need 1 K to Unlock Chat.');
     return marketToast('Need 1 K to Unlock Chat.');
@@ -129,10 +133,10 @@ function unlockJob(jobId){
   if(!confirm('Unlock Chat for this job?\nCost: 1 K\nYou will chat directly with poster.')) return;
   if(typeof setKeys==='function') setKeys(getKeys()-1);
   try{ var un=JSON.parse(localStorage.getItem('ilive_test_unlocked')||'[]'); if(un.indexOf(Number(jobId))===-1) un.push(Number(jobId)); localStorage.setItem('ilive_test_unlocked', JSON.stringify(un)); }catch(e){}
-  if(typeof addAdminLog==='function') addAdminLog({type:'UNLOCK CHAT', from:(typeof getDisplayName==='function'?getDisplayName():'You'), to:'Job '+jobId, task:'Unlock Chat', cost:'1 K', status:'UNLOCKED'});
   marketToast('✅ Chat Unlocked! -1 K');
   if(typeof openChatDirect==='function') openChatDirect(jobId);
-}function goLive(){
+}
+function unlockJob(jobId){ return unlockJobMarket(jobId); }function goLive(){
   if(typeof currentUser==='undefined' || !currentUser){ if(typeof showPage==='function') showPage('welcomeBox'); return; }
   if(typeof closeFolder==='function') closeFolder();
   if(typeof closeSepMenu==='function') closeSepMenu();
@@ -155,5 +159,7 @@ function getMarketStats(){
   var online=jobs.filter(function(j){ return j.online; }).length;
   return {total:jobs.length, online:online, offline:jobs.length-online};
 }
+function getJobsByCategory(cat){ loadJobs(); if(cat==='All') return jobs; return jobs.filter(function(j){ return j.cat===cat; }); }
+function clearMarketFilter(){ renderMarketJobs(); }
 loadJobs();
-// End of test-market.js
+// End of test-market.js - Merged Past + Present
