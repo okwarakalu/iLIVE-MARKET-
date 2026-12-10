@@ -1,5 +1,5 @@
-// iLIVE GENERAL MARKET - TEST AUTH - UPDATED MERGED v2
-// Past + Present Combined - ONE STARTER ONLY - This file has NO DOMContentLoaded - Stops double-render / ghosting
+// iLIVE GENERAL MARKET - TEST AUTH - UPDATED MERGED v3
+// Past + Video 1 + Video 2 Corrections - ONE STARTER ONLY - This file has NO DOMContentLoaded - Stops double-render / ghosting
 // Starter lives ONLY in test-index.html
 var currentUser = null;
 try{ currentUser = JSON.parse(localStorage.getItem('ilive_test_user') || 'null'); }catch(e){ currentUser = null; }
@@ -13,7 +13,7 @@ function showPage(id){
   if(id==='homeBox'){ var nav=document.getElementById('bottomNav'); if(nav) nav.style.display='flex'; if(typeof renderJobs==='function') renderJobs(); }
   if(typeof pageHistory!=='undefined'){ if(pageHistory[pageHistory.length-1]!==id) pageHistory.push(id); }
 }
-function backToWelcome(){ showPage('welcomeBox'); }
+function backToWelcome(){ goBack(); }
 function goBack(){ if(typeof pageHistory!=='undefined' && pageHistory.length>1){ pageHistory.pop(); var prev=pageHistory[pageHistory.length-1]; pageHistory.pop(); showPage(prev); } else showPage('welcomeBox'); }
 function goGetStarted(){ showPage('ndpcBox'); }
 function goLogin(){ showPage('loginBox'); }
@@ -46,7 +46,26 @@ function getDisplayName(){
 }
 function isApproved(){ return currentUser && currentUser.status==='APPROVED'; }
 function getAdminLog(){ try{ return JSON.parse(localStorage.getItem('ilive_admin_log')||'[]'); }catch(e){ return []; } }
-function addAdminLog(entry){ var l=getAdminLog(); entry.time=entry.time||new Date().toLocaleString(); l.unshift(entry); localStorage.setItem('ilive_admin_log', JSON.stringify(l.slice(0,200))); }function doSignup(){
+function addAdminLog(entry){ var l=getAdminLog(); entry.time=entry.time||new Date().toLocaleString(); l.unshift(entry); localStorage.setItem('ilive_admin_log', JSON.stringify(l.slice(0,200))); }var _selfieStream=null;
+function openLiveSelfie(){
+  var sep=document.getElementById('sepMenu'); if(!sep) return document.getElementById('suSelfieFile').click();
+  sep.innerHTML=''; sep.classList.remove('hidden');
+  sep.innerHTML='<div class="sepHead"><button onclick="closeLiveSelfie()" style="width:40px;background:#fff;color:#000">←</button><h3 style="flex:1;color:#fff">📷 Take Live Selfie — Open Camera</h3></div><div style="flex:1;padding:0 12px"><div class="card" style="text-align:center"><p class="small">Hold your ID next to your face. Face camera. Tap Capture.</p><video id="selfieVideo" autoplay playsinline style="width:100%;max-height:320px;border-radius:14px;background:#000;object-fit:cover"></video><canvas id="selfieCanvas" style="display:none"></canvas><button class="btnGold" onclick="captureLiveSelfie()">📷 Capture Selfie</button><button class="btnWhite" onclick="document.getElementById(\'suSelfieFile\').click()">📁 Use File Instead — Camera Blocked</button></div><button class="btnOutline" onclick="closeLiveSelfie()">← Back — Previous Page</button></div>';
+  if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}, audio:false}).then(function(s){ _selfieStream=s; var v=document.getElementById('selfieVideo'); if(v) v.srcObject=s; }).catch(function(){ toast('Camera blocked — Use File Instead below'); });
+  } else { toast('Camera not supported — Use File Instead'); }
+}
+function closeLiveSelfie(){ if(_selfieStream){ _selfieStream.getTracks().forEach(function(t){ t.stop(); }); _selfieStream=null; } if(typeof closeSepMenu==='function') closeSepMenu(); }
+function captureLiveSelfie(){
+  var v=document.getElementById('selfieVideo'); var c=document.getElementById('selfieCanvas'); if(!v || !v.videoWidth) return toast('Camera not ready — Wait 2 sec or Use File Instead');
+  c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0);
+  var data=c.toDataURL('image/jpeg',0.85);
+  var p=document.getElementById('selfiePreview'); if(p){ p.src=data; p.classList.add('show'); }
+  var f=document.getElementById('selfieFileName'); if(f){ f.classList.add('show'); f.textContent='✅ Live Selfie Captured — Camera'; }
+  localStorage.setItem('ilive_test_selfie_data', data);
+  toast('✅ Live Selfie Captured'); closeLiveSelfie();
+}
+function doSignup(){
   var phone=document.getElementById('suPhone').value.trim();
   var sur=document.getElementById('suSurname').value.trim();
   var first=document.getElementById('suFirst').value.trim();
@@ -62,7 +81,8 @@ function addAdminLog(entry){ var l=getAdminLog(); entry.time=entry.time||new Dat
   if(pass.length<6) return toast('Password min 6');
   if(pass!==pass2) return toast('Passwords do not match');
   if(!document.getElementById('suIdFile').files[0]) return toast('Upload ID Photo');
-  if(!document.getElementById('suSelfieFile').files[0]) return toast('Take Live Selfie');
+  var hasSelfie=(document.getElementById('suSelfieFile').files[0] || localStorage.getItem('ilive_test_selfie_data'));
+  if(!hasSelfie) return toast('Take Live Selfie — Tap 📷 Take Live Selfie — Open Camera');
   if(findUserByPhone(phone)) return toast('⚠️ This phone already registered. Go to Login.');
   var pid=getProfileId();
   currentUser={phone:phone,surname:sur,first:first,middle:document.getElementById('suMiddle').value.trim(),email:document.getElementById('suEmail').value.trim(),state:state,lga:lga,idType:idType,pass:pass,gender:gender,profileId:pid,status:'PENDING',createdAt:Date.now()};
@@ -93,13 +113,13 @@ function doLogin(){
   afterLogin();
 }
 function afterLogin(){
-  showPage('homeBox');
+  showPage('welcomeBox');
   var b=document.getElementById('viewOnlyBanner'); if(b) b.style.display = isApproved() ? 'none' : 'block';
-  if(!isApproved()) toast('⏳ VIEW ONLY - Waiting Approval');
+  if(!isApproved()) toast('⏳ VIEW ONLY - Waiting Approval — Tap Live Market to view');
+  else toast('✅ Welcome Home — Tap Live Market or My Office');
   if(typeof updateKeysUI==='function') updateKeysUI();
-  if(typeof renderHome==='function') renderHome();
-}
-function approveForTest(){
+  if(typeof updateLoginUI==='function') updateLoginUI();
+}function approveForTest(){
   var u=findUserByPhone((document.getElementById('loginPhone')||{}).value||(currentUser?currentUser.phone:'')) || currentUser;
   if(!u) { currentUser=JSON.parse(localStorage.getItem('ilive_test_user')||'null'); if(!currentUser) return toast('Signup first'); u=currentUser; }
   u.status='APPROVED'; currentUser=u; window.currentUser=u;
@@ -118,7 +138,7 @@ function rejectForTest(){
   localStorage.setItem('ilive_test_user', JSON.stringify(currentUser));
   var users=getUsers(); var idx=users.findIndex(function(x){ return cleanPhoneAuth(x.phone)===cleanPhoneAuth(currentUser.phone); });
   if(idx!==-1){ users[idx].status='REJECTED'; saveUsers(users); }
-  toast('❌ Rejected For Test'); showPage('homeBox');
+  toast('❌ Rejected For Test'); showPage('welcomeBox');
 }
 function doLogout(){
   if(typeof closeFolder==='function') closeFolder();
@@ -129,7 +149,7 @@ function doLogout(){
   document.body.classList.remove('logged-in');
   var nav=document.getElementById('bottomNav'); if(nav) nav.style.display='none';
   if(typeof pageHistory!=='undefined') pageHistory=['welcomeBox'];
-  showPage('welcomeBox'); toast('Logged out');
+  showPage('welcomeBox'); toast('Logged out — Welcome Home');
 }
 function showSignupFromLogin(){ showPage('signupBox'); }
 function setGenderFix(){
@@ -143,23 +163,43 @@ function setGenderFix(){
   if(idx!==-1){ users[idx].gender=g; saveUsers(users); }
   toast('✅ Gender set: '+g);
   if(typeof buildOfficeFallback==='function') buildOfficeFallback();
-    }// TEMP STUBS - Upgraded: Call real function if it exists, else toast - Folder never looks dead, no double
+}
 function toggleFolder(){ var f=document.getElementById('folder'); if(f) f.classList.toggle('open'); }
 function closeFolder(){ var f=document.getElementById('folder'); if(f) f.classList.remove('open'); }
 function toggleContact(){ var c=document.getElementById('contactSub'); if(c) c.style.display=c.style.display==='none'?'block':'none'; }
-function openContact(t){ closeFolder(); toast(t==='email'?'✉️ Email: support@ilivegeneralmarket.ng':t==='telegram'?'✈️ Telegram: @iLiveGeneralMarket':'💬 Google Chat: support@ilivegeneralmarket.ng'); }
+function toggleContactSub(){ toggleContact(); }
+function openContactLink(t){
+  closeFolder();
+  if(t==='email'){ window.location.href='mailto:support@ilivegeneralmarket.ng?subject=iLIVE GENERAL MARKET — Help'; toast('✉️ Opening Email...'); }
+  if(t==='telegram'){ window.open('https://t.me/iLiveGeneralMarket','_blank'); toast('✈️ Opening Telegram...'); }
+  if(t==='google'){ window.open('https://chat.google.com/','_blank'); toast('💬 Opening Google Chat...'); }
+}
+function openContact(t){ return openContactLink(t); }
 function showContactUs(){
   var sep=document.getElementById('sepMenu'); if(!sep) return toast('📞 Contact Us');
   sep.innerHTML=''; sep.classList.remove('hidden');
-  sep.innerHTML='<div class="sepHead"><button onclick="closeSepMenu();goBack()" style="width:40px;background:#fff;color:#000">←</button><h3 style="flex:1;color:#fff">📞 Contact Us — iLIVE GENERAL MARKET</h3></div><div style="flex:1;padding:0 12px"><div class="card"><p class="small" style="text-align:left"><a href="mailto:support@ilivegeneralmarket.ng" style="color:#FFC107">✉️ Email: support@ilivegeneralmarket.ng</a><br><a href="https://t.me/iLiveGeneralMarket" target="_blank" style="color:#FFC107">✈️ Telegram: @iLiveGeneralMarket</a><br><a href="https://chat.google.com/" target="_blank" style="color:#FFC107">💬 Google Chat: support@ilivegeneralmarket.ng</a></p></div><button class="btnOutline" onclick="closeSepMenu();goBack()">← Back</button></div>';
+  sep.innerHTML='<div class="sepHead"><button onclick="closeSepMenu();goBack()" style="width:40px;background:#fff;color:#000">←</button><h3 style="flex:1;color:#fff">📞 Contact Us — iLIVE GENERAL MARKET</h3></div><div style="flex:1;padding:0 12px"><div class="card"><p class="small" style="text-align:left">Tap any one — It opens directly:</p><button class="btnWhite" onclick="openContactLink(\'email\')" style="text-align:left">✉️ Email — support@ilivegeneralmarket.ng — Tap to Open Email</button><button class="btnWhite" onclick="openContactLink(\'telegram\')" style="text-align:left">✈️ Telegram — @iLiveGeneralMarket — Tap to Open Telegram</button><button class="btnWhite" onclick="openContactLink(\'google\')" style="text-align:left">💬 Google Chat — support@ilivegeneralmarket.ng — Tap to Open Google Chat</button></div><button class="btnOutline" onclick="closeSepMenu();goBack()">← Back — Previous Page</button></div>';
 }
 function toggleMode(){
   document.body.classList.toggle('lightMode');
   localStorage.setItem('ilive_mode', document.body.classList.contains('lightMode')?'light':'dark');
   if(typeof applyBackground==='function') applyBackground();
   toast(document.body.classList.contains('lightMode')?'☀️ White Mode':'🌙 Black Mode');
+     }function inviteFriend(){
+  closeFolder();
+  var link='https://ilive-market.vercel.app/test-index.html';
+  var text='Join iLIVE GENERAL MARKET — No One Is Invisible. Real Work. Real People. Real Pay. '+link;
+  if(navigator.share){ navigator.share({title:'iLIVE GENERAL MARKET', text:text, url:link}).then(function(){ toast('✅ Invite sent from your contacts / share'); }).catch(function(){ copyInviteLink(link); }); return; }
+  if(navigator.contacts && navigator.contacts.select){
+    navigator.contacts.select(['name','tel'], {multiple:false}).then(function(c){ if(c && c.length){ toast('✅ Contact picked: '+(c[0].name||'Friend')+' — Now share link via SMS / WhatsApp'); copyInviteLink(link); } else copyInviteLink(link); }).catch(function(){ copyInviteLink(link); });
+    return;
+  }
+  copyInviteLink(link);
 }
-function inviteFriend(){ toast('👥 Invite Friend — Send link: https://ilive-market.vercel.app/test-index.html'); }
+function copyInviteLink(link){
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(link).then(function(){ toast('✅ Invite Link Copied — Paste in your Contacts / WhatsApp to send'); }); }
+  else { var ta=document.createElement('textarea'); ta.value=link; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('✅ Invite Link Copied — Paste in your Contacts'); }
+}
 function openNotif(){
   var notifs=[]; try{ notifs=JSON.parse(localStorage.getItem('ilive_test_notifs')||'[]'); }catch(e){}
   if(typeof openNotifChat==='function') return openNotifChat();
@@ -180,20 +220,21 @@ function goLive(){
   showPage('homeBox');
   setTimeout(function(){ if(typeof renderHome==='function') renderHome(); },50);
 }
-function showUsesOfKeys(){ toast('🔑 Uses: 1 K = Unlock Chat, 1 K = Recommend, 1 K = Add Member, Rent Username = Days × CEO price'); }
+function showUsesOfKeys(){ toast('🔑 Uses: 1 K = Accept Task (includes Chat), 1 K = Recommend, 1 K = Add Member, Rent Username = Days × CEO price'); }
 function showAboutUs(){
+  closeFolder();
   var sep=document.getElementById('sepMenu'); if(!sep) return toast('iLIVE GENERAL MARKET');
   sep.innerHTML=''; sep.classList.remove('hidden');
-  sep.innerHTML='<div class="sepHead"><button onclick="closeSepMenu();goBack()" style="width:40px;background:#fff;color:#000">←</button><h3 style="flex:1;color:#fff">ℹ️ About Us</h3></div><div style="flex:1;padding:0 12px"><div class="card"><h3>iLIVE GENERAL MARKET</h3><p class="small" style="text-align:left">No One Is Invisible. Real Work. Real People. Real Pay.</p></div><button class="btnOutline" onclick="closeSepMenu();goBack()">← Back</button></div>';
-}function renderAuthPages(){
+  sep.innerHTML='<div class="sepHead"><button onclick="closeSepMenu();goBack()" style="width:40px;background:#fff;color:#000">←</button><h3 style="flex:1;color:#fff">ℹ️ About Us — iLIVE GENERAL MARKET</h3></div><div style="flex:1;padding:0 12px"><div class="card"><h3>iLIVE GENERAL MARKET</h3><p class="small" style="text-align:left"><b>No One Is Invisible.</b><br><br>What is iLIVE GENERAL MARKET?<br>iLIVE GENERAL MARKET is an Organized Nigerian LIVE Market. Real Work. Real People. Real Pay. Every Skill Counts.<br><br>What can you do here?<br>• Post Work — Hire trusted workers near you<br>• Post Errand — Send someone to pick, deliver, buy<br>• Sell Property — Flats, houses, land<br>• Sell Products — Yams, clothes, food, anything<br>• Rent Me — Rent yourself per day — Driver, Barber, Tailor<br>• Hire Me — Show your skill, get hired<br>• Join Club — Men, Women, Mixed rooms, Rent Username<br>• Keys — K — 1 K = Accept Task (includes Chat), 1 K = Recommend, 1 K = Add Member<br><br>How does Trust work?<br>• ID + Live Selfie must match — Admin verifies<br>• Profile ID — IL-XXXX-XXXX — Every user has one<br>• Status — PENDING → APPROVED — Only Approved can Accept + Chat<br>• Gender — Male / Female — Controls Club Rooms<br><br>Who runs it?<br>• CEO — Throne — Controls everything<br>• Admin 1 — Gatekeeper — Approves accounts + Jobs<br>• Admin 2 — Market — Keys, Recommend, Reports, Gender Fix<br><br>Contact:<br>✉️ support@ilivegeneralmarket.ng<br>✈️ Telegram @iLiveGeneralMarket<br>💬 Google Chat support@ilivegeneralmarket.ng</p></div><button class="btnOutline" onclick="closeSepMenu();goBack()">← Back — Previous Page</button></div>';
+                    }function renderAuthPages(){
   if(_authRendered) return; _authRendered = true;
   var w=document.getElementById('welcomeBox');
   if(w) w.innerHTML='<div style="display:block;padding-top:20px"><div class="hero"><div class="logo">iL</div><h1>iLIVE GENERAL MARKET</h1><p class="sub">Organized Nigerian LIVE Market</p><p class="promise">No One Is Invisible.</p><p class="caption">Real Work. Real People. Real Pay.<br>Every Skill Counts.</p><div class="crowd">👨🏾‍⚕️ 👩🏾‍⚕️ 👨🏾‍🔧 👩🏾‍🍳 👨🏾‍🌾 👩🏾‍💼</div><div class="crowdLabel">DOCTOR • NURSE • PLUMBER • CHEF • FARMER • TAILOR • WELDER • DRIVER</div><div class="boxes"><div class="box">🔍 Find Work<small>Jobs near you</small></div><div class="box">📝 Post Work<small>Hire trusted</small></div><div class="box">🛡️ Prove Trust<small>ID verified</small></div></div></div><div><button class="btnGold" onclick="goGetStarted()">Get Started →</button><button class="btnWhite" onclick="goLogin()">I Have Account — Login</button><p class="small">By continuing you agree to NDPC Terms.<br>We never sell your data.</p></div></div>';
   var n=document.getElementById('ndpcBox');
   if(n) n.innerHTML='<div class="card"><h3>🛡️ NDPC Consent</h3><p class="small">We collect your phone, name, and ID photo to verify you. We never sell your data. Tap [I Agree] to continue.</p><div style="text-align:center;font-size:28px">🇳🇬 🛡️ 🤝 📜</div></div><div><button class="btnGold" onclick="agreeNDPC()">I Agree — Continue</button><button class="btnWhite" onclick="declineNDPC()" style="border-color:#E53935">Decline — Cannot Continue</button><div id="ndpcMsg" class="small"></div></div>';
   var s=document.getElementById('signupBox');
-  if(s) s.innerHTML='<div class="card"><h3>📝 Create Account</h3><p class="small">ID + Live Selfie must match. After signup you can VIEW market, but you CANNOT do tasks until Admin approves.</p><div style="text-align:center;font-size:22px">🪪 📷 ✅</div></div><div class="card"><label class="lbl">Phone Number * +234</label><input id="suPhone" placeholder="e.g. 08031234567" type="tel"><label class="lbl">Surname * As on ID</label><input id="suSurname" placeholder="Surname"><label class="lbl">First Name * As on ID</label><input id="suFirst" placeholder="First Name"><label class="lbl">Middle Name (Optional)</label><input id="suMiddle" placeholder="Middle Name"><label class="lbl">Password * Min 6</label><div style="position:relative"><input id="suPass" placeholder="Create Password" type="password" style="padding-right:44px"><span onclick="togglePass(\'suPass\')" style="position:absolute;right:12px;top:14px;cursor:pointer">👁️</span></div><label class="lbl">Confirm Password *</label><div style="position:relative"><input id="suPass2" placeholder="Type Again" type="password" style="padding-right:44px"><span onclick="togglePass(\'suPass2\')" style="position:absolute;right:12px;top:14px;cursor:pointer">👁️</span></div><label class="lbl">Email (Optional)</label><input id="suEmail" placeholder="Email or leave empty"><button class="btnWhite" onclick="skipEmail()">SKIP Email</button><label class="lbl">Gender</label><select id="suGender"><option value="Male">Male</option><option value="Female">Female</option></select></div><div class="card"><label class="lbl">State *</label><select id="suState"><option value="">Select State</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option><option>FCT - Abuja</option></select><label class="lbl">LGA *</label><input id="suLga" placeholder="e.g. Ohafia, Ikeja"><label class="lbl">ID Type *</label><select id="suIdType"><option value="">Select ID Type</option><option>NIN Slip</option><option>Voter Card</option><option>Passport</option><option>Driver Licence</option></select></div><div class="card"><label class="lbl">Upload ID Front Photo *</label><label class="uploadBtn" for="suIdFile">🪪 Upload ID Photo</label><input id="suIdFile" type="file" accept="image/*" onchange="previewID(this)" style="display:none"><div id="idFileName" class="fileName">✅ ID Selected</div><img id="idPreview" class="preview"><label class="lbl">Live Selfie Holding ID * Camera Only</label><label class="uploadBtn" for="suSelfieFile">📷 Take Live Selfie — Camera</label><input id="suSelfieFile" type="file" accept="image/*" capture="user" onchange="previewSelfie(this)" style="display:none"><div id="selfieFileName" class="fileName">✅ Selfie Taken</div><img id="selfiePreview" class="selfiePreview"></div><div style="padding-top:10px"><button class="btnGold" onclick="doSignup()">✨ Create Account →</button><div id="signupMsg" class="small"></div><button class="btnOutline" onclick="backToWelcome()">← Back to Welcome</button></div>';
+  if(s) s.innerHTML='<div class="card"><h3>📝 Create Account</h3><p class="small">ID + Live Selfie must match. After signup you can VIEW market, but you CANNOT do tasks until Admin approves.</p><div style="text-align:center;font-size:22px">🪪 📷 ✅</div></div><div class="card"><label class="lbl">Phone Number * +234</label><input id="suPhone" placeholder="e.g. 08031234567" type="tel"><label class="lbl">Surname * As on ID</label><input id="suSurname" placeholder="Surname"><label class="lbl">First Name * As on ID</label><input id="suFirst" placeholder="First Name"><label class="lbl">Middle Name (Optional)</label><input id="suMiddle" placeholder="Middle Name"><label class="lbl">Password * Min 6</label><div style="position:relative"><input id="suPass" placeholder="Create Password" type="password" style="padding-right:44px"><span onclick="togglePass(\'suPass\')" style="position:absolute;right:12px;top:14px;cursor:pointer">👁️</span></div><label class="lbl">Confirm Password *</label><div style="position:relative"><input id="suPass2" placeholder="Type Again" type="password" style="padding-right:44px"><span onclick="togglePass(\'suPass2\')" style="position:absolute;right:12px;top:14px;cursor:pointer">👁️</span></div><label class="lbl">Email (Optional)</label><input id="suEmail" placeholder="Email or leave empty"><button class="btnWhite" onclick="skipEmail()">SKIP Email</button><label class="lbl">Gender</label><select id="suGender"><option value="Male">Male</option><option value="Female">Female</option></select></div><div class="card"><label class="lbl">State *</label><select id="suState"><option value="">Select State</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option><option>FCT - Abuja</option></select><label class="lbl">LGA *</label><input id="suLga" placeholder="e.g. Ohafia, Ikeja"><label class="lbl">ID Type *</label><select id="suIdType"><option value="">Select ID Type</option><option>NIN Slip</option><option>Voter Card</option><option>Passport</option><option>Driver Licence</option></select></div><div class="card"><label class="lbl">Upload ID Front Photo *</label><label class="uploadBtn" for="suIdFile">🪪 Upload ID Photo</label><input id="suIdFile" type="file" accept="image/*" onchange="previewID(this)" style="display:none"><div id="idFileName" class="fileName">✅ ID Selected</div><img id="idPreview" class="preview"><label class="lbl">Live Selfie Holding ID * Camera Only</label><button class="uploadBtn" onclick="openLiveSelfie()">📷 Take Live Selfie — Open Camera</button><input id="suSelfieFile" type="file" accept="image/*" capture="user" onchange="previewSelfie(this)" style="display:none"><div id="selfieFileName" class="fileName">✅ Selfie Taken</div><img id="selfiePreview" class="selfiePreview"></div><div style="padding-top:10px"><button class="btnGold" onclick="doSignup()">✨ Create Account →</button><div id="signupMsg" class="small"></div><button class="btnOutline" onclick="backToWelcome()">← Back to Welcome</button></div>';
   var l=document.getElementById('loginBox');
-  if(l) l.innerHTML='<div class="card"><h3>🔐 Login</h3><p class="small">Login with Phone + Password.</p><div style="text-align:center;font-size:26px">🔐 🇳🇬</div></div><div class="card"><label class="lbl">Phone Number</label><input id="loginPhone" placeholder="e.g. 08031234567" type="tel"><label class="lbl">Password</label><div style="position:relative"><input id="loginPass" placeholder="Password" type="password" style="padding-right:44px"><span onclick="togglePass(\'loginPass\')" style="position:absolute;right:12px;top:14px;cursor:pointer">👁️</span></div><div id="loginMsg" class="small"></div></div><div><button class="btnGold" onclick="doLogin()">🔓 Login</button><button class="btnGreen" onclick="approveForTest()">✅ Approve Me For Test — Demo Admin</button><button class="btnWhite" style="border-color:#E53935" onclick="rejectForTest()">❌ Reject Me For Test — Demo Admin</button><button class="btnOutline" onclick="backToWelcome()">← Back to Welcome</button><button class="btnWhite" onclick="showSignupFromLogin()">No account? Create Account →</button></div>';
+  if(l) l.innerHTML='<div class="card"><h3>🔐 Login</h3><p class="small">Login with Phone + Password.</p><div style="text-align:center;font-size:26px">🔐 🇳🇬</div></div><div class="card"><label class="lbl">Phone Number</label><input id="loginPhone" placeholder="e.g. 08031234567" type="tel"><label class="lbl">Password</label><div style="position:relative"><input id="loginPass" placeholder="Password" type="password" style="padding-right:44px"><span onclick="togglePass(\'loginPass\')" style="position:absolute;right:12px;top:14px;cursor:pointer">👁️</span></div><div id="loginMsg" class="small"></div></div><div><button class="btnGold" onclick="doLogin()">🔐 Login →</button><button class="btnWhite" onclick="showSignupFromLogin()">No Account — Signup</button><button class="btnOutline" onclick="backToWelcome()">← Back to Welcome</button><button class="btnWhite" onclick="approveMeDemo()">✅ Approve Me For Test (Demo)</button></div>';
 }
-// End of test-auth.js - Merged Past + Present - NO DOMContentLoaded - ONE STARTER ONLY
+// End of test-auth.js - Merged Past + Video 1 + Video 2 - Live Selfie Camera + Gender Only + Welcome Landing
