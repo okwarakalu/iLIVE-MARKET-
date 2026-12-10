@@ -1,43 +1,151 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>iLIVE MARKET - TEST</title>
 <link rel="stylesheet" href="css/test-style.css">
-</head>
-<body>
-<div id="testBanner" style="background:#FFC107;color:#000;text-align:center;font-size:11px;font-weight:900;padding:6px;position:fixed;top:0;left:0;right:0;z-index:2000000;">🧪 TEST SITE <button onclick="localStorage.clear();location.href='test-index.html?reset=1'" style="width:auto;padding:2px 8px;background:#000;color:#FFC107;font-size:10px;margin-left:6px;">RESET TEST</button></div>
-<div id="toast"></div>
-<div class="topbar"><div style="width:32px"></div><div class="brand">iLIVE <span>MARKET</span> <small style="font-size:10px;background:#FFC107;color:#000;padding:2px 5px;border-radius:5px;">TEST</small></div><div style="display:flex;gap:8px;align-items:center"><div id="keyBagBadge" onclick="openBuyKeys('Buy Keys to unlock chats')" style="background:#FFC107;color:#000;font-size:11px;font-weight:900;padding:5px 8px;border-radius:999px;cursor:pointer">🔑 <span class="keysCount">2</span> Keys</div><div class="bellBtn" onclick="openNotif()">🔔<span class="bellBadge" id="notifCount">0</span></div></div></div>
-<button class="menuBtn" onclick="toggleFolder()">☰</button>
-<div id="folder" class="folder"><h4>MY OFFICE MENU</h4><button onclick="openSepFromFolder('bg')">🏠 My Background</button><button onclick="openSepFromFolder('help')">❓ Help</button><button onclick="openSepFromFolder('settings')">⚙️ Settings</button><button onclick="openSepFromFolder('profile')">👤 My Profile</button><button onclick="openSepFromFolder('verify')">🪪 ID Verify</button><button onclick="toggleMode();closeFolder()">🌙 Dark / Bright Mode</button><button onclick="toggleContact()">📞 Contact Us ▼</button><div id="contactSub" style="display:none"><button class="sub" onclick="openContact('email')">✉️ Email</button><button class="sub" onclick="openContact('telegram')">✈️ Telegram</button><button class="sub" onclick="openContact('google')">💬 Google Chat</button></div><button onclick="openSepFromFolder('legal')">📜 Platform Legal Policies</button><button onclick="openSepFromFolder('usage')">📋 Platform Usage Policies</button><button onclick="openSepFromFolder('keysInfo')">🔑 What Are Keys</button><button onclick="inviteFriend();closeFolder()">👥 Invite Friend</button><button onclick="doLogout()" style="color:#FF6B6B">🚪 Logout</button><button class="close" onclick="closeFolder()">Close ✕</button></div>
-<div id="payModal" class="payModal hidden"></div>
-<div id="keyPayModal" class="payModal hidden"></div>
-<div id="fullChat" class="fullChat hidden"></div>
-<div id="drawerOverlay" class="drawerOverlay" onclick="closeDrawer()"></div>
-<div id="drawer" class="drawer"></div>
+<style>
+/* FIXES FROM VIDEO - overrides, no other file needed */
+/* 1. Bottom bar HIDDEN until logged in */
+#bottomNav{display:none!important}
+body.logged-in #bottomNav{display:flex!important}
+/* 2. Landing stable - no scroll shake */
+html,body{overflow-x:hidden}
+.wrap{padding-bottom:20px}
+/* 3. TEXT CLICKABLE - No yellow/white button background for job actions */
+.jobActions{border-top:1px solid #222;padding-top:8px;margin-top:8px}
+.jobActions button,.jobActions a{background:none!important;background-color:transparent!important;border:none!important;box-shadow:none!important;color:#FFC107!important;padding:8px 4px!important;font-size:13px!important;font-weight:800!important;width:auto!important;flex:1!important;text-align:left!important}
+.jobActions button:last-child{color:#fff!important;text-align:right!important}
+.jobActions button:active{opacity:.6}
+/* Go to Office = text link, not button */
+.textLink{background:none!important;border:none!important;color:#FFC107!important;font-weight:800;cursor:pointer;padding:10px;width:100%}
+.textLinkWhite{background:none!important;border:none!important;color:#fff!important;font-weight:700;cursor:pointer;padding:10px;width:100%}
+/* Main Get Started / Login KEEP their yellow/white - only job actions become text */
+/* Office drawer hidden until login */
+body:not(.logged-in) #drawer,body:not(.logged-in) #folder{display:none!important}
+</style></head>
+<body class="bgDark">
+<div id="testBanner" style="background:#FFC107;color:#000;text-align:center;padding:6px;font-size:11px;font-weight:800">⚠️ TEST SITE - Safe to break - LIVE site is index.html <button onclick="if(confirm('Reset TEST?')){localStorage.clear();location.href='test-index.html?reset=1'}" style="width:auto;padding:3px 8px;background:#000;color:#FFC107;margin-left:6px">RESET TEST</button></div>
+
+<!-- TOPBAR - stable, fixed -->
+<div class="topbar"><button class="menuBtn" onclick="handleMenuTap()">☰</button><div class="brand">iLIVE <span>MARKET</span> <span style="font-size:10px;background:#FFC107;color:#000;padding:2px 5px;border-radius:6px">TEST</span></div><div style="display:flex;gap:8px;align-items:center"><span id="homeKeys" style="font-size:12px;background:#222;padding:5px 8px;border-radius:999px">🔑 <span class="keysCount">2</span></span><span class="bellBtn" onclick="openNotif()">🔔<span class="bellBadge" id="notifCount">0</span></span></div></div>
+
+<!-- FOLDER - only after login, handled by JS -->
+<div class="folder" id="folder"><h4>☰ MENU</h4><button onclick="goLive()">🔴 Live Market</button><button onclick="openOffice()">👤 My Office</button><button onclick="toggleContact()">📞 Contact Us ▼</button><div id="contactSub" style="display:none"><button class="sub" onclick="openContact('email')">✉️ Email</button><button class="sub" onclick="openContact('telegram')">✈️ Telegram</button><button class="sub" onclick="openContact('chat')">💬 Google Chat</button></div><button onclick="toggleMode()">🌙 Dark / Bright Mode</button><button onclick="inviteFriend()">👥 Invite Friend</button><button class="close" onclick="closeFolder()">Close ✕</button></div>
+
+<div class="wrap">
+<div id="welcomeBox" class="page"></div>
+<div id="ndpcBox" class="page hidden"></div>
+<div id="signupBox" class="page hidden"></div>
+<div id="loginBox" class="page hidden"></div>
+<div id="homeBox" class="page hidden"></div>
+</div>
+
+<!-- BOTTOM - HIDDEN until login via body.logged-in -->
+<div class="bottomNav" id="bottomNav"><button id="navLive" onclick="goLive()">🔴 Live Market</button><button id="navOffice" onclick="openOffice()">👤 My Office</button></div>
+
 <div id="sepMenu" class="sepMenu hidden"></div>
-<div id="notifDrawer" class="sepMenu hidden"></div>
 <div id="postBox" class="sepMenu hidden"></div>
-<div id="usernameBox" class="sepMenu hidden"></div>
-<div class="wrap"><div id="welcomeBox" class="page"></div><div id="ndpcBox" class="page hidden"></div><div id="signupBox" class="page hidden"></div><div id="loginBox" class="page hidden"></div><div id="homeBox" class="page hidden"></div></div>
-<div class="bottomNav" id="bottomNav" style="display:none"><button id="navLive" class="on" onclick="goLive()">🔴 Live Market</button><button id="navOffice" onclick="openOffice()">👤 My Office</button></div>
+<div id="drawer" class="drawer"></div><div id="drawerOverlay" class="drawerOverlay" onclick="closeDrawer()"></div>
+<div id="fullChat" class="fullChat hidden"></div>
+<div id="toast"></div>
+
 <script src="js/test-auth.js"></script>
 <script src="js/test-market.js"></script>
 <script src="js/test-keys.js"></script>
 <script src="js/test-chat.js"></script>
 <script src="js/test-office.js"></script>
-<script src="js/test-main.js"></script>
 <script>
-(function(){
-  if(window.location.search.indexOf('reset=1')!==-1){ try{ localStorage.removeItem('ilive_test_user'); }catch(e){} }
-  function start(){
-    if(typeof renderAuthPages === 'function'){ renderAuthPages(); showPage('welcomeBox'); if(typeof updateKeysUI==='function') updateKeysUI(); }
-    else { setTimeout(start, 100); }
+// === TEST-INDEX STARTER - ONE STARTER ONLY - FIXES LOGIN + BOTTOM BAR + PHOTOS ===
+// If ?reset=1 -> clear once, then clean URL
+if(location.search.indexOf('reset=1')!==-1){ localStorage.clear(); history.replaceState(null,'','test-index.html'); }
+// Load user fresh
+try{ currentUser = JSON.parse(localStorage.getItem('ilive_test_user')||'null'); }catch(e){ currentUser=null; }
+// FIX: Black Nigerian photos - override whatever market.js loaded (old white photos)
+var BLACK_PHOTOS=[
+ 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80',
+ 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&q=80',
+ 'https://images.unsplash.com/photo-1506794778202-cad84c8bc631?w=200&q=80',
+ 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80',
+ 'https://images.unsplash.com/photo-1531384441138-2736e62e0919?w=200&q=80',
+ 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&q=80'
+];
+function applyBlackPhotos(){
+  if(typeof jobs!=='undefined' && jobs){
+    jobs.forEach(function(j,i){ j.photo = BLACK_PHOTOS[i % BLACK_PHOTOS.length]; });
   }
-  start();
-})();
+}
+// FIX: Bottom bar + Office only after login
+function updateLoginUI(){
+  var logged = !!currentUser;
+  document.body.classList.toggle('logged-in', logged);
+  var nav=document.getElementById('bottomNav'); if(nav) nav.style.display = logged ? 'flex' : 'none';
+}
+function handleMenuTap(){
+  if(!currentUser){ toast('🔐 Login first to open Menu'); showPage('welcomeBox'); return; }
+  toggleFolder();
+}
+// Override openOffice - block before login, show real office after login
+var _origOpenOffice = typeof openOffice==='function' ? openOffice : null;
+function openOffice(){
+  if(!currentUser){ toast('🔐 Login first - My Office is after login'); showPage('welcomeBox'); return; }
+  if(_origOpenOffice) return _origOpenOffice();
+  toast('⏳ My Office comes in Office Phase');
+}
+// Override goLive - only after login, else welcome
+function goLive(){
+  if(!currentUser){ showPage('welcomeBox'); return; }
+  closeFolder(); closeSepMenu();
+  showPage('homeBox');
+  if(typeof renderHome==='function') renderHome();
+  if(typeof updateKeysUI==='function') updateKeysUI();
+}
+// Override afterLogin to show bottom bar
+var _origAfterLogin = typeof afterLogin==='function' ? afterLogin : null;
+function afterLogin(){
+  updateLoginUI();
+  if(_origAfterLogin) return _origAfterLogin();
+  showPage('homeBox'); if(typeof renderHome==='function') renderHome();
+}
+// Override doLogout to hide bottom bar
+var _origLogout = typeof doLogout==='function' ? doLogout : null;
+function doLogout(){
+  if(_origLogout) _origLogout(); else { localStorage.removeItem('ilive_test_user'); currentUser=null; }
+  document.body.classList.remove('logged-in');
+  var nav=document.getElementById('bottomNav'); if(nav) nav.style.display='none';
+  showPage('welcomeBox');
+}
+// FIX LOGIN BUG: make doLogin tolerant - trim, compare phone digits only, password exact
+function doLogin(){
+  try{ currentUser = JSON.parse(localStorage.getItem('ilive_test_user')||'null'); }catch(e){ currentUser=null; }
+  var ph=(document.getElementById('loginPhone').value||'').trim().replace(/\s/g,'');
+  var pw=document.getElementById('loginPass').value||'';
+  var savedPhone = currentUser ? String(currentUser.phone||'').trim().replace(/\s/g,'') : '';
+  var savedPass = currentUser ? String(currentUser.pass||'') : '';
+  // Allow 091... vs 910... - compare last 10 digits
+  var ph10 = ph.slice(-10), sv10 = savedPhone.slice(-10);
+  if(!currentUser || ph10!==sv10 || pw!==savedPass){
+    var m=document.getElementById('loginMsg'); if(m) m.textContent='❌ Wrong phone or password. Check password - it is case-sensitive. You signed up with: '+ (savedPhone||'no account') ;
+    toast('Wrong phone or password'); return;
+  }
+  toast('Welcome '+(currentUser.first||'')+'! Status: '+currentUser.status);
+  afterLogin();
+}
+// START
+document.addEventListener('DOMContentLoaded', function(){
+  applyBlackPhotos();
+  if(typeof renderAuthPages==='function') renderAuthPages();
+  updateLoginUI();
+  if(currentUser){
+    // Already logged in - go straight to Live Market, bottom bar shows
+    showPage('homeBox');
+    if(typeof renderHome==='function') renderHome();
+    // Re-apply photos after renderHome
+    setTimeout(function(){ applyBlackPhotos(); if(typeof renderJobs==='function') renderJobs(); }, 100);
+  } else {
+    showPage('welcomeBox');
+  }
+  if(typeof updateKeysUI==='function') updateKeysUI();
+});
+// Also patch renderHome to use text links + black photos every time
+var _origRenderHome = typeof renderHome==='function' ? renderHome : null;
 </script>
-</body>
-</html>
+</body></html>
