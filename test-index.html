@@ -1,70 +1,102 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>iLIVE MARKET - TEST</title>
+<title>iLIVE GENERAL MARKET - TEST</title>
 <link rel="stylesheet" href="css/test-style.css">
+<!-- PWA - App on Phone -->
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B0B0C"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <style>
-/* FIXES FROM VIDEO */
 #bottomNav{display:none!important} body.logged-in #bottomNav{display:flex!important}
 html,body{overflow-x:hidden}
-/* FOLDER - SMALLER, UPWARD, TOP ALIGNED */
 .folder{width:190px!important;left:-210px!important;padding:78px 8px 10px!important;top:0!important}
 .folder button{padding:9px!important;font-size:13px!important;margin:3px 0!important}
 .folder h4{font-size:13px!important;margin:4px 0 8px!important}
-/* MENU BUTTON - SMALLER, UPWARD */
 .menuBtn{top:30px!important;left:4px!important;width:28px!important;height:36px!important;font-size:20px!important}
-/* JOB ACTIONS = TEXT, no box */
 .jobActions{border-top:1px solid #222;padding-top:8px;margin-top:8px}
 .jobActions button{background:none!important;border:none!important;box-shadow:none!important;color:#FFC107!important;padding:8px 4px!important;font-size:13px!important;font-weight:800!important;width:auto!important;flex:1!important;text-align:left!important}
 .jobActions button:last-child{color:#fff!important;text-align:right!important}
-/* ONLINE ROW - TRADE TAG, no name */
 .onlinePerson span{display:block;background:#0A7A4A;color:#fff;font-size:10px;font-weight:800;padding:2px 4px;border-radius:999px;margin-top:3px}
 .onlinePerson img{width:52px;height:52px;border-radius:50%;border:2px solid #4CAF50;object-fit:cover;display:block;margin:0 auto}
 .textLink{background:none!important;border:none!important;color:#FFC107!important;font-weight:800;cursor:pointer;padding:10px;width:100%}
 body:not(.logged-in) #drawer{display:none!important}
 .backBtn{width:40px!important;background:#FFC107!important;color:#000!important;font-weight:900!important}
+.recommendBtn{color:#4CAF50!important;font-weight:900!important}
+body.bgImage{background-size:cover!important;background-attachment:fixed!important;background-position:center!important}
 </style></head>
 <body class="bgDark">
-<div id="testBanner" style="background:#FFC107;color:#000;text-align:center;padding:6px;font-size:11px;font-weight:800">⚠️ TEST SITE - Safe to break - LIVE site is index.html <button onclick="if(confirm('Reset TEST? This will delete ALL saved accounts.')){localStorage.clear();location.href='test-index.html'}" style="width:auto;padding:3px 8px;background:#000;color:#FFC107;margin-left:6px">RESET TEST</button></div>
-<div class="topbar"><button class="menuBtn" onclick="handleMenuTap()">☰</button><div class="brand">iLIVE <span>MARKET</span> <span style="font-size:10px;background:#FFC107;color:#000;padding:2px 5px;border-radius:6px">TEST</span></div><div style="display:flex;gap:8px;align-items:center"><span id="homeKeys" style="font-size:12px;background:#222;padding:5px 8px;border-radius:999px">🔑 <span class="keysCount">2</span></span><span class="bellBtn" onclick="openNotif()">🔔<span class="bellBadge" id="notifCount">0</span></span></div></div>
-
-<!-- FOLDER - NO Live Market, NO My Office, + LOGOUT -->
-<div class="folder" id="folder"><h4>☰ MENU</h4><button onclick="toggleContact()">📞 Contact Us ▼</button><div id="contactSub" style="display:none"><button class="sub" onclick="openContact('email')">✉️ Email</button><button class="sub" onclick="openContact('telegram')">✈️ Telegram</button><button class="sub" onclick="openContact('chat')">💬 Google Chat</button></div><button onclick="toggleMode()">🌙 Dark / Bright Mode</button><button onclick="inviteFriend()">👥 Invite Friend</button><button onclick="doLogout()" style="background:#E53935!important">🚪 Logout</button><button class="close" onclick="closeFolder()">Close ✕</button></div>
-
+<div id="testBanner" style="background:#FFC107;color:#000;text-align:center;padding:6px;font-size:11px;font-weight:800">⚠️ TEST SITE - iLIVE GENERAL MARKET - Safe to break - LIVE site is index.html <button onclick="if(confirm('Reset TEST? This will delete ALL saved accounts.')){localStorage.clear();location.href='test-index.html'}" style="width:auto;padding:3px 8px;background:#000;color:#FFC107;margin-left:6px">RESET TEST</button></div>
+<div class="topbar"><button class="menuBtn" onclick="handleMenuTap()">☰</button><div class="brand">iLIVE <span>GENERAL MARKET</span> <span style="font-size:10px;background:#FFC107;color:#000;padding:2px 5px;border-radius:6px">TEST</span></div><div style="display:flex;gap:8px;align-items:center"><span class="bellBtn" onclick="openNotif()">🔔<span class="bellBadge" id="notifCount">0</span></span></div></div>
+<div class="folder" id="folder"><h4>☰ MENU</h4><button onclick="inviteFriend()">👥 Invite Friend</button><button onclick="doLogout()" style="background:#E53935!important">🚪 Logout</button><button onclick="showContactUs()">📞 Contact Us</button><button onclick="showUsesOfKeys()">🔑 Uses of Keys</button><button onclick="showAboutUs()">ℹ️ About Us</button><button onclick="toggleMode()">🌙 Dark / Bright Mode</button><button onclick="changeBackgroundImage()">🖼️ Change Background Image</button><button class="close" onclick="closeFolder()">Close ✕</button></div>
 <div class="wrap"><div id="welcomeBox" class="page"></div><div id="ndpcBox" class="page hidden"></div><div id="signupBox" class="page hidden"></div><div id="loginBox" class="page hidden"></div><div id="homeBox" class="page hidden"></div></div>
 <div class="bottomNav" id="bottomNav"><button id="navLive" onclick="goLive()">🔴 Live Market</button><button id="navOffice" onclick="openOffice()">👤 My Office</button></div>
 <div id="sepMenu" class="sepMenu hidden"></div><div id="postBox" class="sepMenu hidden"></div><div id="drawer" class="drawer"></div><div id="drawerOverlay" class="drawerOverlay" onclick="closeDrawer()"></div><div id="fullChat" class="fullChat hidden"></div><div id="toast"></div>
 <script src="js/test-auth.js"></script><script src="js/test-market.js"></script><script src="js/test-keys.js"></script><script src="js/test-chat.js"></script><script src="js/test-office.js"></script>
 <script>
-// ===== FIX 5 - PERSISTENT ACCOUNTS - NEVER LOSE ACCOUNT AGAIN =====
-// DO NOT auto-clear on ?reset=1 - that was deleting your account every open
-// Users DB: ilive_test_users = [{phone,pass,first,surname,...}] - keeps ALL accounts
 function getUsers(){ try{ return JSON.parse(localStorage.getItem('ilive_test_users')||'[]'); }catch(e){ return []; } }
 function saveUsers(u){ localStorage.setItem('ilive_test_users', JSON.stringify(u)); }
-function findUserByPhone(ph){
-  var clean = String(ph||'').replace(/\D/g,'').slice(-10);
-  return getUsers().find(function(u){ return String(u.phone||'').replace(/\D/g,'').slice(-10)===clean; });
+function findUserByPhone(ph){ var clean=String(ph||'').replace(/\D/g,'').slice(-10); return getUsers().find(function(u){ return String(u.phone||'').replace(/\D/g,'').slice(-10)===clean; }); }
+function getProfileId(){ var id=localStorage.getItem('ilive_test_profile_id'); if(!id){ id='IL-'+Math.floor(1000+Math.random()*9000)+'-'+Math.floor(1000+Math.random()*9000); localStorage.setItem('ilive_test_profile_id', id); } return id; }
+function getGender(){ return (typeof currentUser!=='undefined' && currentUser && currentUser.gender) ? currentUser.gender : (localStorage.getItem('ilive_test_gender')||''); }
+function getDisplayName(){ try{ var r=JSON.parse(localStorage.getItem('ilive_rented_username')||'null'); if(r && Date.now()<r.expiresAt) return '@'+r.name; }catch(e){} return (typeof currentUser!=='undefined' && currentUser) ? (currentUser.first+' '+currentUser.surname) : 'You'; }
+function applyBgImage(){ var t=localStorage.getItem('ilive_bg_type')||'abuja'; var b=document.body; b.classList.add('bgImage'); if(t==='black'){ b.style.background='#0B0B0C'; b.style.backgroundImage='none'; } if(t==='white'){ b.style.background='#fff'; b.style.backgroundImage='none'; } if(t==='abuja'){ b.style.background='#0B0B0C'; b.style.backgroundImage='linear-gradient(rgba(0,0,0,.88), rgba(0,0,0,.88)), url(https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=800&q=80)'; } if(t==='custom'){ var c=localStorage.getItem('ilive_bg_custom'); if(c) b.style.backgroundImage='linear-gradient(rgba(0,0,0,.88), rgba(0,0,0,.88)), url('+c+')'; } }
+function changeBackgroundImage(){ var sep=document.getElementById('sepMenu'); sep.classList.remove('hidden'); sep.innerHTML='<div class="sepHead"><button onclick="closeSepMenu();goBack()" style="width:40px;background:#fff;color:#000">←</button><h3 style="flex:1;color:#fff">🖼️ Change Background Image</h3></div><div style="flex:1;padding:0 12px"><div class="card"><b>Choose Background</b><button class="btnWhite" onclick="setBgImage(\'abuja\')">🌃 Abuja Night</button><button class="btnWhite" onclick="setBgImage(\'black\')">⬛ Plain Black</button><button class="btnWhite" onclick="setBgImage(\'white\')">⬜ Plain White</button><label style="display:block;background:#fff;color:#000;padding:14px;border-radius:14px;text-align:center;font-weight:800;margin-top:8px;cursor:pointer">📷 Upload Your Own<input type="file" accept="image/*" onchange="uploadBgImage(this)" style="display:none"></label></div><button class="btnOutline" onclick="closeSepMenu();goBack()">← Back</button></div>'; }
+function setBgImage(t){ localStorage.setItem('ilive_bg_type', t); applyBgImage(); toast('✅ Background changed'); closeSepMenu(); }
+function uploadBgImage(inp){ if(!inp.files[0]) return; var r=new FileReader(); r.onload=function(e){ localStorage.setItem('ilive_bg_custom', e.target.result); localStorage.setItem('ilive_bg_type','custom'); applyBgImage(); toast('✅ Your background saved'); closeSepMenu(); }; r.readAsDataURL(inp.files[0]); }
+function getRecommendCost(){ try{ var v=parseInt(localStorage.getItem('ilive_recommend_cost')||'1'); return isNaN(v)?1:v; }catch(e){ return 1; } }
+function getAdminLog(){ try{ return JSON.parse(localStorage.getItem('ilive_admin_log')||'[]'); }catch(e){ return []; } }
+function addAdminLog(entry){ var l=getAdminLog(); entry.time=new Date().toLocaleString(); l.unshift(entry); localStorage.setItem('ilive_admin_log', JSON.stringify(l)); }
+function openRecommend(jobId){
+  var job=null; if(typeof jobs!=='undefined') job=jobs.find(function(j){ return Number(j.id)===Number(jobId); });
+  if(!job) return toast('Task not found');
+  var cost=getRecommendCost();
+  var sep=document.getElementById('sepMenu'); sep.classList.remove('hidden');
+  sep.innerHTML='<div class="sepHead"><button onclick="closeSepMenu()" style="width:40px;background:#fff;color:#000">←</button><h3 style="flex:1;color:#fff">💡 Recommend Someone</h3></div><div style="flex:1;padding:0 12px"><div class="card"><b>'+job.title+'</b><p class="small" style="text-align:left">'+job.loc+' • '+job.price+'</p><p class="small" style="text-align:left">Recommend Cost: <b>'+cost+' K</b> — CEO Control Room • Balance: <b>'+(typeof getKeys==='function'?getKeys():2)+' K</b></p><label class="lbl">Username * e.g. @AbujaPlumber</label><input id="recUsername" placeholder="@username"><label class="lbl">OR Profile ID * e.g. IL-1234-5678</label><input id="recProfileId" placeholder="IL-XXXX-XXXX"><label class="lbl">OR Link / Phone</label><input id="recLink" placeholder="Paste link or phone"><label class="lbl">Message</label><textarea id="recMsg" rows="2" placeholder="I recommend you..."></textarea></div><button class="btnGold" onclick="doRecommend('+job.id+')">💡 Send Recommend — '+cost+' K →</button><button class="btnOutline" onclick="closeSepMenu()">Cancel</button></div>';
 }
-// ===== FIX 4 - BACK BUTTON = PREVIOUS PAGE, NOT LOGOUT =====
+function doRecommend(jobId){
+  var uname=(document.getElementById('recUsername').value||'').trim();
+  var pid=(document.getElementById('recProfileId').value||'').trim().toUpperCase();
+  var link=(document.getElementById('recLink').value||'').trim();
+  var msg=(document.getElementById('recMsg').value||'').trim();
+  var target=uname||pid||link;
+  if(!target) return toast('Type username, Profile ID, or link');
+  var cost=getRecommendCost();
+  if(typeof getKeys==='function' && getKeys()<cost) return openBuyKeys('Need '+cost+' K to Recommend.');
+  if(!confirm('Recommend '+target+'?\nCost: '+cost+' K\nThey will get direct notification.')) return;
+  if(typeof setKeys==='function') setKeys(getKeys()-cost);
+  var job=null; if(typeof jobs!=='undefined') job=jobs.find(function(j){ return Number(j.id)===Number(jobId); });
+  var me=getDisplayName();
+  var notifs=[]; try{ notifs=JSON.parse(localStorage.getItem('ilive_test_notifs')||'[]'); }catch(e){}
+  notifs.unshift({t:'💡 You were Recommended!', d:'Recommended by '+me+' for: '+(job?job.title:'Task')+' • '+(job?job.loc:'')+' • '+(job?job.price:'')+'. Tap to Accept or Decline. Msg: '+(msg||'No message')});
+  localStorage.setItem('ilive_test_notifs', JSON.stringify(notifs));
+  addAdminLog({type:'RECOMMEND', from:me+' ('+getProfileId()+')', to:target, task:job?job.title:jobId, cost:cost+' K', status:'SENT - Waiting Accept/Decline'});
+  closeSepMenu(); toast('✅ Recommended '+target+'! -'+cost+' K. Notification sent. Admin sees it.');
+  if(typeof updateKeysUI==='function') updateKeysUI();
+}
+function acceptTask(jobId){
+  var job=null; if(typeof jobs!=='undefined') job=jobs.find(function(j){ return Number(j.id)===Number(jobId); });
+  if(!job) return toast('Task not found');
+  if(typeof isApproved==='function' && !isApproved()) return toast('⏳ Waiting Approval. You can VIEW but cannot accept yet.');
+  addAdminLog({type:'ACCEPT TASK', from:getDisplayName()+' ('+getProfileId()+')', to:'Poster: '+(job.poster||''), task:job.title, cost:'0 K', status:'ACCEPTED - Waiting Poster Confirm'});
+  toast('✅ You accepted: '+job.title+'. Poster + Admin notified.');
+  if(typeof openChatDirect==='function') openChatDirect(job.id);
+}var _origRenderJobs2 = typeof renderJobs==='function' ? renderJobs : null;
+function renderJobs(){
+  if(_origRenderJobs2) _origRenderJobs2();
+  setTimeout(function(){
+    document.querySelectorAll('.job').forEach(function(card, idx){
+      if(card.querySelector('.recommendBtn')) return;
+      var actions=card.querySelector('.jobActions'); if(!actions) return;
+      var found=null; card.querySelectorAll('button').forEach(function(b){ var oc=b.getAttribute('onclick')||''; var m=oc.match(/unlockJob\((\d+)\)/); if(m) found=m[1]; });
+      var jobId=found|| (typeof jobs!=='undefined' && jobs[idx] ? jobs[idx].id : idx);
+      var rec=document.createElement('button'); rec.className='recommendBtn'; rec.textContent='💡 Recommend'; rec.setAttribute('onclick','openRecommend('+jobId+')');
+      var acc=document.createElement('button'); acc.textContent='✅ Accept Task'; acc.style.color='#4CAF50!important'; acc.setAttribute('onclick','acceptTask('+jobId+')');
+      actions.insertBefore(acc, actions.firstChild); actions.insertBefore(rec, actions.firstChild);
+    });
+  }, 50);
+}
 var pageHistory = ['welcomeBox'];
-var _origShowPage = typeof showPage==='function' ? showPage : null;
-function showPage(id){
-  if(!id) return;
-  // Hide all
-  ['welcomeBox','ndpcBox','signupBox','loginBox','homeBox'].forEach(function(x){ var e=document.getElementById(x); if(e) e.classList.add('hidden'); });
-  var el=document.getElementById(id); if(el) el.classList.remove('hidden');
-  // Push to history if different from last
-  if(pageHistory[pageHistory.length-1]!==id) pageHistory.push(id);
-  if(pageHistory.length>20) pageHistory.shift();
-  var nav=document.getElementById('bottomNav'); if(nav) nav.style.display = (window.currentUser||currentUser) ? 'flex':'none';
-  if(id==='homeBox' && typeof renderJobs==='function') renderJobs();
-}
-function goBack(){
-  if(pageHistory.length>1){ pageHistory.pop(); var prev=pageHistory[pageHistory.length-1]; pageHistory.pop(); showPage(prev); }
-  else showPage('welcomeBox');
-}
-// Patch every Back button in auth pages to use goBack - override backToWelcome
+function showPage(id){ if(!id) return; ['welcomeBox','ndpcBox','signupBox','loginBox','homeBox'].forEach(function(x){ var e=document.getElementById(x); if(e) e.classList.add('hidden'); }); var el=document.getElementById(id); if(el) el.classList.remove('hidden'); if(pageHistory[pageHistory.length-1]!==id) pageHistory.push(id); if(pageHistory.length>20) pageHistory.shift(); var nav=document.getElementById('bottomNav'); if(nav) nav.style.display=(window.currentUser||currentUser)?'flex':'none'; if(id==='homeBox' && typeof renderJobs==='function') renderJobs(); }
+function goBack(){ if(pageHistory.length>1){ pageHistory.pop(); var prev=pageHistory[pageHistory.length-1]; pageHistory.pop(); showPage(prev); } else showPage('welcomeBox'); }
 function backToWelcome(){ goBack(); }
-// ===== FIX 5 - SIGNUP / LOGIN - SAVE + RETURN =====
 function doSignup(){
   var phone=(document.getElementById('suPhone').value||'').trim();
   var sur=(document.getElementById('suSurname').value||'').trim();
@@ -74,18 +106,20 @@ function doSignup(){
   var state=document.getElementById('suState').value||'';
   var lga=(document.getElementById('suLga').value||'').trim();
   var idType=document.getElementById('suIdType').value||'';
+  var genderEl=document.getElementById('suGender'); var gender=genderEl?genderEl.value:'';
   if(!phone||!sur||!first||!pass||!state||!lga||!idType) return toast('Fill all * fields');
+  if(!gender) return toast('Select Gender — Male or Female — Required');
   if(pass.length<6) return toast('Password min 6');
   if(pass!==pass2) return toast('Passwords do not match');
   if(!document.getElementById('suIdFile').files[0]) return toast('Upload ID Photo');
   if(!document.getElementById('suSelfieFile').files[0]) return toast('Take Live Selfie');
-  if(findUserByPhone(phone)) return toast('⚠️ This phone already registered. Go to Login with same phone + password.');
-  var user={phone:phone,surname:sur,first:first,middle:(document.getElementById('suMiddle').value||'').trim(),email:(document.getElementById('suEmail').value||'').trim(),state:state,lga:lga,idType:idType,pass:pass,status:'PENDING',createdAt:Date.now()};
+  if(findUserByPhone(phone)) return toast('⚠️ This phone already registered. Go to Login.');
+  var pid=getProfileId();
+  var user={phone:phone,surname:sur,first:first,middle:(document.getElementById('suMiddle').value||'').trim(),email:(document.getElementById('suEmail').value||'').trim(),state:state,lga:lga,idType:idType,pass:pass,gender:gender,profileId:pid,status:'PENDING',createdAt:Date.now()};
   var users=getUsers(); users.push(user); saveUsers(users);
-  // Also keep single-user key for old code compat
-  localStorage.setItem('ilive_test_user', JSON.stringify(user));
+  localStorage.setItem('ilive_test_user', JSON.stringify(user)); localStorage.setItem('ilive_test_gender', gender);
   currentUser=user; window.currentUser=user;
-  toast('✅ Account Created & SAVED! Phone: '+phone+' - Now Login with same details.');
+  toast('✅ Account Created! ID: '+pid+' Gender: '+gender+' — Now Login.');
   var lp=document.getElementById('loginPhone'); if(lp) lp.value=phone;
   var lpass=document.getElementById('loginPass'); if(lpass) lpass.value='';
   showPage('loginBox');
@@ -94,31 +128,23 @@ function doLogin(){
   var ph=(document.getElementById('loginPhone').value||'').trim();
   var pw=document.getElementById('loginPass').value||'';
   var user=findUserByPhone(ph);
-  // Fallback to old single key if users list empty (old accounts)
   if(!user){ try{ var old=JSON.parse(localStorage.getItem('ilive_test_user')||'null'); if(old && String(old.phone).replace(/\D/g,'').slice(-10)===String(ph).replace(/\D/g,'').slice(-10)) user=old; }catch(e){} }
-  if(!user){ var m=document.getElementById('loginMsg'); if(m) m.textContent='❌ No account with this phone. Signup first with this phone.'; toast('No account - Signup first'); return; }
-  if(String(user.pass)!==pw){ var m2=document.getElementById('loginMsg'); if(m2) m2.textContent='❌ Wrong password for '+user.phone+'. Your password is case-sensitive.'; toast('Wrong password'); return; }
+  if(!user){ var m=document.getElementById('loginMsg'); if(m) m.textContent='❌ No account with this phone. Signup first.'; toast('No account - Signup first'); return; }
+  if(String(user.pass)!==pw){ var m2=document.getElementById('loginMsg'); if(m2) m2.textContent='❌ Wrong password for '+user.phone+'.'; toast('Wrong password'); return; }
   currentUser=user; window.currentUser=user;
+  if(user.gender) localStorage.setItem('ilive_test_gender', user.gender);
+  if(user.profileId) localStorage.setItem('ilive_test_profile_id', user.profileId);
   localStorage.setItem('ilive_test_user', JSON.stringify(user));
   toast('Welcome back '+(user.first||'')+'! Status: '+user.status);
   updateLoginUI(); afterLogin();
 }
-// ===== FIX 2 - MY OFFICE OPENS FOR REAL =====
 function openOffice(){
-  if(!currentUser){ toast('🔐 Login first - My Office is after login'); showPage('welcomeBox'); return; }
-  closeFolder();
-  var sep=document.getElementById('sepMenu'); if(!sep) return;
-  sep.classList.remove('hidden');
-  var u=currentUser;
-  sep.innerHTML='<div class="sepHead"><button class="backBtn" onclick="closeSepMenu();goBack()">←</button><h3 style="flex:1;color:#fff">👤 My Office</h3></div><div style="flex:1;padding:0 12px">'
-  +'<div class="card" style="text-align:center"><div class="profilePic" style="margin:10px auto">'+(u.first||'U').charAt(0)+'</div><h3 style="margin:0">'+(u.first||'')+' '+(u.surname||'')+'</h3><p class="small">'+(u.phone||'')+' • '+(u.state||'')+' • '+(u.lga||'')+'<br>Status: <b>'+(u.status||'PENDING')+'</b> • Keys: <span class="keysCount">'+(typeof getKeys==='function'?getKeys():2)+'</span></p></div>'
-  +'<div class="card"><b>📝 Post Work</b><p class="small" style="text-align:left">Post to Live Market</p><button class="btnGold" onclick="openPostForm(\'Post Vacancy\')">+ Post Vacancy</button><button class="btnGreen" onclick="openPostForm(\'Hire Me\')">+ Hire Me</button><button class="btnWhite" onclick="openPostForm(\'Sell Property\')">🏠 Sell Property</button><button class="btnWhite" onclick="openPostForm(\'Sell Product\')">🛍️ Sell Product</button><button class="btnWhite" onclick="openPostForm(\'Post Errand\')">🏃 Post Errand</button><button class="btnWhite" onclick="openPostForm(\'Rent Me\')">⏰ Rent Me</button></div>'
-  +'<div class="card"><b>🔑 Key Bag</b><p class="small" style="text-align:left">Balance: '+(typeof getKeys==='function'?getKeys():2)+' Keys</p><button class="btnGold" onclick="openBuyKeys(\'Buy more Keys\')">🔑 Buy Keys →</button></div>'
-  +'<div class="card"><b>🤝 Clubs & Username</b><button class="btnWhite" onclick="toast(\'🤝 Clubs - Coming in full Office Phase\')">🤝 Join Club →</button><button class="btnWhite" onclick="toast(\'🏷️ Rent Username - Coming in full Office Phase\')">🏷️ Rent Username →</button></div>'
-  +'<button class="btnOutline" onclick="closeSepMenu();goBack()">← Back</button><button class="btnWhite" style="border-color:#E53935" onclick="doLogout()">🚪 Logout</button></div>';
+  if(!currentUser){ toast('🔐 Login first'); showPage('welcomeBox'); return; }
+  if(window._officeOpenOffice && window._officeOpenOffice!==openOffice) return window._officeOpenOffice();
+  closeFolder(); var sep=document.getElementById('sepMenu'); if(!sep) return; sep.classList.remove('hidden');
+  sep.innerHTML='<div class="sepHead"><button class="backBtn" onclick="closeSepMenu();goBack()">←</button><h3 style="flex:1;color:#fff">👤 My Office — iLIVE GENERAL MARKET</h3></div><div style="flex:1;padding:0 12px"><div class="card" style="text-align:center"><h3>'+(currentUser.first||'')+' '+(currentUser.surname||'')+'</h3><p class="small">ID: '+getProfileId()+' • Gender: '+getGender()+' • Status: '+(currentUser.status||'PENDING')+'</p></div><button class="btnOutline" onclick="closeSepMenu();goBack()">← Back</button></div>';
 }
 function closeSepMenu(){ ['sepMenu','postBox'].forEach(function(id){ var e=document.getElementById(id); if(e) e.classList.add('hidden'); }); }
-// ===== FIX 1 - SKILLED WORKERS = TRADE TAGS, BLACK PHOTOS, NO NAMES =====
 var TRADE_WORKERS=[
   {trade:'🔧 Plumber', img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80'},
   {trade:'💈 Barber', img:'https://images.unsplash.com/photo-1506794778202-cad84c8bc631?w=200&q=80'},
@@ -127,35 +153,32 @@ var TRADE_WORKERS=[
   {trade:'👨🏾‍🍳 Chef', img:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80'},
   {trade:'🚗 Driver', img:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&q=80'}
 ];
-function applyTradeWorkers(){
-  if(typeof jobs!=='undefined' && jobs){
-    jobs.forEach(function(j,i){ j.photo=TRADE_WORKERS[i%TRADE_WORKERS.length].img; j.trade=TRADE_WORKERS[i%TRADE_WORKERS.length].trade; });
-  }
-}
-// Override renderJobs online row to show TRADE not name
-var _origRenderJobs = typeof renderJobs==='function' ? renderJobs : null;
-function renderJobs(){
-  applyTradeWorkers();
-  if(_origRenderJobs) _origRenderJobs();
-  var orow=document.getElementById('onlineRow');
-  if(orow){ orow.innerHTML = TRADE_WORKERS.map(function(w){ return '<div class="onlinePerson"><img src="'+w.img+'" onerror="this.style.display=\'none\'"><span>'+w.trade+'</span></div>'; }).join(''); }
-}
+function applyTradeWorkers(){ if(typeof jobs!=='undefined' && jobs){ jobs.forEach(function(j,i){ j.photo=TRADE_WORKERS[i%TRADE_WORKERS.length].img; j.trade=TRADE_WORKERS[i%TRADE_WORKERS.length].trade; }); } }
 function updateLoginUI(){ var logged=!!currentUser; document.body.classList.toggle('logged-in', logged); var nav=document.getElementById('bottomNav'); if(nav) nav.style.display=logged?'flex':'none'; }
 function handleMenuTap(){ if(!currentUser){ toast('🔐 Login first to open Menu'); showPage('welcomeBox'); return; } toggleFolder(); }
 function goLive(){ if(!currentUser){ showPage('welcomeBox'); return; } closeFolder(); closeSepMenu(); showPage('homeBox'); if(typeof renderHome==='function') renderHome(); }
 function doLogout(){ closeFolder(); closeSepMenu(); localStorage.removeItem('ilive_test_user'); currentUser=null; window.currentUser=null; document.body.classList.remove('logged-in'); var nav=document.getElementById('bottomNav'); if(nav) nav.style.display='none'; pageHistory=['welcomeBox']; showPage('welcomeBox'); toast('Logged out'); }
-// START
+function toggleFolder(){ var f=document.getElementById('folder'); if(f) f.classList.toggle('open'); }
+function closeFolder(){ var f=document.getElementById('folder'); if(f) f.classList.remove('open'); }
+function showContactUs(){ var sep=document.getElementById('sepMenu'); sep.classList.remove('hidden'); sep.innerHTML='<div class="sepHead"><button onclick="closeSepMenu();goBack()" style="width:40px;background:#fff;color:#000">←</button><h3 style="flex:1;color:#fff">📞 Contact Us — iLIVE GENERAL MARKET</h3></div><div style="flex:1;padding:0 12px"><div class="card"><p class="small" style="text-align:left"><a href="mailto:support@ilivegeneralmarket.ng" style="color:#FFC107">✉️ Email: support@ilivegeneralmarket.ng</a><br><a href="https://t.me/iLiveGeneralMarket" target="_blank" style="color:#FFC107">✈️ Telegram: @iLiveGeneralMarket</a><br><a href="https://chat.google.com/" target="_blank" style="color:#FFC107">💬 Google Chat: support@ilivegeneralmarket.ng</a></p></div><button class="btnOutline" onclick="closeSepMenu();goBack()">← Back</button></div>'; }
+function showUsesOfKeys(){ toast('🔑 Uses of Keys: 1 K = Unlock Chat, 1 K = Recommend, 1 K = Add Member, Rent Username = Days × CEO price'); }
+function showAboutUs(){ var sep=document.getElementById('sepMenu'); sep.classList.remove('hidden'); sep.innerHTML='<div class="sepHead"><button onclick="closeSepMenu();goBack()" style="width:40px;background:#fff;color:#000">←</button><h3 style="flex:1;color:#fff">ℹ️ About Us</h3></div><div style="flex:1;padding:0 12px"><div class="card"><h3>iLIVE GENERAL MARKET</h3><p class="small" style="text-align:left">No One Is Invisible. Real Work. Real People. Real Pay.</p></div><button class="btnOutline" onclick="closeSepMenu();goBack()">← Back</button></div>'; }
+function inviteFriend(){ toast('👥 Invite Friend — Send link: https://ilive-market.vercel.app/test-index.html'); }
 document.addEventListener('DOMContentLoaded', function(){
-  // Restore saved user if any - NO auto clear
   try{ if(!currentUser) currentUser=JSON.parse(localStorage.getItem('ilive_test_user')||'null'); }catch(e){}
   window.currentUser=currentUser;
   if(typeof renderAuthPages==='function') renderAuthPages();
-  // Patch all Back buttons in rendered pages to goBack
   setTimeout(function(){
+    var middle=document.getElementById('suMiddle');
+    if(middle && !document.getElementById('suGender')){
+      var sel=document.createElement('select'); sel.id='suGender'; sel.innerHTML='<option value="">Select Gender — Required</option><option>Male</option><option>Female</option>';
+      var lbl=document.createElement('label'); lbl.className='lbl'; lbl.textContent='Gender * Male / Female Only';
+      middle.parentNode.insertBefore(lbl, middle.nextSibling); middle.parentNode.insertBefore(sel, lbl.nextSibling);
+    }
     document.querySelectorAll('button').forEach(function(b){ if(b.textContent.trim()==='← Back to Welcome') b.setAttribute('onclick','goBack()'); });
   },300);
-  updateLoginUI();
-  if(currentUser){ showPage('homeBox'); if(typeof renderHome==='function') renderHome(); setTimeout(function(){ applyTradeWorkers(); renderJobs(); },150); }
+  applyBgImage(); updateLoginUI();
+  if(currentUser){ showPage('homeBox'); if(typeof renderHome==='function') renderHome(); setTimeout(function(){ applyTradeWorkers(); if(typeof renderJobs==='function') renderJobs(); },150); }
   else { pageHistory=['welcomeBox']; showPage('welcomeBox'); }
   if(typeof updateKeysUI==='function') updateKeysUI();
 });
