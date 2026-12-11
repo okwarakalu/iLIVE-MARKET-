@@ -1,1 +1,76 @@
 
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iLIVE GENERAL MARKET</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0B0B0C;color:#fff;font-family:Arial,sans-serif}
+.top{background:#111;padding:12px;text-align:center;font-weight:900;letter-spacing:1px}
+.bar{display:flex;align-items:center;gap:10px;padding:12px}.gold{background:#D4AF37;color:#000;padding:3px 10px;border-radius:12px;font-weight:800;font-size:12px}
+.card{background:#1A1A1C;border:1px solid #D4AF37;border-radius:12px;padding:12px;margin:10px}
+input{width:calc(100% - 20px);margin:0 10px;padding:12px;border-radius:10px;border:1px solid #333;background:#1A1A1C;color:#fff}
+.workers{display:flex;gap:12px;overflow:auto;padding:10px}.w{text-align:center;min-width:70px}.w img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #2ecc71}.w small{color:#aaa}
+.job{background:#1A1A1C;border-radius:12px;margin:10px;padding:12px}.job img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+.btn{background:#D4AF37;color:#000;border:0;padding:10px 16px;border-radius:8px;font-weight:800;width:100%}.btn2{background:transparent;color:#D4AF37;border:1px solid #D4AF37;padding:9px;border-radius:8px;width:100%;margin-top:8px}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#000;border-top:1px solid #333}.bottom button{flex:1;padding:14px;background:none;border:0;color:#888;font-weight:800}.bottom button.on{color:#D4AF37}
+.page{display:none;padding-bottom:70px}.page.on{display:block}
+.drawer{position:fixed;top:0;left:-260px;width:250px;height:100%;background:#111;transition:.3s;padding:16px;z-index:99}.drawer.open{left:0}.drawer button{display:block;width:100%;text-align:left;padding:12px;background:none;border:0;color:#fff;border-bottom:1px solid #222}
+.chat{position:fixed;inset:0;background:#0B0B0C;display:none;flex-direction:column}.chat.open{display:flex}.chathead{display:flex;align-items:center;gap:10px;padding:10px;background:#111}.chathead img{width:40px;height:40px;border-radius:50%}.msgs{flex:1;padding:12px;overflow:auto}.msg{background:#1A1A1C;padding:10px;border-radius:10px;margin:8px 0;max-width:80%}.chatbar{display:flex;gap:8px;padding:10px;background:#111}.chatbar input{flex:1;margin:0}.mic{background:#D4AF37;border:0;border-radius:50%;width:44px;height:44px;font-size:20px}
+</style></head><body>
+<div class="top">iLIVE GENERAL MARKET</div>
+
+<!-- LIVE MARKET -->
+<div id="market" class="page on">
+<div class="bar"><span onclick="openDrawer()">•••</span><b>LIVE MARKET</b><span class="gold">6 New</span><span style="margin-left:auto">Updated live</span></div>
+<div class="card"><b>Latest Updates</b><div id="updates" style="font-size:13px;color:#ccc;margin-top:8px"></div></div>
+<input placeholder="Search jobs, skills, workers...">
+<div style="display:flex;justify-content:space-between;padding:12px 10px 0"><b>Online Skilled Workers</b><span style="color:#D4AF37">See all</span></div>
+<div class="workers" id="workers"></div>
+<div id="jobs"></div>
+</div>
+
+<!-- MY OFFICE -->
+<div id="office" class="page">
+<div class="bar"><span onclick="openDrawer()">☰</span><b>MY OFFICE</b><span class="gold">APPROVED</span></div>
+<div class="card"><b>👤 John — Profile ID: ILV-2841</b><br><span class="gold" style="display:inline-block;margin-top:8px">K &nbsp; 2 KEYS</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px" id="officeGrid"></div>
+</div>
+
+<div class="drawer" id="drawer">
+<b>☰ Folder</b><br><br>
+<button onclick="alert('Background Update page')">Background Update</button>
+<button onclick="alert('Invite Friend — Share link copied')">Invite Friend</button>
+<button onclick="alert('Contact Us page')">Contact Us</button>
+<button onclick="alert('About Us page')">About Us</button>
+<button onclick="alert('Uses of Keys: 1 Key = 1 Task / Post')">Uses of Keys</button>
+<button onclick="alert('Logged out')" style="color:#ff5555">Logout</button>
+<button onclick="closeDrawer()">← Close</button>
+</div>
+
+<!-- CHAT - FULL SCREEN -->
+<div class="chat" id="chat">
+<div class="chathead"><span onclick="closeChat()">←</span><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100"><div><b>Mens Room • Club</b><br><small style="color:#2ecc71">Online</small></div><span style="margin-left:auto">📹 📞 ⋮</span></div>
+<div class="msgs" id="msgs"><div class="msg"><b>Maya:</b> Electrician needed in Lekki now</div></div>
+<div class="chatbar"><button onclick="document.getElementById('file').click()">📎</button><input id="chatInput" placeholder="Type message..."><button onclick="sendMsg()">➤</button><button class="mic" onclick="recordVoice()">🎤</button></div>
+<input type="file" id="file" hidden onchange="alert('File selected: '+this.files[0].name)">
+</div>
+
+<div class="bottom"><button class="on" onclick="show('market',this)">LIVE MARKET</button><button onclick="show('office',this)">MY OFFICE</button></div>
+
+<script>
+let keys=2;
+const workers=[['Plumber','https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200'],['Barber','https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200'],['Electrician','https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200'],['Tailor','https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200'],['Driver','https://images.unsplash.com/photo-1504257432389-52343af06ae3?w=200']];
+document.getElementById('workers').innerHTML=workers.map(w=>`<div class="w"><img src="${w[1]}"><br><b>${w[0]}</b><br><small>● Online</small></div>`).join('');
+const jobs=[['Electrical Repair','Maya L.','Downtown • 1.2km','$120','https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600'],['Plumbing Service','Karan P.','Westside • 3.4km','$95','https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=600']];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><img src="${j[4]}"><br><b>${j[0]}</b><br><small>Posted by ${j[1]} • ${j[2]} • Est. ${j[3]}</small><br><br><button class="btn" onclick="accept(this)">Accept Task</button><button class="btn2" onclick="alert('Recommended!')">Recommend</button></div>`).join('');
+document.getElementById('officeGrid').innerHTML=['Post Work','Post Errand','Sell Property','Sell Product','Rent Me','Hire Me','Key Shop','Join Club'].map(t=>`<button class="btn2" onclick="officeAction('${t}')">${t}</button>`).join('');
+let updates=['🔴 New jobs posted today — 2m ago','🟢 Plumber K. accepted 3km job — 8m ago','⚡ Electrician license verified — 15m ago','💰 Payment processed for HVAC repair — 22m ago','👋 New welder joined nearby — 31m ago','🔄 Barber booking confirmed in Yaba — 38m ago'];
+function renderUpdates(){document.getElementById('updates').innerHTML=updates.slice(0,5).map(u=>`<div style="padding:6px 0;border-bottom:1px solid #222">${u}</div>`).join('')}
+renderUpdates(); setInterval(()=>{updates.unshift(updates.pop()); renderUpdates()},180000);
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function openDrawer(){document.getElementById('drawer').classList.add('open')}function closeDrawer(){document.getElementById('drawer').classList.remove('open')}
+function officeAction(t){if(t==='Key Shop'){keys+=5;alert('Bought 5 Keys! Total: '+keys);return} if(t==='Join Club'){document.getElementById('chat').classList.add('open');return} if(keys<=0){alert('Low Keys! Go to Key Shop');return} keys--; alert(t+' posted! Keys left: '+keys)}
+function accept(btn){if(keys<=0){alert('Low Keys! Go to Key Shop in My Office');return} keys--; alert('Task Accepted! Keys left: '+keys); document.getElementById('chat').classList.add('open')}
+function closeChat(){document.getElementById('chat').classList.remove('open')}
+function sendMsg(){let v=document.getElementById('chatInput').value; if(!v)return; document.getElementById('msgs').innerHTML+=`<div class="msg" style="margin-left:auto;background:#D4AF37;color:#000">${v}</div>`; document.getElementById('chatInput').value=''}
+function recordVoice(){alert('🎤 Voice recording started... Tap again to send (functional in app build)')}
+</script></body></html>
