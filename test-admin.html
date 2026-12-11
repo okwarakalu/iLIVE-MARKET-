@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>iLIVE GENERAL MARKET - ADMIN - TEST</title>
-<link rel="stylesheet" href="css/test-style.css">
+<link rel="stylesheet" href="css/test-style.css?v=100">
 <style>
 body{background:#0B0B0C;color:#fff}
 .adminGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -10,10 +10,11 @@ body{background:#0B0B0C;color:#fff}
 .roomBadge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:900}
 .roomCEo{background:#FFC107;color:#000}.roomA1{background:#0A7A4A;color:#fff}.roomA2{background:#1565C0;color:#fff}
 .liveDot{display:inline-block;width:8px;height:8px;background:#4CAF50;border-radius:50%}
+.idPhoto{width:100%;height:140px;object-fit:cover;border-radius:10px;background:#222;display:block}
 </style></head>
 <body>
-<div style="background:#FFC107;color:#000;text-align:center;padding:6px;font-size:11px;font-weight:800">⚠️ TEST ADMIN — iLIVE GENERAL MARKET — Same Live Data As Main</div>
-<div class="topbar" style="position:relative;top:0"><div class="brand">iLIVE <span>GENERAL MARKET</span> <span style="font-size:10px;background:#FFC107;color:#000;padding:2px 5px;border-radius:6px">ADMIN TEST</span></div><span onclick="doAdminLogout()" style="cursor:pointer;font-size:13px;font-weight:800">🚪 Logout</span></div>
+<div style="background:#FFC107;color:#000;text-align:center;padding:6px;font-size:11px;font-weight:800">TEST ADMIN — iLIVE GENERAL MARKET — Same Live Data As Main</div>
+<div class="topbar" style="position:relative;top:0"><div class="brand">iLIVE <span>GENERAL MARKET</span> <span style="font-size:10px;background:#FFC107;color:#000;padding:2px 5px;border-radius:6px">ADMIN TEST</span></div><span onclick="doAdminLogout()" style="cursor:pointer;font-size:13px;font-weight:800">Logout</span></div>
 <div class="wrap">
 <div id="adminLoginBox" class="page"></div>
 <div id="adminRoomBox" class="page hidden"></div>
@@ -22,252 +23,52 @@ body{background:#0B0B0C;color:#fff}
 <div id="toast"></div>
 <script>
 function toast(m){ var t=document.getElementById('toast'); if(!t) return; t.textContent=m; t.style.display='block'; setTimeout(function(){t.style.display='none'},2800); }
-function getAdminCreds(){
-  try{ var c=JSON.parse(localStorage.getItem('ilive_admin_creds')||'null'); if(c) return c; }catch(e){}
-  var def={ceo:{user:'CEO', pass:'124680'}, admin1:{user:'admin one', pass:'123456'}, admin2:{user:'admin two', pass:'654321'}};
-  localStorage.setItem('ilive_admin_creds', JSON.stringify(def)); return def;
-}
+function getAdminCreds(){ try{ var c=JSON.parse(localStorage.getItem('ilive_admin_creds')||'null'); if(c) return c; }catch(e){} var def={ceo:{user:'CEO', pass:'124680'}, admin1:{user:'admin one', pass:'123456'}, admin2:{user:'admin two', pass:'654321'}}; localStorage.setItem('ilive_admin_creds', JSON.stringify(def)); return def; }
 function saveAdminCreds(c){ localStorage.setItem('ilive_admin_creds', JSON.stringify(c)); }
 function normUser(u){ return String(u||'').toLowerCase().replace(/\s+/g,'').trim(); }
-function getUsersA(){ try{ return JSON.parse(localStorage.getItem('ilive_test_users')||'[]'); }catch(e){ return []; } }
+function getUsersA(){ try{ var list=JSON.parse(localStorage.getItem('ilive_test_users')||'[]'); try{ var pend=JSON.parse(localStorage.getItem('ilive_test_pending')||'[]'); pend.forEach(function(p){ var found=list.find(function(x){ return String(x.phone)===String(p.phone); }); if(!found){ list.unshift({phone:p.phone, first:(p.name||'').split(' ')[0]||'', surname:(p.name||'').split(' ').slice(1).join(' ')||'', profileId:p.profileId, state:p.state, lga:p.lga, idType:p.idType, gender:p.gender, idPhoto:p.idPhoto, selfiePhoto:p.selfiePhoto, status:'PENDING', hasId:!!p.idPhoto, hasSelfie:!!p.selfiePhoto}); } else { if(!found.idPhoto && p.idPhoto) found.idPhoto=p.idPhoto; if(!found.selfiePhoto && p.selfiePhoto) found.selfiePhoto=p.selfiePhoto; } }); }catch(e){} return list; }catch(e){ return []; } }
 function saveUsersA(u){ localStorage.setItem('ilive_test_users', JSON.stringify(u)); }
 function getJobsA(){ try{ var j=JSON.parse(localStorage.getItem('ilive_test_jobs')||'[]'); if(j.length) return j; }catch(e){} return []; }
 function saveJobsA(j){ localStorage.setItem('ilive_test_jobs', JSON.stringify(j)); }
 function getAdminLogA(){ try{ return JSON.parse(localStorage.getItem('ilive_admin_log')||'[]'); }catch(e){ return []; } }
 function addAdminLogA(entry){ var l=getAdminLogA(); entry.time=new Date().toLocaleString(); l.unshift(entry); localStorage.setItem('ilive_admin_log', JSON.stringify(l.slice(0,200))); }
 function getKeysA(){ try{ return parseInt(localStorage.getItem('ilive_test_keys')||'2'); }catch(e){ return 2; } }
+function getTaskCosts(){ try{ var c=JSON.parse(localStorage.getItem('ilive_task_costs')||'null'); if(c) return c; }catch(e){} return {postWork:1, postErrand:1, sellProperty:1, sellProduct:1, rentMe:1, hireMe:1, acceptTask:1, recommend:1, addMember:1, rentUsername:1, joinClub:1, keyPrice:500, keyPack5:2500, keyPack10:4500, keyPack20:8000}; }
+function saveTaskCosts(c){ localStorage.setItem('ilive_task_costs', JSON.stringify(c)); localStorage.setItem('ilive_recommend_cost', String(c.recommend)); localStorage.setItem('ilive_username_per_day', String(c.rentUsername)); }
+function getDefaultTaskCosts(){ return {postWork:1, postErrand:1, sellProperty:1, sellProduct:1, rentMe:1, hireMe:1, acceptTask:1, recommend:1, addMember:1, rentUsername:1, joinClub:1, keyPrice:500, keyPack5:2500, keyPack10:4500, keyPack20:8000}; }
 var currentAdmin=null;
-function renderAdminLogin(){
-  var box=document.getElementById('adminLoginBox'); var room=document.getElementById('adminRoomBox');
-  box.classList.remove('hidden'); room.classList.add('hidden');
-  var params=new URLSearchParams(location.search); var pre=params.get('room')||'';
-  box.innerHTML='<div class="card" style="text-align:center"><h2>🛡️ Admin Department</h2><p class="small">One Algorithm — Every Live Data Connected<br>CEO + Admin 1 + Admin 2 — Same Live Market</p><div style="display:flex;gap:6px;justify-content:center"><span class="roomBadge roomCEo">👑 CEO</span><span class="roomBadge roomA1">🛡️ Admin 1</span><span class="roomBadge roomA2">🏪 Admin 2</span></div></div>'
-  +'<div class="card"><b>🔐 Admin Login</b><label class="lbl">Choose Room</label><select id="adminRoom"><option value="ceo" '+(pre==='ceo'?'selected':'')+'>👑 CEO — Throne</option><option value="admin1" '+(pre==='admin1'?'selected':'')+'>🛡️ Admin 1 — Gatekeeper</option><option value="admin2" '+(pre==='admin2'?'selected':'')+'>🏪 Admin 2 — Market</option></select>'
-  +'<label class="lbl">Username</label><input id="adminUser" placeholder="e.g. CEO / admin one / admin two"><label class="lbl">Password</label><input id="adminPass" type="password" placeholder="Password"><p class="small" style="text-align:left">Test Access — Admin 1: admin one / 123456<br>Admin 2: admin two / 654321<br>CEO: CEO / 124680<br>CEO can edit all passwords inside CEO Room.</p>'
-  +'<button class="btnGold" onclick="doAdminLogin()">🔐 Login to Control Room →</button></div>'
-  +'<div class="card"><b>🔗 Quick Access Links</b><div class="adminGrid"><button class="adminBtn" onclick="location.href=\'test-admin.html?room=ceo\'"><span>👑</span> CEO Room</button><button class="adminBtn" onclick="location.href=\'test-admin.html?room=admin1\'"><span>🛡️</span> Admin 1 Room</button><button class="adminBtn" onclick="location.href=\'test-admin.html?room=admin2\'"><span>🏪</span> Admin 2 Room</button><button class="adminBtn" onclick="location.href=\'test-index.html\'"><span>🔴</span> Live Market</button></div></div>';
-}
-function doAdminLogin(){
-  var room=document.getElementById('adminRoom').value;
-  var user=(document.getElementById('adminUser').value||'').trim();
-  var pass=(document.getElementById('adminPass').value||'').trim();
-  var creds=getAdminCreds();
-  var want=creds[room];
-  var okUser = (normUser(user)===normUser(want.user));
-  var okPass = (pass===want.pass);
-  if(!okUser || !okPass) return toast('❌ Wrong Username or Password for '+room+'. Try: '+want.user+' / '+want.pass);
-  currentAdmin={room:room, user:want.user, loginAt:Date.now()};
-  localStorage.setItem('ilive_current_admin', JSON.stringify(currentAdmin));
-  addAdminLogA({type:'ADMIN LOGIN', from:room+' — '+want.user, to:'Admin Room', task:'Login', cost:'0 K', status:'LOGGED IN'});
-  toast('✅ Welcome '+want.user+' — '+room);
-  renderAdminRoom();
-}
+function renderAdminLogin(){ var box=document.getElementById('adminLoginBox'); var room=document.getElementById('adminRoomBox'); box.classList.remove('hidden'); room.classList.add('hidden'); var params=new URLSearchParams(location.search); var pre=params.get('room')||''; box.innerHTML='<div class="card" style="text-align:center"><h2>Admin Department</h2><p class="small">One Algorithm — Every Live Data Connected<br>CEO + Admin 1 + Admin 2 — Same Live Market</p><div style="display:flex;gap:6px;justify-content:center"><span class="roomBadge roomCEo">CEO</span><span class="roomBadge roomA1">Admin 1</span><span class="roomBadge roomA2">Admin 2</span></div></div>'+'<div class="card"><b>Admin Login</b><label class="lbl">Choose Room</label><select id="adminRoom"><option value="ceo" '+(pre==='ceo'?'selected':'')+'>CEO — Throne</option><option value="admin1" '+(pre==='admin1'?'selected':'')+'>Admin 1 — Gatekeeper</option><option value="admin2" '+(pre==='admin2'?'selected':'')+'>Admin 2 — Market</option></select>'+'<label class="lbl">Username</label><input id="adminUser" placeholder="e.g. CEO / admin one / admin two"><label class="lbl">Password</label><input id="adminPass" type="password" placeholder="Password"><p class="small" style="text-align:left">Test Access — Admin 1: admin one / 123456<br>Admin 2: admin two / 654321<br>CEO: CEO / 124680<br>CEO can edit all passwords inside CEO Room.</p>'+'<button class="btnGold" onclick="doAdminLogin()">Login to Control Room</button></div>'+'<div class="card"><b>Quick Access Links</b><div class="adminGrid"><button class="adminBtn" onclick="location.href=\'test-admin.html?room=ceo\'"><span>CEO</span> CEO Room</button><button class="adminBtn" onclick="location.href=\'test-admin.html?room=admin1\'"><span>Admin 1</span> Admin 1 Room</button><button class="adminBtn" onclick="location.href=\'test-admin.html?room=admin2\'"><span>Admin 2</span> Admin 2 Room</button><button class="adminBtn" onclick="location.href=\'test-index.html\'"><span>Live</span> Live Market</button></div></div>'; }
+function doAdminLogin(){ var room=document.getElementById('adminRoom').value; var user=(document.getElementById('adminUser').value||'').trim(); var pass=(document.getElementById('adminPass').value||'').trim(); var creds=getAdminCreds(); var want=creds[room]; var okUser=(normUser(user)===normUser(want.user)); var okPass=(pass===want.pass); if(!okUser || !okPass) return toast('Wrong Username or Password for '+room+'. Try: '+want.user+' / '+want.pass); currentAdmin={room:room, user:want.user, loginAt:Date.now()}; localStorage.setItem('ilive_current_admin', JSON.stringify(currentAdmin)); addAdminLogA({type:'ADMIN LOGIN', from:room+' — '+want.user, to:'Admin Room', task:'Login', cost:'0 K', status:'LOGGED IN'}); toast('Welcome '+want.user+' — '+room); renderAdminRoom(); }
 function doAdminLogout(){ localStorage.removeItem('ilive_current_admin'); currentAdmin=null; toast('Logged out'); renderAdminLogin(); }
-function canDo(action){
-  if(!currentAdmin) return false;
-  if(currentAdmin.room==='ceo') return true;
-  if(currentAdmin.room==='admin1') return ['approveUser','viewId','blockUser','pending','approveJob','liveMarket'].indexOf(action)!==-1;
-  if(currentAdmin.room==='admin2') return ['recommend','keysLog','unlockLog','dispute','report','setGender'].indexOf(action)!==-1;
-  return false;
-}
-function denied(){ toast('⛔ Not your duty. This belongs to another Admin. CEO can do all.'); }function renderAdminRoom(){
-  var box=document.getElementById('adminLoginBox'); var roomBox=document.getElementById('adminRoomBox');
-  box.classList.add('hidden'); roomBox.classList.remove('hidden');
-  var users=getUsersA(); var jobs=getJobsA();
-  var pending=users.filter(function(u){ return u.status==='PENDING'; }).length;
-  var log=getAdminLogA().slice(0,5);
-  var roomName=currentAdmin.room==='ceo'?'👑 CEO — Throne':currentAdmin.room==='admin1'?'🛡️ Admin 1 — Gatekeeper':'🏪 Admin 2 — Market';
-  var badge=currentAdmin.room==='ceo'?'roomCEo':currentAdmin.room==='admin1'?'roomA1':'roomA2';
-  var grid='';
-  if(currentAdmin.room==='admin1' || currentAdmin.room==='ceo'){
-    grid+='<button class="adminBtn" onclick="openApproveUsers()"><span>✅</span> Approve Users — '+pending+' Pending</button>'
-    +'<button class="adminBtn" onclick="openViewIds()"><span>🪪</span> View ID + Selfie</button>'
-    +'<button class="adminBtn" onclick="openBlockUsers()"><span>🚫</span> Block / Unblock User</button>'
-    +'<button class="adminBtn" onclick="openApproveJobs()"><span>💼</span> Approve / Delete Jobs — '+jobs.length+' Jobs</button>'
-    +'<button class="adminBtn" onclick="openLiveMarketAdmin()"><span>🔴</span> Live Market Live</button>';
-  }
-  if(currentAdmin.room==='admin2' || currentAdmin.room==='ceo'){
-    grid+='<button class="adminBtn" onclick="openRecommendLog()"><span>💡</span> Recommend Log</button>'
-    +'<button class="adminBtn" onclick="openKeysLogAdmin()"><span>🔑</span> Keys Sales Log</button>'
-    +'<button class="adminBtn" onclick="openUnlockLog()"><span>🔓</span> Add / Unlock Log</button>'
-    +'<button class="adminBtn" onclick="openDisputes()"><span>⚖️</span> Resolve Disputes</button>'
-    +'<button class="adminBtn" onclick="openReports()"><span>🚨</span> Report / Abuse Review</button>'
-    +'<button class="adminBtn" onclick="openSetGenderList()"><span>⚧</span> Set Gender if Missing</button>';
-  }
-  if(currentAdmin.room==='ceo'){
-    grid+='<button class="adminBtn" onclick="openCeoEditAdmins()"><span>🔐</span> Edit Admin Passwords — CEO Only</button>'
-    +'<button class="adminBtn" onclick="openCeoPrices()"><span>💰</span> CEO Prices — Recommend + Username</button>'
-    +'<button class="adminBtn" onclick="openCeoGiveKeys()"><span>🎁</span> CEO Give Keys</button>'
-    +'<button class="adminBtn" onclick="openFullLog()"><span>📜</span> Full Admin Log</button>';
-  }
-  grid+='<button class="adminBtn" onclick="openLiveMarketAdmin()"><span>🔴</span> Live Market Live</button><button class="adminBtn" onclick="openFullLog()"><span>📜</span> Admin Log</button>';
-  roomBox.innerHTML='<div class="card" style="text-align:center"><span class="roomBadge '+badge+'">'+roomName+'</span><h3 style="margin:8px 0 0">Welcome, '+currentAdmin.user+'</h3><p class="small"><span class="liveDot"></span> LIVE — Connected to Main Market<br>Users: '+users.length+' • Jobs: '+jobs.length+' • Pending: '+pending+' • Keys (Demo): '+getKeysA()+' K</p><p class="small" id="liveClock"></p></div>'
-  +'<div class="card"><b>🎛️ Control Room — Buttons in Grid</b><p class="small" style="text-align:left">Tap any button. Every click sends right message to right person.</p><div class="adminGrid">'+grid+'</div></div>'
-  +'<div class="card"><b>📜 Live Log — Last 5</b>'+(log.length?log.map(function(x){ return '<p class="small" style="text-align:left"><b>'+x.type+'</b> — '+(x.from||'')+' → '+(x.to||'')+'<br>'+(x.task||'')+' • '+(x.status||'')+' • '+(x.time||'')+'</p>'; }).join(''):'<p class="small">No actions yet.</p>')+'</div>'
-  +'<button class="btnOutline" onclick="renderAdminRoom()">🔄 Refresh Live Data</button><button class="btnWhite" onclick="doAdminLogout()">🚪 Logout</button>';
-  setInterval(function(){ var c=document.getElementById('liveClock'); if(c) c.textContent='Live: '+new Date().toLocaleTimeString(); },1000);
-}
-function openWork(title, inner){
-  var w=document.getElementById('adminWorkBox'); w.innerHTML=''; w.classList.remove('hidden');
-  w.innerHTML='<div class="sepHead"><button onclick="closeWork()" style="width:40px;background:#fff;color:#000">←</button><h3 style="flex:1;color:#fff">'+title+'</h3><span style="font-size:11px;background:#0A7A4A;padding:4px 8px;border-radius:999px;color:#fff"><span class="liveDot"></span> LIVE</span></div><div style="flex:1;padding:0 12px">'+inner+'<button class="btnOutline" onclick="closeWork();renderAdminRoom()">← Back to Control Room</button></div>';
-}
+function canDo(action){ if(!currentAdmin) return false; if(currentAdmin.room==='ceo') return true; if(currentAdmin.room==='admin1') return ['approveUser','viewId','blockUser','pending','approveJob','liveMarket'].indexOf(action)!==-1; if(currentAdmin.room==='admin2') return ['recommend','keysLog','unlockLog','dispute','report','setGender','liveMarket'].indexOf(action)!==-1; return false; }
+function denied(){ toast('Not your duty. This belongs to another Admin. CEO can do all.'); }function renderAdminRoom(){ var box=document.getElementById('adminLoginBox'); var roomBox=document.getElementById('adminRoomBox'); box.classList.add('hidden'); roomBox.classList.remove('hidden'); var users=getUsersA(); var jobs=getJobsA(); var pending=users.filter(function(u){ return u.status==='PENDING'; }).length; var log=getAdminLogA().slice(0,5); var roomName=currentAdmin.room==='ceo'?'CEO — Throne':currentAdmin.room==='admin1'?'Admin 1 — Gatekeeper':'Admin 2 — Market'; var badge=currentAdmin.room==='ceo'?'roomCEo':currentAdmin.room==='admin1'?'roomA1':'roomA2'; var grid=''; if(currentAdmin.room==='admin1' || currentAdmin.room==='ceo'){ grid+='<button class="adminBtn" onclick="openApproveUsers()"><span>Approve</span> Approve Users — '+pending+' Pending</button>'+'<button class="adminBtn" onclick="openViewIds()"><span>ID</span> View ID + Selfie</button>'+'<button class="adminBtn" onclick="openBlockUsers()"><span>Block</span> Block / Unblock User</button>'+'<button class="adminBtn" onclick="openApproveJobs()"><span>Jobs</span> Approve / Delete Jobs — '+jobs.length+' Jobs</button>'+'<button class="adminBtn" onclick="openLiveMarketAdmin()"><span>Live</span> Live Market Live</button>'; } if(currentAdmin.room==='admin2' || currentAdmin.room==='ceo'){ grid+='<button class="adminBtn" onclick="openRecommendLog()"><span>Recommend</span> Recommend Log</button>'+'<button class="adminBtn" onclick="openKeysLogAdmin()"><span>Keys</span> Keys Sales Log</button>'+'<button class="adminBtn" onclick="openUnlockLog()"><span>Unlock</span> Add / Unlock Log</button>'+'<button class="adminBtn" onclick="openDisputes()"><span>Dispute</span> Resolve Disputes</button>'+'<button class="adminBtn" onclick="openReports()"><span>Report</span> Report / Abuse Review</button>'+'<button class="adminBtn" onclick="openSetGenderList()"><span>Gender</span> Set Gender if Missing</button>'; } if(currentAdmin.room==='ceo'){ grid+='<button class="adminBtn" onclick="openCeoTaskCosts()"><span>Price</span> CEO Dashboard — Task + Keys Prices</button>'+'<button class="adminBtn" onclick="openCeoEditAdmins()"><span>Pass</span> Edit Admin Passwords — CEO Only</button>'+'<button class="adminBtn" onclick="openCeoGiveKeys()"><span>Give</span> CEO Give Keys</button>'+'<button class="adminBtn" onclick="openFullLog()"><span>Log</span> Full Admin Log</button>'; } grid+='<button class="adminBtn" onclick="openLiveMarketAdmin()"><span>Live</span> Live Market Live</button><button class="adminBtn" onclick="openFullLog()"><span>Log</span> Admin Log</button>'; roomBox.innerHTML='<div class="card" style="text-align:center"><span class="roomBadge '+badge+'">'+roomName+'</span><h3 style="margin:8px 0 0">Welcome, '+currentAdmin.user+'</h3><p class="small"><span class="liveDot"></span> LIVE — Connected to Main Market<br>Users: '+users.length+' • Jobs: '+jobs.length+' • Pending: '+pending+' • Keys (Demo): '+getKeysA()+' K</p><p class="small" id="liveClock"></p></div>'+'<div class="card"><b>Control Room — Buttons in Grid</b><p class="small" style="text-align:left">Tap any button. Every click sends right message to right person.</p><div class="adminGrid">'+grid+'</div></div>'+'<div class="card"><b>Live Log — Last 5</b>'+(log.length?log.map(function(x){ return '<p class="small" style="text-align:left"><b>'+x.type+'</b> — '+(x.from||'')+' → '+(x.to||'')+'<br>'+(x.task||'')+' • '+(x.status||'')+' • '+(x.time||'')+'</p>'; }).join(''):'<p class="small">No actions yet.</p>')+'</div>'+'<button class="btnOutline" onclick="renderAdminRoom()">Refresh Live Data</button><button class="btnWhite" onclick="doAdminLogout()">Logout</button>'; setInterval(function(){ var c=document.getElementById('liveClock'); if(c) c.textContent='Live: '+new Date().toLocaleTimeString(); },1000); }
+function openWork(title, inner){ var w=document.getElementById('adminWorkBox'); w.innerHTML=''; w.classList.remove('hidden'); w.innerHTML='<div class="sepHead"><button onclick="closeWork()" style="width:40px;background:#fff;color:#000">Back</button><h3 style="flex:1;color:#fff">'+title+'</h3><span style="font-size:11px;background:#0A7A4A;padding:4px 8px;border-radius:999px;color:#fff"><span class="liveDot"></span> LIVE</span></div><div style="flex:1;padding:0 12px">'+inner+'<button class="btnOutline" onclick="closeWork();renderAdminRoom()">Back to Control Room</button></div>'; try{ history.pushState({adminWork:1},'', '#work'); }catch(e){} }
 function closeWork(){ var w=document.getElementById('adminWorkBox'); w.classList.add('hidden'); w.innerHTML=''; renderAdminRoom(); }
-function openApproveUsers(){
-  if(!canDo('approveUser')) return denied();
-  var users=getUsersA();
-  var inner=users.length?users.map(function(u){ return '<div class="card"><b>'+(u.first||'')+' '+(u.surname||'')+'</b><p class="small" style="text-align:left">📞 '+(u.phone||'')+' • '+ (u.state||'')+' • Gender: '+(u.gender||'Not set')+' • ID: '+(u.profileId||'')+'<br>Status: <b>'+(u.status||'PENDING')+'</b></p><div class="adminGrid"><button class="adminBtn" onclick="adminApproveUser(\''+u.phone+'\')"><span>✅</span> Approve</button><button class="adminBtn" onclick="adminRejectUser(\''+u.phone+'\')"><span>❌</span> Reject</button><button class="adminBtn" onclick="adminBlockUser(\''+u.phone+'\')"><span>🚫</span> Block / Unblock</button></div></div>'; }).join(''):'<p class="small">No users yet. Users sign up in Main Test.</p>';
-  openWork('✅ Approve Users — Admin 1 / CEO', inner);
-}
-function adminApproveUser(phone){
-  var users=getUsersA(); var u=users.find(function(x){ return String(x.phone)===String(phone); }); if(!u) return toast('User not found');
-  u.status='APPROVED'; saveUsersA(users);
-  try{ var cur=JSON.parse(localStorage.getItem('ilive_test_user')||'null'); if(cur && String(cur.phone)===String(phone)){ cur.status='APPROVED'; localStorage.setItem('ilive_test_user', JSON.stringify(cur)); } }catch(e){}
-  var notifs=[]; try{ notifs=JSON.parse(localStorage.getItem('ilive_test_notifs')||'[]'); }catch(e){} notifs.unshift({t:'✅ You Are Approved!', d:'Approved by '+(currentAdmin?currentAdmin.user:'Admin')+'. You can now Accept + Chat. Tap to go to Live Market.'}); localStorage.setItem('ilive_test_notifs', JSON.stringify(notifs));
-  addAdminLogA({type:'APPROVE USER', from:currentAdmin.room+' — '+currentAdmin.user, to:u.first+' '+u.surname+' ('+(u.profileId||'')+')', task:'Approve Account', cost:'0 K', status:'APPROVED — User Notified'});
-  toast('✅ Approved '+u.first+'. User notified + Live Market unlocked.'); openApproveUsers();
-}
-function adminRejectUser(phone){
-  var users=getUsersA(); var u=users.find(function(x){ return String(x.phone)===String(phone); }); if(!u) return toast('User not found');
-  if(!confirm('Reject '+u.first+'? User will see Rejected.')) return;
-  u.status='REJECTED'; saveUsersA(users);
-  addAdminLogA({type:'REJECT USER', from:currentAdmin.room, to:u.first, task:'Reject Account', cost:'0 K', status:'REJECTED — User Notified'});
-  toast('❌ Rejected '+u.first); openApproveUsers();
-}
-function adminBlockUser(phone){
-  var users=getUsersA(); var u=users.find(function(x){ return String(x.phone)===String(phone); }); if(!u) return toast('User not found');
-  u.status=(u.status==='BLOCKED'?'APPROVED':'BLOCKED'); saveUsersA(users);
-  addAdminLogA({type:'BLOCK USER', from:currentAdmin.room, to:u.first, task:'Block / Unblock', cost:'0 K', status:u.status});
-  toast('✅ '+u.first+' is now '+u.status); openApproveUsers();
-}
-function openViewIds(){
-  if(!canDo('viewId')) return denied();
-  var users=getUsersA();
-  var inner=users.map(function(u){ return '<div class="card"><b>'+(u.first||'')+' '+(u.surname||'')+'</b><p class="small" style="text-align:left">ID Type: '+(u.idType||'')+' • Gender: '+(u.gender||'Not set')+'</p><p class="small" style="text-align:left">ID Photo + Selfie are stored on user device in Test. In Live, Admin sees them here side by side. Check name matches ID.</p><div class="adminGrid"><button class="adminBtn" onclick="adminApproveUser(\''+u.phone+'\')"><span>✅</span> ID Matches — Approve</button><button class="adminBtn" onclick="adminRejectUser(\''+u.phone+'\')"><span>❌</span> ID Not Match — Reject</button></div></div>'; }).join('')||'<p class="small">No users yet.</p>';
-  openWork('🪪 View ID + Selfie — Admin 1 / CEO', inner);
-}
-function openBlockUsers(){ openApproveUsers(); }function openApproveJobs(){
-  if(!canDo('approveJob')) return denied();
-  var jobs=getJobsA();
-  var inner=jobs.length?jobs.map(function(j){ return '<div class="card"><b>'+j.title+'</b><p class="small" style="text-align:left">👤 '+j.poster+' • 📍 '+j.loc+' • 💰 '+j.price+'<br>'+j.desc+'</p><div class="adminGrid"><button class="adminBtn" onclick="adminKeepJob('+j.id+')"><span>✅</span> Keep Job</button><button class="adminBtn" onclick="adminDeleteJob('+j.id+')"><span>🗑️</span> Delete Job</button></div></div>'; }).join(''):'<p class="small">No jobs yet. Jobs post from My Office in Main Test.</p>';
-  openWork('💼 Approve / Delete Jobs — Admin 1 / CEO', inner);
-}
-function adminKeepJob(id){
-  addAdminLogA({type:'KEEP JOB', from:currentAdmin.room, to:'Job '+id, task:'Keep Job', cost:'0 K', status:'KEPT — Live'});
-  toast('✅ Job kept live'); openApproveJobs();
-}
-function adminDeleteJob(id){
-  if(!confirm('Delete this job from Live Market? Poster will be notified.')) return;
-  var jobs=getJobsA().filter(function(j){ return Number(j.id)!==Number(id); }); saveJobsA(jobs);
-  try{ if(typeof window.jobs!=='undefined') window.jobs=jobs; }catch(e){}
-  addAdminLogA({type:'DELETE JOB', from:currentAdmin.room, to:'Job '+id, task:'Delete Job', cost:'0 K', status:'DELETED — Poster Notified'});
-  toast('🗑️ Job deleted from Live Market'); openApproveJobs();
-}
-function openLiveMarketAdmin(){
-  if(!canDo('liveMarket') && currentAdmin.room!=='admin2') { /* CEO + Admin1 + Admin2 all can view live */ }
-  var jobs=getJobsA();
-  var inner='<div class="card"><b>🔴 Live Market — As Users See It — <span class="liveDot"></span> LIVE</b><p class="small" style="text-align:left">'+jobs.length+' jobs live now. Refresh to see new posts.</p></div>'
-  +(jobs.length?jobs.map(function(j){ return '<div class="card"><b>'+j.title+'</b><p class="small" style="text-align:left">👤 '+j.poster+' • 📍 '+j.loc+' • 💰 '+j.price+'<br>'+j.desc+'</p></div>'; }).join(''):'<p class="small">No jobs yet.</p>')
-  +'<button class="btnGold" onclick="openLiveMarketAdmin()">🔄 Refresh Live Market</button>';
-  openWork('🔴 Live Market Live', inner);
-}
-function openRecommendLog(){
-  if(!canDo('recommend')) return denied();
-  var log=getAdminLogA().filter(function(x){ return x.type==='RECOMMEND'; });
-  var inner='<div class="card"><b>💡 Recommend Log</b><p class="small" style="text-align:left">Who Recommended who, cost, Accept / Decline.</p></div>'
-  +(log.length?log.map(function(x){ return '<div class="card"><b>'+x.type+'</b><p class="small" style="text-align:left">From: '+x.from+'<br>To: '+x.to+'<br>Task: '+x.task+' • Cost: '+x.cost+'<br>Status: '+x.status+' • '+x.time+'</p></div>'; }).join(''):'<p class="small">No Recommend yet. Recommend from Live Market in Main Test.</p>');
-  openWork('💡 Recommend Log — Admin 2 / CEO', inner);
-}
-function openKeysLogAdmin(){
-  if(!canDo('keysLog')) return denied();
-  var log=getAdminLogA().filter(function(x){ return x.type.indexOf('KEYS')!==-1 || x.type.indexOf('BUY')!==-1; });
-  var klog=[]; try{ klog=JSON.parse(localStorage.getItem('ilive_keys_log')||'[]'); }catch(e){}
-  var inner='<div class="card"><b>🔑 Keys Sales Log</b><p class="small" style="text-align:left">Who bought Keys, how many, Pay method.</p></div>'
-  +(log.length?log.map(function(x){ return '<div class="card"><p class="small" style="text-align:left">'+x.type+' — '+x.from+' → '+x.to+'<br>'+x.task+' • '+x.cost+' • '+x.status+' • '+x.time+'</p></div>'; }).join(''):'')
-  +(klog.length?klog.map(function(x){ return '<div class="card"><p class="small" style="text-align:left"><b>'+x.amount+'</b> • '+x.reason+'<br>'+(x.time||'')+'</p></div>'; }).join(''):'<p class="small">No Keys sales yet.</p>');
-  openWork('🔑 Keys Sales Log — Admin 2 / CEO', inner);
-}
-function openUnlockLog(){
-  if(!canDo('unlockLog')) return denied();
-  var log=getAdminLogA().filter(function(x){ return x.type.indexOf('UNLOCK')!==-1 || x.type.indexOf('MEMBER')!==-1 || x.type.indexOf('ACCEPT')!==-1; });
-  var inner='<div class="card"><b>🔓 Add / Unlock Log</b></div>'+(log.length?log.map(function(x){ return '<div class="card"><p class="small" style="text-align:left">'+x.type+' — '+x.from+' → '+x.to+'<br>'+x.task+' • '+x.cost+' • '+x.status+' • '+x.time+'</p></div>'; }).join(''):'<p class="small">No Unlock / Add yet.</p>');
-  openWork('🔓 Add / Unlock Log — Admin 2 / CEO', inner);
-}
-function openDisputes(){
-  if(!canDo('dispute')) return denied();
-  var log=getAdminLogA().filter(function(x){ return x.type.indexOf('ACCEPT')!==-1 || x.type.indexOf('REPORT')!==-1; });
-  var inner='<div class="card"><b>⚖️ Resolve Disputes</b><p class="small" style="text-align:left">Accept Task stuck, Poster not responding, Job not done. Talk to both, tell CEO final decision.</p></div>'+(log.length?log.map(function(x){ return '<div class="card"><p class="small" style="text-align:left">'+x.type+' — '+x.from+' → '+x.to+'<br>'+x.task+' • '+x.status+' • '+x.time+'</p></div>'; }).join(''):'<p class="small">No disputes yet.</p>');
-  openWork('⚖️ Resolve Disputes — Admin 2 / CEO', inner);
-}
-function openReports(){
-  if(!canDo('report')) return denied();
-  var log=getAdminLogA().filter(function(x){ return x.type.indexOf('REPORT')!==-1; });
-  var inner='<div class="card"><b>🚨 Report / Abuse Review</b><p class="small" style="text-align:left">User reports chat / job / user. Review, Warn or Block.</p></div>'+(log.length?log.map(function(x){ return '<div class="card"><p class="small" style="text-align:left">'+x.type+' — '+x.from+' → '+x.to+'<br>'+x.task+' • '+x.status+' • '+x.time+'</p></div>'; }).join(''):'<p class="small">No reports yet.</p>');
-  openWork('🚨 Report / Abuse Review — Admin 2 / CEO', inner);
-}
-function openSetGenderList(){
-  if(!canDo('setGender')) return denied();
-  var users=getUsersA();
-  var inner=users.map(function(u){ return '<div class="card"><b>'+(u.first||'')+' '+(u.surname||'')+'</b><p class="small" style="text-align:left">Phone: '+(u.phone||'')+' • Gender: '+(u.gender||'Not set')+'</p><div class="adminGrid"><button class="adminBtn" onclick="adminSetGender(\''+u.phone+'\',\'Male\')"><span>👨</span> Set Male</button><button class="adminBtn" onclick="adminSetGender(\''+u.phone+'\',\'Female\')"><span>👩</span> Set Female</button></div></div>'; }).join('')||'<p class="small">No users yet.</p>';
-  openWork('⚧ Set Gender if Missing — Admin 2 / CEO', inner);
-}
-function adminSetGender(phone, gender){
-  var users=getUsersA(); var u=users.find(function(x){ return String(x.phone)===String(phone); }); if(!u) return toast('User not found');
-  u.gender=gender; saveUsersA(users);
-  try{ var cur=JSON.parse(localStorage.getItem('ilive_test_user')||'null'); if(cur && String(cur.phone)===String(phone)){ cur.gender=gender; localStorage.setItem('ilive_test_user', JSON.stringify(cur)); } }catch(e){}
-  localStorage.setItem('ilive_test_gender', gender);
-  addAdminLogA({type:'SET GENDER', from:currentAdmin.room+' — '+currentAdmin.user, to:u.first, task:'Set Gender '+gender, cost:'0 K', status:'SET — User Can Enter Room'});
-  toast('✅ Gender set: '+u.first+' = '+gender); openSetGenderList();
-  }function openCeoEditAdmins(){
-  if(currentAdmin.room!=='ceo') return toast('⛔ CEO Only — Only CEO can edit Admin passwords.');
-  var creds=getAdminCreds();
-  var inner='<div class="card"><b>🔐 Edit Admin Passwords — CEO Only</b><p class="small" style="text-align:left">Change Username + Password for Admin 1, Admin 2, CEO. Saved instantly. Old password stops, new works.</p></div>'
-  +'<div class="card"><b>👑 CEO</b><label class="lbl">Username</label><input id="ceoUser" value="'+creds.ceo.user+'"><label class="lbl">Password</label><input id="ceoPass" value="'+creds.ceo.pass+'"><button class="btnGold" onclick="saveCeoCred(\'ceo\')">✅ Save CEO Access</button></div>'
-  +'<div class="card"><b>🛡️ Admin 1 — Gatekeeper</b><label class="lbl">Username</label><input id="a1User" value="'+creds.admin1.user+'"><label class="lbl">Password</label><input id="a1Pass" value="'+creds.admin1.pass+'"><button class="btnGold" onclick="saveCeoCred(\'admin1\')">✅ Save Admin 1 Access</button></div>'
-  +'<div class="card"><b>🏪 Admin 2 — Market</b><label class="lbl">Username</label><input id="a2User" value="'+creds.admin2.user+'"><label class="lbl">Password</label><input id="a2Pass" value="'+creds.admin2.pass+'"><button class="btnGold" onclick="saveCeoCred(\'admin2\')">✅ Save Admin 2 Access</button></div>';
-  openWork('🔐 Edit Admin Passwords — CEO Only', inner);
-}
-function saveCeoCred(which){
-  var creds=getAdminCreds();
-  if(which==='ceo'){ creds.ceo={user:document.getElementById('ceoUser').value.trim()||'CEO', pass:document.getElementById('ceoPass').value.trim()||'124680'}; }
-  if(which==='admin1'){ creds.admin1={user:document.getElementById('a1User').value.trim()||'admin one', pass:document.getElementById('a1Pass').value.trim()||'123456'}; }
-  if(which==='admin2'){ creds.admin2={user:document.getElementById('a2User').value.trim()||'admin two', pass:document.getElementById('a2Pass').value.trim()||'654321'}; }
-  saveAdminCreds(creds);
-  addAdminLogA({type:'CEO EDIT ADMIN', from:'CEO', to:which, task:'Edit Username + Password', cost:'0 K', status:'SAVED — Old Password Stops'});
-  toast('✅ Saved '+which+' — New login works now. Old password stopped.');
-  openCeoEditAdmins();
-}
-function openCeoPrices(){
-  if(currentAdmin.room!=='ceo') return toast('⛔ CEO Only');
-  var rec=localStorage.getItem('ilive_recommend_cost')||'1'; var per=localStorage.getItem('ilive_username_per_day')||'1';
-  var inner='<div class="card"><b>💰 CEO Prices</b></div><div class="card"><b>Recommend Cost</b><p class="small" style="text-align:left">Current: '+rec+' K</p><input id="ceoRec" type="number" value="'+rec+'"><button class="btnGold" onclick="saveCeoPrice(\'rec\')">✅ Save Recommend Cost</button></div><div class="card"><b>Rent Username Price</b><p class="small" style="text-align:left">Current: '+per+' K per day</p><input id="ceoPer" type="number" value="'+per+'"><button class="btnGold" onclick="saveCeoPrice(\'per\')">✅ Save Username Price</button></div>';
-  openWork('💰 CEO Prices — CEO Only', inner);
-}
-function saveCeoPrice(which){
-  if(which==='rec'){ localStorage.setItem('ilive_recommend_cost', document.getElementById('ceoRec').value); toast('✅ Recommend Cost saved'); }
-  if(which==='per'){ localStorage.setItem('ilive_username_per_day', document.getElementById('ceoPer').value); toast('✅ Username Price saved'); }
-  addAdminLogA({type:'CEO SET PRICE', from:'CEO', to:which, task:'Set Price', cost:'0 K', status:'SAVED'});
-  openCeoPrices();
-}
-function openCeoGiveKeys(){
-  if(currentAdmin.room!=='ceo') return toast('⛔ CEO Only');
-  var inner='<div class="card"><b>🎁 CEO Give Keys</b><label class="lbl">Phone</label><input id="givePhone" placeholder="e.g. 08031234567"><label class="lbl">Amount</label><input id="giveAmt" type="number" value="5"><button class="btnGold" onclick="doCeoGiveKeys()">✅ Give Keys</button><p class="small" style="text-align:left">Demo: Keys added to demo balance. Live: User balance in Live DB.</p></div>';
-  openWork('🎁 CEO Give Keys', inner);
-}
-function doCeoGiveKeys(){
-  var ph=document.getElementById('givePhone').value.trim(); var amt=parseInt(document.getElementById('giveAmt').value||'0');
-  if(!ph||!amt) return toast('Phone + Amount required');
-  var cur=getKeysA(); localStorage.setItem('ilive_test_keys', String(cur+amt));
-  addAdminLogA({type:'CEO GIVE KEYS', from:'CEO', to:ph, task:'Give Keys', cost:amt+' K', status:'GIVEN'});
-  toast('✅ Gave '+amt+' K to '+ph); openCeoGiveKeys();
-}
-function openFullLog(){
-  var log=getAdminLogA();
-  var inner='<div class="card"><b>📜 Full Admin Log — '+log.length+' Actions</b></div>'+(log.length?log.map(function(x){ return '<div class="card"><p class="small" style="text-align:left"><b>'+x.type+'</b><br>From: '+x.from+'<br>To: '+x.to+'<br>Task: '+x.task+' • Cost: '+x.cost+'<br>Status: '+x.status+' • '+x.time+'</p></div>'; }).join(''):'<p class="small">No actions yet.</p>');
-  openWork('📜 Full Admin Log', inner);
-}
-document.addEventListener('DOMContentLoaded', function(){
-  try{ currentAdmin=JSON.parse(localStorage.getItem('ilive_current_admin')||'null'); }catch(e){ currentAdmin=null; }
-  if(currentAdmin && currentAdmin.room){ renderAdminRoom(); } else { renderAdminLogin(); }
-  setInterval(function(){ if(currentAdmin && document.getElementById('adminRoomBox') && !document.getElementById('adminRoomBox').classList.contains('hidden')){ /* live poll - data stays fresh */ } },5000);
-});
+function adminBack(){ var w=document.getElementById('adminWorkBox'); if(w && !w.classList.contains('hidden')){ closeWork(); return; } if(currentAdmin){ renderAdminRoom(); return; } renderAdminLogin(); }
+function openApproveUsers(){ if(!canDo('approveUser')) return denied(); var users=getUsersA(); var inner=users.length?users.map(function(u){ var hasId=u.idPhoto||u.hasId; var hasSelf=u.selfiePhoto||u.hasSelfie; return '<div class="card"><b>'+(u.first||'')+' '+(u.surname||'')+'</b><p class="small" style="text-align:left">Phone: '+(u.phone||'')+' • '+(u.state||'')+' - '+(u.lga||'')+' • Gender: '+(u.gender||'Not set')+' • ID: '+(u.profileId||'')+'<br>ID Type: '+(u.idType||'')+' • ID Photo: <b>'+(hasId?'YES':'NO')+'</b> • Selfie: <b>'+(hasSelf?'YES':'NO')+'</b><br>Status: <b>'+(u.status||'PENDING')+'</b></p><div class="adminGrid"><button class="adminBtn" onclick="adminApproveUser(\''+u.phone+'\')"><span>Approve</span> Approve</button><button class="adminBtn" onclick="adminRejectUser(\''+u.phone+'\')"><span>Reject</span> Reject</button><button class="adminBtn" onclick="adminBlockUser(\''+u.phone+'\')"><span>Block</span> Block / Unblock</button></div></div>'; }).join(''):'<p class="small">No users yet. Users sign up in Main Test.</p>'; openWork('Approve Users — Admin 1 / CEO', inner); }
+function adminApproveUser(phone){ var users=getUsersA(); var u=users.find(function(x){ return String(x.phone)===String(phone); }); if(!u) return toast('User not found'); u.status='APPROVED'; saveUsersA(users); try{ var cur=JSON.parse(localStorage.getItem('ilive_test_user')||'null'); if(cur && String(cur.phone)===String(phone)){ cur.status='APPROVED'; localStorage.setItem('ilive_test_user', JSON.stringify(cur)); } }catch(e){} var notifs=[]; try{ notifs=JSON.parse(localStorage.getItem('ilive_test_notifs')||'[]'); }catch(e){} notifs.unshift({t:'You Are Approved!', d:'Approved by '+(currentAdmin?currentAdmin.user:'Admin')+'. You can now Accept + Chat. Tap to go to Live Market.'}); localStorage.setItem('ilive_test_notifs', JSON.stringify(notifs)); addAdminLogA({type:'APPROVE USER', from:currentAdmin.room+' — '+currentAdmin.user, to:u.first+' '+u.surname+' ('+(u.profileId||'')+')', task:'Approve Account', cost:'0 K', status:'APPROVED — User Notified'}); toast('Approved '+u.first+'. User notified + Live Market unlocked.'); openApproveUsers(); }
+function adminRejectUser(phone){ var users=getUsersA(); var u=users.find(function(x){ return String(x.phone)===String(phone); }); if(!u) return toast('User not found'); if(!confirm('Reject '+u.first+'? User will see Rejected.')) return; u.status='REJECTED'; saveUsersA(users); addAdminLogA({type:'REJECT USER', from:currentAdmin.room, to:u.first, task:'Reject Account', cost:'0 K', status:'REJECTED — User Notified'}); toast('Rejected '+u.first); openApproveUsers(); }
+function adminBlockUser(phone){ var users=getUsersA(); var u=users.find(function(x){ return String(x.phone)===String(phone); }); if(!u) return toast('User not found'); u.status=(u.status==='BLOCKED'?'APPROVED':'BLOCKED'); saveUsersA(users); addAdminLogA({type:'BLOCK USER', from:currentAdmin.room, to:u.first, task:'Block / Unblock', cost:'0 K', status:u.status}); toast(u.first+' is now '+u.status); openApproveUsers(); }
+function openViewIds(){ if(!canDo('viewId')) return denied(); var users=getUsersA(); var inner=users.map(function(u){ var idHtml=u.idPhoto?'<img src="'+u.idPhoto+'" class="idPhoto">':'<div style="height:140px;background:#222;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center;padding:8px">No ID Photo Saved<br>Old signup - Ask user to re-signup with new version</div>'; var selfHtml=u.selfiePhoto?'<img src="'+u.selfiePhoto+'" class="idPhoto">':'<div style="height:140px;background:#222;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center;padding:8px">No Selfie Saved<br>Old signup - Ask user to re-signup</div>'; return '<div class="card"><b>'+(u.first||'')+' '+(u.surname||'')+'</b><p class="small" style="text-align:left">ID Type: '+(u.idType||'')+' • Gender: '+(u.gender||'Not set')+' • Phone: '+(u.phone||'')+' • '+(u.state||'')+' - '+(u.lga||'')+'</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><b style="font-size:12px">ID Photo</b>'+idHtml+'</div><div><b style="font-size:12px">Live Selfie</b>'+selfHtml+'</div></div><p class="small" style="text-align:left">Check: Name on ID matches signup name. Face on Selfie matches ID face.</p><div class="adminGrid"><button class="adminBtn" onclick="adminApproveUser(\''+u.phone+'\')"><span>Approve</span> ID Matches — Approve</button><button class="adminBtn" onclick="adminRejectUser(\''+u.phone+'\')"><span>Reject</span> ID Not Match — Reject</button></div></div>'; }).join('')||'<p class="small">No users yet.</p>'; openWork('View ID + Selfie — Admin 1 / CEO', inner); }
+function openBlockUsers(){ openApproveUsers(); }
+function openApproveJobs(){ if(!canDo('approveJob')) return denied(); var jobs=getJobsA(); var inner=jobs.length?jobs.map(function(j){ return '<div class="card"><b>'+j.title+'</b><p class="small" style="text-align:left">'+j.poster+' • '+j.loc+' • '+j.price+'<br>'+j.desc+'</p><div class="adminGrid"><button class="adminBtn" onclick="adminKeepJob('+j.id+')"><span>Keep</span> Keep Job</button><button class="adminBtn" onclick="adminDeleteJob('+j.id+')"><span>Delete</span> Delete Job</button></div></div>'; }).join(''):'<p class="small">No jobs yet. Jobs post from My Office in Main Test.</p>'; openWork('Approve / Delete Jobs — Admin 1 / CEO', inner); }
+function adminKeepJob(id){ addAdminLogA({type:'KEEP JOB', from:currentAdmin.room, to:'Job '+id, task:'Keep Job', cost:'0 K', status:'KEPT — Live'}); toast('Job kept live'); openApproveJobs(); }
+function adminDeleteJob(id){ if(!confirm('Delete this job from Live Market? Poster will be notified.')) return; var jobs=getJobsA().filter(function(j){ return Number(j.id)!==Number(id); }); saveJobsA(jobs); try{ if(typeof window.jobs!=='undefined') window.jobs=jobs; }catch(e){} addAdminLogA({type:'DELETE JOB', from:currentAdmin.room, to:'Job '+id, task:'Delete Job', cost:'0 K', status:'DELETED — Poster Notified'}); toast('Job deleted from Live Market'); openApproveJobs(); }function openLiveMarketAdmin(){ if(!canDo('liveMarket')) return denied(); var jobs=getJobsA(); var inner='<div class="card"><b>Live Market — As Users See It — <span class="liveDot"></span> LIVE</b><p class="small" style="text-align:left">'+jobs.length+' jobs live now. Refresh to see new posts.</p></div>'+(jobs.length?jobs.map(function(j){ return '<div class="card"><b>'+j.title+'</b><p class="small" style="text-align:left">'+j.poster+' • '+j.loc+' • '+j.price+'<br>'+j.desc+'</p></div>'; }).join(''):'<p class="small">No jobs yet.</p>')+'<button class="btnGold" onclick="openLiveMarketAdmin()">Refresh Live Market</button>'; openWork('Live Market Live', inner); }
+function openRecommendLog(){ if(!canDo('recommend')) return denied(); var log=getAdminLogA().filter(function(x){ return x.type==='RECOMMEND'; }); var inner='<div class="card"><b>Recommend Log</b><p class="small" style="text-align:left">Who Recommended who, cost, Accept / Decline.</p></div>'+(log.length?log.map(function(x){ return '<div class="card"><b>'+x.type+'</b><p class="small" style="text-align:left">From: '+x.from+'<br>To: '+x.to+'<br>Task: '+x.task+' • Cost: '+x.cost+'<br>Status: '+x.status+' • '+x.time+'</p></div>'; }).join(''):'<p class="small">No Recommend yet. Recommend from Live Market in Main Test.</p>'); openWork('Recommend Log — Admin 2 / CEO', inner); }
+function openKeysLogAdmin(){ if(!canDo('keysLog')) return denied(); var log=getAdminLogA().filter(function(x){ return x.type.indexOf('KEYS')!==-1 || x.type.indexOf('BUY')!==-1; }); var klog=[]; try{ klog=JSON.parse(localStorage.getItem('ilive_keys_log')||'[]'); }catch(e){} var inner='<div class="card"><b>Keys Sales Log</b><p class="small" style="text-align:left">Who bought Keys, how many, Pay method.</p></div>'+(log.length?log.map(function(x){ return '<div class="card"><p class="small" style="text-align:left">'+x.type+' — '+x.from+' → '+x.to+'<br>'+x.task+' • '+x.cost+' • '+x.status+' • '+x.time+'</p></div>'; }).join(''):'')+(klog.length?klog.map(function(x){ return '<div class="card"><p class="small" style="text-align:left"><b>'+x.amount+'</b> • '+x.reason+'<br>'+(x.time||'')+'</p></div>'; }).join(''):'<p class="small">No Keys sales yet.</p>'); openWork('Keys Sales Log — Admin 2 / CEO', inner); }
+function openUnlockLog(){ if(!canDo('unlockLog')) return denied(); var log=getAdminLogA().filter(function(x){ return x.type.indexOf('UNLOCK')!==-1 || x.type.indexOf('MEMBER')!==-1 || x.type.indexOf('ACCEPT')!==-1; }); var inner='<div class="card"><b>Add / Unlock Log</b></div>'+(log.length?log.map(function(x){ return '<div class="card"><p class="small" style="text-align:left">'+x.type+' — '+x.from+' → '+x.to+'<br>'+x.task+' • '+x.cost+' • '+x.status+' • '+x.time+'</p></div>'; }).join(''):'<p class="small">No Unlock / Add yet.</p>'); openWork('Add / Unlock Log — Admin 2 / CEO', inner); }
+function openDisputes(){ if(!canDo('dispute')) return denied(); var log=getAdminLogA().filter(function(x){ return x.type.indexOf('ACCEPT')!==-1 || x.type.indexOf('REPORT')!==-1; }); var inner='<div class="card"><b>Resolve Disputes</b><p class="small" style="text-align:left">Accept Task stuck, Poster not responding, Job not done. Talk to both, tell CEO final decision.</p></div>'+(log.length?log.map(function(x){ return '<div class="card"><p class="small" style="text-align:left">'+x.type+' — '+x.from+' → '+x.to+'<br>'+x.task+' • '+x.status+' • '+x.time+'</p></div>'; }).join(''):'<p class="small">No disputes yet.</p>'); openWork('Resolve Disputes — Admin 2 / CEO', inner); }
+function openReports(){ if(!canDo('report')) return denied(); var log=getAdminLogA().filter(function(x){ return x.type.indexOf('REPORT')!==-1; }); var inner='<div class="card"><b>Report / Abuse Review</b><p class="small" style="text-align:left">User reports chat / job / user. Review, Warn or Block.</p></div>'+(log.length?log.map(function(x){ return '<div class="card"><p class="small" style="text-align:left">'+x.type+' — '+x.from+' → '+x.to+'<br>'+x.task+' • '+x.status+' • '+x.time+'</p></div>'; }).join(''):'<p class="small">No reports yet.</p>'); openWork('Report / Abuse Review — Admin 2 / CEO', inner); }
+function openSetGenderList(){ if(!canDo('setGender')) return denied(); var users=getUsersA(); var inner=users.map(function(u){ return '<div class="card"><b>'+(u.first||'')+' '+(u.surname||'')+'</b><p class="small" style="text-align:left">Phone: '+(u.phone||'')+' • Gender: '+(u.gender||'Not set')+'</p><div class="adminGrid"><button class="adminBtn" onclick="adminSetGender(\''+u.phone+'\',\'Male\')"><span>Male</span> Set Male</button><button class="adminBtn" onclick="adminSetGender(\''+u.phone+'\',\'Female\')"><span>Female</span> Set Female</button></div></div>'; }).join('')||'<p class="small">No users yet.</p>'; openWork('Set Gender if Missing — Admin 2 / CEO', inner); }
+function adminSetGender(phone, gender){ var users=getUsersA(); var u=users.find(function(x){ return String(x.phone)===String(phone); }); if(!u) return toast('User not found'); u.gender=gender; saveUsersA(users); try{ var cur=JSON.parse(localStorage.getItem('ilive_test_user')||'null'); if(cur && String(cur.phone)===String(phone)){ cur.gender=gender; localStorage.setItem('ilive_test_user', JSON.stringify(cur)); } }catch(e){} localStorage.setItem('ilive_test_gender', gender); addAdminLogA({type:'SET GENDER', from:currentAdmin.room+' — '+currentAdmin.user, to:u.first, task:'Set Gender '+gender, cost:'0 K', status:'SET — User Can Enter Room'}); toast('Gender set: '+u.first+' = '+gender); openSetGenderList(); }function openCeoPrices(){ if(currentAdmin.room!=='ceo') return toast('CEO Only'); openCeoTaskCosts(); }
+function openCeoTaskCosts(){ if(currentAdmin.room!=='ceo') return toast('CEO Only'); var c=getTaskCosts(); var inner='<div class="card"><b>CEO Dashboard — Task + Keys Prices</b><p class="small" style="text-align:left">CEO sets cost for EVERY task in My Office. Algorithm checks balance BEFORE task. If balance low, user goes to Key Shop.</p></div><div class="card"><b>Keys Shop Prices — Naira</b><label class="lbl">1 Key Price - Naira</label><input id="ceoKeyPrice" type="number" value="'+c.keyPrice+'"><label class="lbl">Pack 5 Keys - Naira</label><input id="ceoPack5" type="number" value="'+c.keyPack5+'"><label class="lbl">Pack 10 Keys - Naira</label><input id="ceoPack10" type="number" value="'+c.keyPack10+'"><label class="lbl">Pack 20 Keys - Naira</label><input id="ceoPack20" type="number" value="'+c.keyPack20+'"></div><div class="card"><b>My Office Tasks — Cost in Keys (K)</b><label class="lbl">Post Work</label><input id="cost_postWork" type="number" value="'+c.postWork+'"><label class="lbl">Post Errand</label><input id="cost_postErrand" type="number" value="'+c.postErrand+'"><label class="lbl">Sell Property</label><input id="cost_sellProperty" type="number" value="'+c.sellProperty+'"><label class="lbl">Sell Product</label><input id="cost_sellProduct" type="number" value="'+c.sellProduct+'"><label class="lbl">Rent Me</label><input id="cost_rentMe" type="number" value="'+c.rentMe+'"><label class="lbl">Hire Me</label><input id="cost_hireMe" type="number" value="'+c.hireMe+'"><label class="lbl">Accept Task</label><input id="cost_acceptTask" type="number" value="'+c.acceptTask+'"><label class="lbl">Recommend Someone</label><input id="cost_recommend" type="number" value="'+c.recommend+'"><label class="lbl">Add Member</label><input id="cost_addMember" type="number" value="'+c.addMember+'"><label class="lbl">Rent Username - Per Day</label><input id="cost_rentUsername" type="number" value="'+c.rentUsername+'"><label class="lbl">Join Club</label><input id="cost_joinClub" type="number" value="'+c.joinClub+'"></div><button class="btnGold" onclick="saveCeoTaskCosts()">Save All Prices</button><button class="btnWhite" onclick="resetCeoTaskCosts()">Reset To Default - 1 K Each</button>'; openWork('CEO Dashboard — Task + Keys Prices — CEO Only', inner); }
+function saveCeoTaskCosts(){ var c={postWork:parseInt(document.getElementById('cost_postWork').value||'1'), postErrand:parseInt(document.getElementById('cost_postErrand').value||'1'), sellProperty:parseInt(document.getElementById('cost_sellProperty').value||'1'), sellProduct:parseInt(document.getElementById('cost_sellProduct').value||'1'), rentMe:parseInt(document.getElementById('cost_rentMe').value||'1'), hireMe:parseInt(document.getElementById('cost_hireMe').value||'1'), acceptTask:parseInt(document.getElementById('cost_acceptTask').value||'1'), recommend:parseInt(document.getElementById('cost_recommend').value||'1'), addMember:parseInt(document.getElementById('cost_addMember').value||'1'), rentUsername:parseInt(document.getElementById('cost_rentUsername').value||'1'), joinClub:parseInt(document.getElementById('cost_joinClub').value||'1'), keyPrice:parseInt(document.getElementById('ceoKeyPrice').value||'500'), keyPack5:parseInt(document.getElementById('ceoPack5').value||'2500'), keyPack10:parseInt(document.getElementById('ceoPack10').value||'4500'), keyPack20:parseInt(document.getElementById('ceoPack20').value||'8000')}; saveTaskCosts(c); addAdminLogA({type:'CEO SET TASK PRICES', from:'CEO', to:'All Tasks + Keys', task:'Post Work '+c.postWork+'K, Accept '+c.acceptTask+'K, Recommend '+c.recommend+'K, Key '+c.keyPrice+' Naira', cost:'0 K', status:'SAVED — Algorithm Updated'}); toast('Saved — All task + Keys prices updated.'); openCeoTaskCosts(); }
+function resetCeoTaskCosts(){ if(!confirm('Reset ALL task costs to 1 K each + Default Keys prices?')) return; saveTaskCosts(getDefaultTaskCosts()); addAdminLogA({type:'CEO RESET PRICES', from:'CEO', to:'All Tasks', task:'Reset Prices', cost:'0 K', status:'RESET TO DEFAULT'}); toast('Reset to Default — 1 K each.'); openCeoTaskCosts(); }
+function saveCeoPrice(which){ if(which==='rec'){ var cc=getTaskCosts(); cc.recommend=parseInt(document.getElementById('ceoRec').value||'1'); saveTaskCosts(cc); toast('Recommend Cost saved'); } if(which==='per'){ var cc2=getTaskCosts(); cc2.rentUsername=parseInt(document.getElementById('ceoPer').value||'1'); saveTaskCosts(cc2); toast('Username Price saved'); } addAdminLogA({type:'CEO SET PRICE', from:'CEO', to:which, task:'Set Price', cost:'0 K', status:'SAVED'}); openCeoPrices(); }
+function openCeoEditAdmins(){ if(currentAdmin.room!=='ceo') return toast('CEO Only — Only CEO can edit Admin passwords.'); var creds=getAdminCreds(); var inner='<div class="card"><b>Edit Admin Passwords — CEO Only</b><p class="small" style="text-align:left">Change Username + Password for Admin 1, Admin 2, CEO. Saved instantly. Old password stops, new works.</p></div>'+'<div class="card"><b>CEO</b><label class="lbl">Username</label><input id="ceoUser" value="'+creds.ceo.user+'"><label class="lbl">Password</label><input id="ceoPass" value="'+creds.ceo.pass+'"><button class="btnGold" onclick="saveCeoCred(\'ceo\')">Save CEO Access</button></div>'+'<div class="card"><b>Admin 1 — Gatekeeper</b><label class="lbl">Username</label><input id="a1User" value="'+creds.admin1.user+'"><label class="lbl">Password</label><input id="a1Pass" value="'+creds.admin1.pass+'"><button class="btnGold" onclick="saveCeoCred(\'admin1\')">Save Admin 1 Access</button></div>'+'<div class="card"><b>Admin 2 — Market</b><label class="lbl">Username</label><input id="a2User" value="'+creds.admin2.user+'"><label class="lbl">Password</label><input id="a2Pass" value="'+creds.admin2.pass+'"><button class="btnGold" onclick="saveCeoCred(\'admin2\')">Save Admin 2 Access</button></div>'; openWork('Edit Admin Passwords — CEO Only', inner); }
+function saveCeoCred(which){ var creds=getAdminCreds(); if(which==='ceo'){ creds.ceo={user:document.getElementById('ceoUser').value.trim()||'CEO', pass:document.getElementById('ceoPass').value.trim()||'124680'}; } if(which==='admin1'){ creds.admin1={user:document.getElementById('a1User').value.trim()||'admin one', pass:document.getElementById('a1Pass').value.trim()||'123456'}; } if(which==='admin2'){ creds.admin2={user:document.getElementById('a2User').value.trim()||'admin two', pass:document.getElementById('a2Pass').value.trim()||'654321'}; } saveAdminCreds(creds); addAdminLogA({type:'CEO EDIT ADMIN', from:'CEO', to:which, task:'Edit Username + Password', cost:'0 K', status:'SAVED — Old Password Stops'}); toast('Saved '+which+' — New login works now. Old password stopped.'); openCeoEditAdmins(); }
+function openCeoGiveKeys(){ if(currentAdmin.room!=='ceo') return toast('CEO Only'); var inner='<div class="card"><b>CEO Give Keys</b><label class="lbl">Phone</label><input id="givePhone" placeholder="e.g. 08031234567"><label class="lbl">Amount</label><input id="giveAmt" type="number" value="5"><button class="btnGold" onclick="doCeoGiveKeys()">Give Keys</button><p class="small" style="text-align:left">Demo: Keys added to demo balance. Live: User balance in Live DB.</p></div>'; openWork('CEO Give Keys', inner); }
+function doCeoGiveKeys(){ var ph=document.getElementById('givePhone').value.trim(); var amt=parseInt(document.getElementById('giveAmt').value||'0'); if(!ph||!amt) return toast('Phone + Amount required'); var cur=getKeysA(); localStorage.setItem('ilive_test_keys', String(cur+amt)); addAdminLogA({type:'CEO GIVE KEYS', from:'CEO', to:ph, task:'Give Keys', cost:amt+' K', status:'GIVEN'}); toast('Gave '+amt+' K to '+ph); openCeoGiveKeys(); }
+function openFullLog(){ var log=getAdminLogA(); var inner='<div class="card"><b>Full Admin Log — '+log.length+' Actions</b></div>'+(log.length?log.map(function(x){ return '<div class="card"><p class="small" style="text-align:left"><b>'+x.type+'</b><br>From: '+x.from+'<br>To: '+x.to+'<br>Task: '+x.task+' • Cost: '+x.cost+'<br>Status: '+x.status+' • '+x.time+'</p></div>'; }).join(''):'<p class="small">No actions yet.</p>'); openWork('Full Admin Log', inner); }
+document.addEventListener('DOMContentLoaded', function(){ try{ currentAdmin=JSON.parse(localStorage.getItem('ilive_current_admin')||'null'); }catch(e){ currentAdmin=null; } if(currentAdmin && currentAdmin.room){ renderAdminRoom(); } else { renderAdminLogin(); } window.addEventListener('popstate', function(e){ if(e && e.preventDefault) e.preventDefault(); adminBack(); try{ history.pushState({adminBack:1},'', '#admin'); }catch(err){} }); try{ history.pushState({adminBack:1},'', '#admin'); }catch(e){} setInterval(function(){ if(currentAdmin && document.getElementById('adminRoomBox') && !document.getElementById('adminRoomBox').classList.contains('hidden')){ } },5000); });
 </script></body></html>
