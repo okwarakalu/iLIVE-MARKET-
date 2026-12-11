@@ -1,44 +1,75 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Alive General Market — Page 1 Live Market</title>
+<title>Alive General Market — Page 1 FIXED</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0B0B0C;color:#fff;transition:.3s}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0B0B0C;color:#fff}
 body.white{background:#F7F7F5;color:#111}
-.top{background:#111;padding:12px;text-align:center;font-weight:900;letter-spacing:1px;position:relative}
+.top{background:#111;padding:12px;text-align:center;font-weight:900;position:sticky;top:0;z-index:50}
 body.white .top{background:#0A3D2A;color:#fff}
-.sos{position:absolute;right:12px;top:8px;background:#E53935;color:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:11px;font-weight:800}
-.toggle{position:absolute;right:52px;top:12px;background:#D4AF37;border:0;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:800}
-.bar{padding:12px 12px 0;display:flex;align-items:center;gap:8px}.gold{background:#D4AF37;color:#000;padding:3px 10px;border-radius:12px;font-weight:800;font-size:12px}
-input{width:calc(100% - 24px);margin:10px 12px;padding:12px;border-radius:10px;border:1px solid #333;background:#1A1A1C;color:#fff}
-body.white input{background:#fff;color:#111;border:1px solid #ddd}
-.workers{display:flex;gap:12px;overflow:auto;padding:0 12px}.w{text-align:center;min-width:68px}.w img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #2ecc71}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
-.card{background:#1A1A1C;border:1px solid #333;border-radius:12px;padding:10px}
-body.white .card{background:#fff;border:1px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.card img{width:100%;height:80px;object-fit:cover;border-radius:8px}.card b{font-size:13px}.card small{color:#aaa;font-size:11px}body.white .card small{color:#666}
+.menu{position:absolute;left:10px;top:8px;background:#D4AF37;border:0;padding:6px 10px;border-radius:8px;font-weight:800}
+.sos{position:absolute;right:10px;top:8px;background:#E53935;color:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:11px;font-weight:800}
+.bar{padding:12px 12px 0;display:flex;gap:8px;align-items:center}.gold{background:#D4AF37;color:#000;padding:3px 10px;border-radius:12px;font-weight:800;font-size:12px}
+input.search{width:calc(100% - 24px);margin:10px 12px;padding:12px;border-radius:10px;border:1px solid #333;background:#1A1A1C;color:#fff}
+body.white input.search{background:#fff;color:#111;border:1px solid #ddd}
+.fixed{position:sticky;top:44px;background:#0B0B0C;z-index:40;padding:8px 12px 10px;border-bottom:1px solid #222}
+body.white .fixed{background:#F7F7F5;border-bottom:1px solid #ddd}
+.workers{display:flex;gap:12px;overflow:auto;padding-top:8px}.w{text-align:center;min-width:68px}.w img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #2ecc71}
+.scroll{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:90px}
+.card{background:#1A1A1C;border:1px solid #333;border-radius:12px;padding:10px}body.white .card{background:#fff;border:1px solid #ddd}
+.card img{width:100%;height:80px;object-fit:cover;border-radius:8px}.card small{color:#aaa;font-size:11px}body.white .card small{color:#666}
 .btn{background:#D4AF37;color:#000;border:0;padding:8px;border-radius:8px;font-weight:800;width:100%;font-size:12px;margin-top:6px}.btn2{background:transparent;color:#D4AF37;border:1px solid #D4AF37;padding:7px;border-radius:8px;width:100%;font-size:12px;margin-top:6px}
 .ada{background:#D4AF37;color:#000;border:0;padding:6px 10px;border-radius:20px;font-weight:800;font-size:12px}
-.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#000;border-top:1px solid #333}body.white .bottom{background:#fff;border-top:1px solid #ddd}.bottom button{flex:1;padding:14px;background:none;border:0;color:#888;font-weight:800}.bottom button.on{color:#D4AF37}
-.msg{position:fixed;top:60px;left:12px;right:12px;background:#2E7D32;color:#fff;padding:12px;border-radius:10px;display:none;z-index:99}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#000;border-top:1px solid #333}body.white .bottom{background:#fff}.bottom button{flex:1;padding:14px;background:none;border:0;color:#888;font-weight:800}.bottom button.on{color:#D4AF37}
+.drawer{position:fixed;top:0;left:-260px;width:250px;height:100%;background:#111;transition:.3s;padding:16px;z-index:100}body.white .drawer{background:#fff;color:#111}.drawer.open{left:0}.drawer button{display:block;width:100%;text-align:left;padding:12px;background:none;border:0;color:inherit;border-bottom:1px solid #222}
+.chat{position:fixed;inset:0;background:#0B0B0C;display:none;flex-direction:column;z-index:200}.chat.open{display:flex}.chathead{padding:12px;background:#111;display:flex;gap:10px;align-items:center}.msgs{flex:1;padding:12px;overflow:auto}.msg{background:#1A1A1C;padding:10px;border-radius:10px;margin:8px 0;max-width:85%}.msg.ada{background:#D4AF37;color:#000}.chatbar{display:flex;gap:8px;padding:10px;background:#111}.chatbar input{flex:1;padding:12px;border-radius:20px;border:0}
+.toast{position:fixed;top:70px;left:12px;right:12px;background:#2E7D32;color:#fff;padding:12px;border-radius:10px;display:none;z-index:150}
 </style></head><body>
-<div class="top">ALIVE GENERAL MARKET <button class="sos" onclick="sos()">SOS</button><button class="toggle" onclick="toggleTheme()">Dark • White</button></div>
-<div id="toast" class="msg"></div>
+<div class="top"><button class="menu" onclick="openDrawer()">☰</button>ALIVE GENERAL MARKET<button class="sos" onclick="sos()">SOS</button></div>
+<div id="toast" class="toast"></div>
 
 <div class="bar"><b>LIVE MARKET</b><span class="gold">6 Live</span><span style="margin-left:auto">KEYS: <b id="keys">2</b></span></div>
-<input placeholder="Search skills, tasks, or workers..." oninput="search(this.value)">
-<div style="display:flex;justify-content:space-between;padding:8px 12px"><b>Online Skilled Workers</b><button class="ada" onclick="askAda()">✦ Ask ADA</button></div>
-<div class="workers" id="workers"></div>
-<div class="grid" id="jobs"></div>
-<div style="padding:0 12px 80px"><button class="btn2" onclick="refresh()">↻ Refresh — New tasks posted nationwide</button><p style="color:#888;font-size:12px;text-align:center">Live Market = Live tasks posted nationwide. Each card IS a live update.</p></div>
+<input class="search" placeholder="Search skills, tasks, or workers..." oninput="search(this.value)">
 
-<div class="bottom"><button class="on">LIVE MARKET</button><button onclick="alert('Page 2 — My Office — Coming next, after you approve Page 1')">MY OFFICE</button></div>
+<!-- FIXED SECTION — DOES NOT SCROLL AWAY -->
+<div class="fixed">
+<div style="display:flex;justify-content:space-between;align-items:center"><b>Online Skilled Workers</b><button class="ada" onclick="openAda()">✦ Ask ADA</button></div>
+<div class="workers" id="workers"></div>
+</div>
+
+<!-- SCROLL SECTION — ONLY TASKS SCROLL -->
+<div class="scroll" id="jobs"></div>
+<div style="padding:0 12px 80px"><button class="btn2" onclick="refresh()">↻ Refresh — New tasks nationwide</button></div>
+
+<div class="drawer" id="drawer"><b>☰ Folder</b><br><br>
+<button onclick="toggleTheme()">🌗 Dark / White Theme — Tap to change</button>
+<button onclick="alert('Background Update — In Page 2')">Background Update</button>
+<button onclick="alert('Invite Friend — Link copied')">Invite Friend</button>
+<button onclick="alert('Contact Us — Email: alive@alive.ng • Telegram: @alive • Google Chat: alive chat — Updated by Chairman')">Contact Us — Email • Telegram • Google Chat</button>
+<button onclick="alert('About Us — Alive General Market')">About Us</button>
+<button onclick="alert('Uses of KEYS — 1 KEY = 1 Task')">Uses of KEYS</button>
+<button onclick="sos()">🆘 SOS Emergency</button>
+<button onclick="closeDrawer()">← Close Folder</button></div>
+
+<div class="chat" id="adaChat">
+<div class="chathead"><span onclick="closeAda()">←</span><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><div><b>ADA — Alive Assistant</b><br><small style="color:#2ecc71">● Online • Typing...</small></div></div>
+<div class="msgs" id="adaMsgs"><div class="msg ada">Hello! I am ADA, your Alive assistant. Ask me anything about Alive — How to accept task, buy KEYS, post work, use SOS. I will type and reply to you.</div></div>
+<div class="chatbar"><input id="adaInput" placeholder="Type to ADA..."><button onclick="sendAda()" style="background:#D4AF37;border:0;padding:10px 16px;border-radius:20px;font-weight:800">Send</button></div>
+</div>
+
+<div class="bottom"><button class="on">LIVE MARKET</button><button onclick="alert('Page 2 — My Office — Coming after Page 1 approved')">MY OFFICE</button></div>
 
 <script>
 let keys=parseInt(localStorage.getItem('aliveKeys')||'2');
-let workers=[['Plumber','https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200'],['Barber','https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200'],['Electrician','https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200'],['Tailor','https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200'],['Driver','https://images.unsplash.com/photo-1504257432389-52343af06ae3?w=200']];
+// BLACK AFRICAN PHOTOS ONLY — No coloured person
+let workers=[
+['Plumber','https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200'],
+['Barber','https://images.unsplash.com/photo-1531384441138-2736e62e0919?w=200'],
+['Electrician','https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200'],
+['Tailor','https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200'],
+['Driver','https://images.unsplash.com/photo-1504257432389-52343af06ae3?w=200']];
 let allJobs=[
-{name:'Ibrahim',skill:'Roof Repairs',loc:'Lagos, NG',price:'₦25,000',img:'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=400'},
-{name:'Aisha',skill:'Plumbing Fix',loc:'Abuja, NG',price:'₦18,000',img:'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=400'},
+{name:'Ibrahim',skill:'Roof Repairs',loc:'Lagos, NG',price:'₦25,000',img:'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=400'},
+{name:'Aisha',skill:'Plumbing Fix',loc:'Abuja, NG',price:'₦18,000',img:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=400'},
 {name:'Emeka',skill:'Electrical Wiring',loc:'Port Harcourt, NG',price:'₦30,000',img:'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400'},
 {name:'Fatima',skill:'Painting Job',loc:'Kano, NG',price:'₦12,500',img:'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=400'},
 {name:'Tunde',skill:'Carpenter',loc:'Accra, GH',price:'₦35,000',img:'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400'},
@@ -46,7 +77,7 @@ let allJobs=[
 {name:'Musa',skill:'Cleaner',loc:'Dakar, SN',price:'₦18,000',img:'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400'},
 {name:'Ada',skill:'Tailor',loc:'Enugu, NG',price:'₦15,000',img:'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400'}];
 let filter='';
-function showToast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2500)}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2500)}
 function render(){
 document.getElementById('keys').textContent=keys;
 document.getElementById('workers').innerHTML=workers.map(w=>`<div class="w"><img src="${w[1]}"><br><b>${w[0]}</b><br><small style="color:#2ecc71">● Online</small></div>`).join('');
@@ -54,11 +85,30 @@ let jobs=allJobs.filter(j=>(j.skill+j.loc+j.name).toLowerCase().includes(filter)
 document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="card"><img src="${j.img}"><br><b>${j.name} • ${j.skill}</b><br><small>${j.loc} • Offering: ${j.price}</small><br><button class="btn" onclick="accept('${j.skill}')">Accept Task — 1 KEY</button><button class="btn2" onclick="recommend('${j.skill}')">Recommend</button></div>`).join('');
 }
 function search(v){filter=v.toLowerCase();render()}
-function accept(s){if(keys<=0){showToast('Low KEYS! Go to Key Shop in My Office (Page 2)');return}keys--;localStorage.setItem('aliveKeys',keys);render();showToast(s+' Accepted! 1 KEY deducted. KEYS left: '+keys+' — Chat opens in Page 5.')}
-function recommend(s){showToast('Recommended '+s+'! Thank you.')}
-function sos(){if(confirm('SOS Emergency? Tap OK to alert nearest workers.'))showToast('SOS Sent! Nearest workers alerted. Stay safe, call 112 if in danger.')}
-function askAda(){let q=prompt('Ask ADA — How to use Alive? (e.g. How to post work?)','How do I accept a task?');if(!q)return;showToast('ADA: Tap Accept Task on any card. You need 1 KEY. After accept, chat opens. Employer pays you directly.')}
-function toggleTheme(){document.body.classList.toggle('white');showToast(document.body.classList.contains('white')?'White Mode ON':'Dark Mode ON')}
-function refresh(){allJobs.unshift(allJobs.pop());render();showToast('Refreshed! New tasks from nationwide users.')}
+function accept(s){if(keys<=0){toast('Low KEYS! Go to Key Shop in My Office (Page 2)');return}keys--;localStorage.setItem('aliveKeys',keys);render();toast(s+' Accepted! 1 KEY deducted. KEYS left: '+keys)}
+function recommend(s){toast('Recommended '+s+'! Thank you.')}
+function sos(){if(confirm('SOS Emergency? Tap OK to alert nearest workers.'))toast('SOS Sent! Nearest workers alerted. Call 112 if in danger.')}
+function openDrawer(){document.getElementById('drawer').classList.add('open')}function closeDrawer(){document.getElementById('drawer').classList.remove('open')}
+function toggleTheme(){document.body.classList.toggle('white');toast(document.body.classList.contains('white')?'White Mode ON — Saved in Folder':'Dark Mode ON — Saved in Folder');closeDrawer()}
+function refresh(){allJobs.unshift(allJobs.pop());render();toast('Refreshed! New tasks from nationwide users.')}
+function openAda(){document.getElementById('adaChat').classList.add('open')}
+function closeAda(){document.getElementById('adaChat').classList.remove('open')}
+function sendAda(){
+let inp=document.getElementById('adaInput');let q=inp.value.trim();if(!q)return;
+let box=document.getElementById('adaMsgs');box.innerHTML+=`<div class="msg" style="margin-left:auto">${q}</div>`;inp.value='';
+box.innerHTML+=`<div class="msg ada" id="typing">ADA is typing...</div>`;box.scrollTop=box.scrollHeight;
+setTimeout(()=>{
+document.getElementById('typing').remove();
+let a='Good question! In Alive, tap Accept Task on any card. You need 1 KEY. After accept, chat opens. Employer pays you directly — Alive does not hold money.';
+let l=q.toLowerCase();
+if(l.includes('key'))a='KEYS are used to do tasks. 1 KEY = 1 Task. Buy KEYS in Key Shop in My Office. Chairman sets KEY price.';
+else if(l.includes('post')||l.includes('work'))a='To post work: Go to My Office (Page 2) → Post Work → Fill form → Use 1 KEY → Goes to Admin for approval → Then appears in Live Market.';
+else if(l.includes('sos'))a='SOS is for real emergency on a job only. Tap SOS in top-right or in Folder. Nearest workers are alerted. If in danger, call 112 first.';
+else if(l.includes('pay')||l.includes('money'))a='Alive does NOT hold job money. Employer pays Worker DIRECTLY — Bank Transfer / Opay / Cash. Alive makes money only from KEYS.';
+else if(l.includes('ada')||l.includes('who'))a='I am ADA, your Alive assistant. I help you use Alive step-by-step. Ask me about KEYS, tasks, posting, SOS.';
+box.innerHTML+=`<div class="msg ada">${a}</div>`;box.scrollTop=box.scrollHeight;
+},900);
+}
+document.getElementById('adaInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendAda()});
 render();
 </script></body></html>
