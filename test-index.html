@@ -28,10 +28,12 @@ input,select,textarea{width:calc(100% - 24px);margin:8px 12px;padding:12px;borde
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}.grid2 button{background:#1A1A1C;color:#fff;border:1px solid #333;border-radius:12px;padding:14px;font-weight:800}body.white .grid2 button{background:#fff;color:#111;border:1px solid #ddd}
 .chip{display:inline-block;padding:8px 14px;border-radius:20px;border:1px solid #D4AF37;margin:4px;background:transparent;color:#fff}.chip.on{background:#D4AF37;color:#000}
 .clubMsg{background:#1A1A1C;padding:10px;border-radius:10px;margin:8px 0;max-width:85%}
+.profileTop{display:flex;gap:12px;align-items:center}.avatar{width:56px;height:56px;border-radius:50%;background:#D4AF37;color:#000;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;flex-shrink:0}
+.wallet{background:linear-gradient(135deg,#D4AF37,#8C6D1F);color:#000;border-radius:12px;padding:12px;margin-top:12px}.wallet small{color:#333}
 </style></head><body>
 <div class="top"><button class="menu" onclick="openDrawer()">☰</button>ALIVE GENERAL MARKET<button class="sos" onclick="sos()">SOS</button></div>
 <div id="toast" class="toast"></div>
-<!-- PAGE 1 — LIVE MARKET — AS IS -->
+<!-- PAGE 1 — LIVE MARKET — RETAIN AS IS, DO NOT TOUCH -->
 <div class="pageWrap show" id="page1">
 <div class="bar"><b>LIVE MARKET</b><span class="gold">6 Live</span><span style="margin-left:auto">KEYS: <b class="keysVal">2</b></span></div>
 <input placeholder="Search skills, tasks, or workers..." oninput="search(this.value)">
@@ -39,10 +41,14 @@ input,select,textarea{width:calc(100% - 24px);margin:8px 12px;padding:12px;borde
 <div class="scroll" id="jobs"></div>
 <div style="padding:0 12px"><button class="btn2" onclick="refresh()">↻ Refresh — New tasks nationwide</button></div>
 </div>
-<!-- PAGE 2 — MY OFFICE — DESIGN AS BEFORE -->
+<!-- PAGE 2 — MY OFFICE — ONLY PROFILE CARD CHANGED -->
 <div class="pageWrap" id="page2">
-<div class="bar"><b>MY OFFICE</b><span style="margin-left:auto">KEYS: <b class="keysVal">2</b></span></div>
-<div class="officeCard"><b>👤 My Profile</b><br><small>Guest User • Abuja, NG</small><br><br><b style="font-size:22px">KEYS: <span class="keysVal">2</span></b><br><small>KEYS is set by Chairman in Admin Dashboard.</small><br><br><label>Your Gender (for Club access):</label><select id="myGender" onchange="saveGender()" style="margin:8px 0;width:100%"><option value="">Select Gender</option><option value="Male">Male</option><option value="Female">Female</option></select><small style="color:#aaa">Men open Mens Club only. Women open Womens Club only. Mixed is for both.</small></div>
+<div class="bar"><b>MY OFFICE</b></div>
+<div class="officeCard">
+<div class="profileTop"><div class="avatar">G</div><div><b style="font-size:18px">Guest User</b><br><small style="color:#aaa">Abuja, NG • Alive Member</small><br><small style="color:#2ecc71">● Online</small></div></div>
+<div class="wallet"><div style="display:flex;justify-content:space-between;align-items:center"><b>🔑 KEY WALLET</b><small>Updated</small></div><div style="font-size:28px;font-weight:900;margin-top:6px"><span class="keysVal">2</span> KEYS</div><small>Available for you • Use KEYS to post or accept tasks</small><br><button onclick="openPage('keyShopPage')" style="background:#000;color:#D4AF37;border:0;padding:8px 14px;border-radius:8px;font-weight:800;margin-top:8px">View Key Shop →</button></div>
+<small style="color:#aaa">Club access is granted by algorithm using gender you provided at Sign Up. No gender selection in My Office.</small>
+</div>
 <div style="padding:14px 12px 6px"><b>Post Something</b></div>
 <div class="grid2">
 <button onclick="openPost('Post Work')">📋<br>Post Work</button>
@@ -56,7 +62,7 @@ input,select,textarea{width:calc(100% - 24px);margin:8px 12px;padding:12px;borde
 </div>
 <div class="officeCard"><b>📄 My Posts</b><div id="myPosts" style="font-size:13px;color:#aaa;margin-top:6px">No posts yet.</div></div>
 <div class="officeCard"><b>💬 My Chats</b><div style="font-size:13px;color:#aaa;margin-top:6px">No chats yet. Accept a Task to open chat.</div><br><button class="btn" onclick="openAda()">✦ Ask ADA</button></div>
-</div><!-- POST FORM -->
+                      </div><!-- POST FORM — RETAIN AS IS -->
 <div class="page" id="postPage"><div class="pagehead"><span onclick="closePage('postPage')">←</span><b id="postTitle">Post Work</b></div><div class="pagebody">
 <label>Title</label><input id="pTitle" placeholder="e.g. Plumbing Fix">
 <label>Location</label><input id="pLoc" placeholder="e.g. Abuja, NG">
@@ -65,7 +71,7 @@ input,select,textarea{width:calc(100% - 24px);margin:8px 12px;padding:12px;borde
 <button class="btn" style="margin:12px" onclick="submitPost()">Submit — Uses KEYS</button>
 <small style="padding:0 12px;color:#aaa">Goes to Admin for approval → Then Live Market.</small>
 </div></div>
-<!-- RENT ME — NO TITLE — SINGLE / GROUP -->
+<!-- RENT ME — NO TITLE — SINGLE / GROUP — UPLOAD AS IS -->
 <div class="page" id="rentPage"><div class="pagehead"><span onclick="closePage('rentPage')">←</span><b>Rent Me</b></div><div class="pagebody">
 <label>Choose Type:</label><br>
 <button class="chip on" id="chipSingle" onclick="setRentType('Single')">👤 Single</button>
@@ -89,23 +95,22 @@ input,select,textarea{width:calc(100% - 24px);margin:8px 12px;padding:12px;borde
 </div></div>
 <!-- KEY SHOP PAGE — OPENS FROM KEY SHOP BUTTON -->
 <div class="page" id="keyShopPage"><div class="pagehead"><span onclick="closePage('keyShopPage')">←</span><b>Key Shop</b></div><div class="pagebody">
-<div style="display:flex;gap:12px"><div><b>Alive Key Shop</b><br><small style="color:#2ecc71">● Verified • Abuja, NG</small><br><small>Official shop for KEYS. Favourite shop for Alive users.</small></div></div>
+<div><b>Alive Key Shop</b><br><small style="color:#2ecc71">● Verified • Abuja, NG</small><br><small>Official shop for KEYS.</small></div>
 <h3>Packages (Ad — Contact Shop)</h3>
-<div style="border:1px solid #333;border-radius:12px;padding:12px;margin:8px 0"><b>1 KEY Pack</b><br><small>For 1 task. Favourable for first-time users.</small><br><button class="btn2" onclick="toast('Key Shop contacted. Chairman sets price.')">Enquire — 1 KEY</button></div>
-<div style="border:1px solid #333;border-radius:12px;padding:12px;margin:8px 0"><b>5 KEYS Pack</b><br><small>For 5 tasks. Organised for regular users.</small><br><button class="btn2" onclick="toast('Key Shop contacted. Chairman sets price.')">Enquire — 5 KEYS</button></div>
-<div style="border:1px solid #333;border-radius:12px;padding:12px;margin:8px 0"><b>10 KEYS Pack</b><br><small>For 10 tasks. Best value.</small><br><button class="btn2" onclick="toast('Key Shop contacted. Chairman sets price.')">Enquire — 10 KEYS</button></div>
-<small style="color:#aaa">Price set by Chairman in Admin Dashboard.</small>
+<div style="border:1px solid #333;border-radius:12px;padding:12px;margin:8px 0"><b>1 KEY Pack</b><br><small>For 1 task.</small><br><button class="btn2" onclick="toast('Key Shop contacted. Chairman sets price.')">Enquire — 1 KEY</button></div>
+<div style="border:1px solid #333;border-radius:12px;padding:12px;margin:8px 0"><b>5 KEYS Pack</b><br><small>For 5 tasks.</small><br><button class="btn2" onclick="toast('Key Shop contacted. Chairman sets price.')">Enquire — 5 KEYS</button></div>
+<div style="border:1px solid #333;border-radius:12px;padding:12px;margin:8px 0"><b>10 KEYS Pack</b><br><small>For 10 tasks.</small><br><button class="btn2" onclick="toast('Key Shop contacted. Chairman sets price.')">Enquire — 10 KEYS</button></div>
 </div></div>
 <!-- JOIN CLUB — OPENS FROM JOIN CLUB BUTTON -->
 <div class="page" id="joinClubPage"><div class="pagehead"><span onclick="closePage('joinClubPage')">←</span><b>Join Club</b></div><div class="pagebody">
-<p>Choose a club. Gender rule: Men open Mens only. Women open Womens only. Mixed is for both.</p>
+<p>Choose a club. Algorithm uses gender you gave at Sign Up. Men open Mens only. Women open Womens only. Mixed is for both.</p>
 <button class="btn" style="margin:8px 0" onclick="tryOpenClub('Mens')">👨 Mens Club — Men Only</button>
 <button class="btn" style="margin:8px 0" onclick="tryOpenClub('Womens')">👩 Womens Club — Women Only</button>
 <button class="btn" style="margin:8px 0" onclick="tryOpenClub('Mixed')">👥 Mixed / General Club — Both Male + Female</button>
-<small style="color:#aaa">Set your Gender in My Profile first.</small>
+<small style="color:#aaa">Gender is from Sign Up, not from My Office.</small>
 </div></div>
 <!-- CLUB CHAT — FULL SCREEN -->
-<div class="chat" id="clubChat"><div class="chathead"><span onclick="closeClub()">←</span><div><b id="clubTitle">Mens Club</b><br><small style="color:#2ecc71">● Members online</small></div></div><div class="msgs" id="clubMsgs"><div class="clubMsg">Welcome to the club! Say hello. Be respectful.</div></div><div class="chatbar"><label style="background:#333;color:#fff;padding:10px;border-radius:50%;cursor:pointer">📎<input type="file" id="clubFile" style="display:none" onchange="shareClubFile(this)"></label><button class="micBtn" id="clubMic" onclick="clubVoice()">🎤</button><input id="clubInput" placeholder="Type message..."><button onclick="sendClub()" style="background:#D4AF37;border:0;padding:10px 16px;border-radius:20px;font-weight:800">Send</button></div></div><!-- FOLDER -->
+<div class="chat" id="clubChat"><div class="chathead"><span onclick="closeClub()">←</span><div><b id="clubTitle">Mens Club</b><br><small style="color:#2ecc71">● Members online</small></div></div><div class="msgs" id="clubMsgs"><div class="clubMsg">Welcome to the club! Say hello. Be respectful.</div></div><div class="chatbar"><label style="background:#333;color:#fff;padding:10px;border-radius:50%;cursor:pointer">📎<input type="file" id="clubFile" style="display:none" onchange="shareClubFile(this)"></label><button class="micBtn" id="clubMic" onclick="clubVoice()">🎤</button><input id="clubInput" placeholder="Type message..."><button onclick="sendClub()" style="background:#D4AF37;border:0;padding:10px 16px;border-radius:20px;font-weight:800">Send</button></div></div><!-- FOLDER — RETAIN AS IS, DO NOT TOUCH -->
 <div class="drawer" id="drawer"><b>☰ Folder</b><br><br>
 <button onclick="toggleTheme()">🌗 Dark / White Theme</button>
 <button onclick="openPage('about')">About Us</button>
@@ -144,18 +149,19 @@ let filter='';let currentPost='Post Work';let rentType='Single';let currentClub=
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3000)}
 function syncKeys(){document.querySelectorAll('.keysVal').forEach(el=>el.textContent=keys)}
 function showPage(n){document.getElementById('page1').classList.toggle('show',n===1);document.getElementById('page2').classList.toggle('show',n===2);document.getElementById('tab1').classList.toggle('on',n===1);document.getElementById('tab2').classList.toggle('on',n===2);window.scrollTo(0,0)}
-function render(){syncKeys();document.getElementById('workers').innerHTML=workers.map(w=>`<div class="w"><b>${w}</b><br><small style="color:#2ecc71">● Online</small></div>`).join('');let jobs=allJobs.filter(j=>(j.skill+j.loc+j.name).toLowerCase().includes(filter)).slice(0,6);document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="card"><img src="${j.img}"><br><b>${j.name} • ${j.skill}</b><br><small>${j.loc} • Offering: ${j.price}</small><br><button class="btn" onclick="accept('${j.skill}')">Accept Task — KEYS</button><button class="btn2" onclick="recommend('${j.skill}')">Recommend — FREE</button></div>`).join('');let g=localStorage.getItem('aliveGender')||'';if(g)document.getElementById('myGender').value=g;}
+function render(){syncKeys();document.getElementById('workers').innerHTML=workers.map(w=>`<div class="w"><b>${w}</b><br><small style="color:#2ecc71">● Online</small></div>`).join('');let jobs=allJobs.filter(j=>(j.skill+j.loc+j.name).toLowerCase().includes(filter)).slice(0,6);document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="card"><img src="${j.img}"><br><b>${j.name} • ${j.skill}</b><br><small>${j.loc} • Offering: ${j.price}</small><br><button class="btn" onclick="accept('${j.skill}')">Accept Task — KEYS</button><button class="btn2" onclick="recommend('${j.skill}')">Recommend — FREE</button></div>`).join('')}
 function search(v){filter=v.toLowerCase();render()}
 function accept(s){if(keys<=0){toast('Low KEYS! Visit Key Shop in My Office.');return}keys--;localStorage.setItem('aliveKeys',keys);render();toast(s+' Accepted! KEYS deducted. KEYS left: '+keys)}
 function recommend(s){toast('Recommended '+s+'! Thank you. Recommend is FREE.')}
-function saveGender(){let g=document.getElementById('myGender').value;localStorage.setItem('aliveGender',g);toast('Gender saved: '+g+'. You can now open Clubs.')}
 function openPost(t){if(t==='Rent Me'){document.getElementById('rentPage').classList.add('open');return}currentPost=t;document.getElementById('postTitle').textContent=t;document.getElementById('postPage').classList.add('open')}
 function submitPost(){let title=document.getElementById('pTitle').value.trim();if(!title)return toast('Enter Title first.');if(keys<=0){toast('Low KEYS! Visit Key Shop first.');return}keys--;localStorage.setItem('aliveKeys',keys);render();document.getElementById('myPosts').innerHTML+=`<div style="border-top:1px solid #333;padding:8px 0"><b>${currentPost}: ${title}</b><br><small>${document.getElementById('pLoc').value||''} • ${document.getElementById('pPrice').value||''} • Pending Admin Approval</small></div>`;closePage('postPage');toast(currentPost+' submitted! Goes to Admin.');showPage(2)}
 function setRentType(t){rentType=t;document.getElementById('chipSingle').classList.toggle('on',t==='Single');document.getElementById('chipGroup').classList.toggle('on',t==='Group');document.getElementById('rentSingle').style.display=t==='Single'?'block':'none';document.getElementById('rentGroup').style.display=t==='Group'?'block':'none'}
 function checkVideo(inp){let f=inp.files[0];if(!f)return;let v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{window.URL.revokeObjectURL(v.src);if(v.duration>65){toast('Video too long! Please upload max 1 minute.');inp.value='';}else{toast('Video OK: '+Math.round(v.duration)+' seconds. Good.')}};v.src=URL.createObjectURL(f)}
 function submitRent(){if(rentType==='Single'){if(!document.getElementById('rLoc').value.trim())return toast('Enter Location for Single.');if(!document.getElementById('rPrice').value.trim())return toast('Enter Price for Single.');}else{if(!document.getElementById('rgCount').value)return toast('Enter How Many Customers for Group.');if(!document.getElementById('rgFrom').value||!document.getElementById('rgTo').value)return toast('Enter Validity Period From and To dates.');}if(keys<=0){toast('Low KEYS! Visit Key Shop first.');return}keys--;localStorage.setItem('aliveKeys',keys);render();let txt=rentType==='Single'?'Rent Me — Single: '+document.getElementById('rLoc').value+' • '+document.getElementById('rPrice').value:'Rent Me — Group: '+document.getElementById('rgCount').value+' customers • '+document.getElementById('rgFrom').value+' to '+document.getElementById('rgTo').value;document.getElementById('myPosts').innerHTML+=`<div style="border-top:1px solid #333;padding:8px 0"><b>${txt}</b><br><small>Pending Admin Approval • 1-min Video</small></div>`;closePage('rentPage');toast('Rent Me ('+rentType+') submitted! Goes to Admin.');showPage(2)}
 function openJoinClub(){document.getElementById('joinClubPage').classList.add('open')}
-function tryOpenClub(club){let g=localStorage.getItem('aliveGender')||document.getElementById('myGender').value;if(!g){toast('Please select your Gender in My Profile first.');showPage(2);closePage('joinClubPage');return}if(club==='Mens'&&g!=='Male'){toast('Sorry — Mens Club is for Men only. You are Female. Open Womens or Mixed.');return}if(club==='Womens'&&g!=='Female'){toast('Sorry — Womens Club is for Women only. You are Male. Open Mens or Mixed.');return}currentClub=club;closePage('joinClubPage');document.getElementById('clubTitle').textContent=club==='Mixed'?'Mixed / General Club':club+' Club';document.getElementById('clubChat').classList.add('open')}
+// CLUB ACCESS — ALGORITHM USES GENDER FROM SIGN UP — NOT FROM MY OFFICE
+function getSignupGender(){return localStorage.getItem('aliveSignupGender')||localStorage.getItem('aliveGender')||''}
+function tryOpenClub(club){let g=getSignupGender();if(!g){toast('Please complete Sign Up first. Algorithm uses gender you gave at Sign Up to grant Club access.');closePage('joinClubPage');return}if(club==='Mens'&&g!=='Male'){toast('Sorry — Mens Club is for Men only. Your Sign Up gender is Female. Open Womens or Mixed.');return}if(club==='Womens'&&g!=='Female'){toast('Sorry — Womens Club is for Women only. Your Sign Up gender is Male. Open Mens or Mixed.');return}currentClub=club;closePage('joinClubPage');document.getElementById('clubTitle').textContent=club==='Mixed'?'Mixed / General Club':club+' Club';document.getElementById('clubChat').classList.add('open')}
 function closeClub(){document.getElementById('clubChat').classList.remove('open')}
 function sendClub(){let inp=document.getElementById('clubInput');let t=inp.value.trim();if(!t)return;document.getElementById('clubMsgs').innerHTML+=`<div class="clubMsg" style="margin-left:auto">${t}</div>`;inp.value='';document.getElementById('clubMsgs').scrollTop=9999}
 function shareClubFile(inp){let f=inp.files[0];if(!f)return;let url=URL.createObjectURL(f);let isImg=f.type.startsWith('image/');document.getElementById('clubMsgs').innerHTML+=`<div class="clubMsg" style="margin-left:auto">📎 Shared: ${f.name}<br>${isImg?`<img src="${url}" style="width:100%;border-radius:8px">`:`<a href="${url}" target="_blank" style="color:#D4AF37">Open File</a>`}</div>`;document.getElementById('clubMsgs').scrollTop=9999;toast('File shared in '+currentClub+' Club.')}
@@ -171,12 +177,12 @@ function openAda(){document.getElementById('adaChat').classList.add('open')}func
 function adaBrain(q){let l=q.toLowerCase().trim();
 if(l.includes('how are you')||l==='hi'||l==='hello')return "I am very well, thank you! How are you? How may I favour you with help on Alive today?";
 if(l.includes('who are you'))return "I am ADA, your Alive assistant. I organise your Alive journey step by step.";
-if(l.includes('recommend'))return "Recommend is FREE — 0 KEYS. It is a favour to share a worker with others. Accept costs KEYS set by Chairman.";
+if(l.includes('recommend'))return "Recommend is FREE — 0 KEYS. Accept costs KEYS set by Chairman.";
 if(l.includes('accept'))return "To accept: Tap Accept Task. It costs KEYS.";
-if(l.includes('key'))return "KEYS: Accept costs KEYS. Recommend is FREE. Visit the Key Shop in My Office to enquire.";
-if(l.includes('post'))return "To post: Go to My Office, choose Post Work, organise your form, use KEYS, and it goes to Admin for approval.";
-if(l.includes('rent'))return "Rent Me: No Title. Choose Single or Group. Single needs Location, Price, Description and a one-minute video. Group also needs how many customers and validity period from date to date.";
-if(l.includes('club'))return "Join Club: Tap Join Club, choose Mens, Womens or Mixed. Men open Mens only, women open Womens only, Mixed is for both.";
+if(l.includes('key')||l.includes('wallet'))return "Your KEY WALLET in My Profile shows your available KEYS. Accept costs KEYS. Recommend is FREE. Visit Key Shop to enquire.";
+if(l.includes('post'))return "To post: Go to My Office, choose Post Work, organise your form, use KEYS, and it goes to Admin.";
+if(l.includes('rent'))return "Rent Me: No Title. Choose Single or Group. Single needs Location, Price, Description and a one-minute video upload. Group also needs how many customers and validity period.";
+if(l.includes('club'))return "Join Club: Algorithm uses gender you gave at Sign Up. Men open Mens only, women open Womens only, Mixed is for both.";
 if(l.includes('sos'))return "SOS is for a real emergency only. Tap SOS at the top right or in the Folder. Call 112 first if you are in danger.";
 if(l.includes('pay')||l.includes('money'))return "Alive does NOT hold job money — No Escrow. The employer pays the worker DIRECTLY — Bank, Opay or Cash.";
 return "I understand: '"+q+"'. In correct British English — Accept costs KEYS, Recommend is FREE.";}
