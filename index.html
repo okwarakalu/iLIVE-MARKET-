@@ -1,29 +1,29 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Alive General Market — Page 1 Fixed All</title>
+<title>Alive General Market — Page 1 Only Fixes</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0B0B0C;color:#fff;padding-top:168px}
 body.white{background:#F7F7F5;color:#111}
-/* FIXED — NO STICKY, NO SHAKING */
 .top{position:fixed;top:0;left:0;right:0;background:#111;padding:12px;text-align:center;font-weight:900;z-index:100;height:44px}
 body.white .top{background:#0A3D2A;color:#fff}
 .menu{position:absolute;left:10px;top:8px;background:#D4AF37;border:0;padding:6px 10px;border-radius:8px;font-weight:800}.sos{position:absolute;right:10px;top:8px;background:#E53935;color:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:11px;font-weight:800}
 .bar{padding:0;display:flex;gap:8px;align-items:center}.gold{background:#D4AF37;color:#000;padding:3px 10px;border-radius:12px;font-weight:800;font-size:12px}
 input.search{width:100%;margin:8px 0;padding:12px;border-radius:10px;border:1px solid #333;background:#1A1A1C;color:#fff}body.white input.search{background:#fff;color:#111}
 .fixed{position:fixed;top:44px;left:0;right:0;background:#0B0B0C;z-index:90;padding:8px 12px 10px;border-bottom:1px solid #222;height:124px}body.white .fixed{background:#F7F7F5;border-bottom:1px solid #ddd}
-.workers{display:flex;gap:12px;overflow:auto;padding-top:8px}.w{text-align:center;min-width:68px;flex-shrink:0}.w img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #2ecc71}
+/* WORKERS — NO PHOTOS — TEXT ONLY */
+.workers{display:flex;gap:8px;overflow:auto;padding-top:8px}.w{text-align:center;min-width:78px;flex-shrink:0;background:#1A1A1C;border:1px solid #333;border-radius:20px;padding:8px 6px}body.white .w{background:#fff;border:1px solid #ddd}
 .scroll{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:90px}
 .card{background:#1A1A1C;border:1px solid #333;border-radius:12px;padding:10px}body.white .card{background:#fff;border:1px solid #ddd}.card img{width:100%;height:80px;object-fit:cover;border-radius:8px}.card small{color:#aaa;font-size:11px}body.white .card small{color:#666}
 .btn{background:#D4AF37;color:#000;border:0;padding:10px;border-radius:8px;font-weight:800;width:100%;font-size:12px;margin-top:6px}.btn2{background:transparent;color:#D4AF37;border:1px solid #D4AF37;padding:8px;border-radius:8px;width:100%;font-size:12px;margin-top:6px}
 .ada{background:#D4AF37;color:#000;border:0;padding:6px 10px;border-radius:20px;font-weight:800;font-size:12px}
 .bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#000;border-top:1px solid #333;z-index:100}body.white .bottom{background:#fff}.bottom button{flex:1;padding:14px;background:none;border:0;color:#888;font-weight:800}.bottom button.on{color:#D4AF37}
 .drawer{position:fixed;top:0;left:-280px;width:270px;height:100%;background:#111;transition:.3s;padding:16px;z-index:200;overflow:auto}body.white .drawer{background:#fff;color:#111}.drawer.open{left:0}.drawer button{display:block;width:100%;text-align:left;padding:12px;background:none;border:0;color:inherit;border-bottom:1px solid #222}.drawer a{display:block;padding:12px;background:#1A1A1C;border-radius:8px;margin:6px 0;color:#fff;text-decoration:none;text-align:center;font-weight:700}body.white .drawer a{background:#eee;color:#111}
-.drawer input{width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#222;color:#fff;margin:6px 0}
 .page{position:fixed;inset:0;background:#0B0B0C;display:none;flex-direction:column;z-index:300;overflow:auto}body.white .page{background:#F7F7F5;color:#111}.page.open{display:flex}.pagehead{padding:14px;background:#111;display:flex;gap:10px;align-items:center}body.white .pagehead{background:#0A3D2A;color:#fff}.pagebody{padding:16px;line-height:1.6;font-size:14px}
 .chat{position:fixed;inset:0;background:#0B0B0C;display:none;flex-direction:column;z-index:400}.chat.open{display:flex}.chathead{padding:12px;background:#111;display:flex;gap:10px;align-items:center}.msgs{flex:1;padding:12px;overflow:auto}.msg{background:#1A1A1C;padding:10px;border-radius:10px;margin:8px 0;max-width:85%}.msg.ada{background:#D4AF37;color:#000}.chatbar{display:flex;gap:8px;padding:10px;background:#111;align-items:center}.chatbar input{flex:1;padding:12px;border-radius:20px;border:0}
 .toast{position:fixed;top:70px;left:12px;right:12px;background:#2E7D32;color:#fff;padding:12px;border-radius:10px;display:none;z-index:500}
 .sub{display:none}.sub.open{display:block}
-.micBtn{background:#D4AF37;border:0;width:44px;height:44px;border-radius:50%;font-size:18px}.micBtn.listening{background:#E53935;color:#fff}
+.micBtn{background:#D4AF37;border:0;width:44px;height:44px;border-radius:50%;font-size:18px}.micBtn.rec{background:#E53935;color:#fff;animation:pulse 1s infinite}@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.recBar{display:none;padding:8px 12px;background:#E53935;color:#fff;text-align:center;font-size:13px;font-weight:700}.recBar.on{display:block}
 </style></head><body>
 <div class="top"><button class="menu" onclick="openDrawer()">☰</button>ALIVE GENERAL MARKET<button class="sos" onclick="sos()">SOS</button></div>
 <div id="toast" class="toast"></div>
@@ -53,30 +53,20 @@ input.search{width:100%;margin:8px 0;padding:12px;border-radius:10px;border:1px 
 <a href="mailto:?subject=Join Alive&body=Join Alive — https://ilive-market.vercel.app/">📧 Email</a>
 <a href="sms:?body=Join Alive — https://ilive-market.vercel.app/">💬 SMS</a>
 </div>
-<div style="border:1px solid #D4AF37;border-radius:10px;padding:10px;margin-top:10px"><b>👑 Chairman: Set KEYS per Task</b><br><small style="color:#aaa">NOT hard coded. Chairman sets in Control Room.</small><input id="chairKeys" type="number" min="1" max="20" value="1"><button style="background:#D4AF37;color:#000;border:0;padding:10px;border-radius:8px;width:100%;font-weight:800" onclick="saveChairKeys()">SAVE — Chairman Setting</button><div id="chairInfo" style="font-size:12px;color:#aaa;margin-top:6px"></div></div>
-<button onclick="alert('Background Update — Page 2')">Background Update</button>
 <button onclick="sos()">🆘 SOS Emergency</button>
 <button onclick="closeDrawer()">← Close Folder</button></div>
 
 <div class="page" id="about"><div class="pagehead"><span onclick="closePage('about')">←</span><b>About Us — Alive General Market</b></div><div class="pagebody"><h3>What is Alive?</h3><p>Nigerian marketplace — Post tasks, hire workers, sell property, sell products, rent people, hire people.</p><p>Live Market: 6 tasks at once. Accept or Recommend.<br>My Office: Your KEYS, posts, chats.<br>Ask ADA: Reads, listens, speaks.</p><h3>No Escrow</h3><p>Alive does NOT hold job money. Employer pays Worker DIRECTLY — Bank / Opay / Cash.</p></div></div>
-<div class="page" id="keysPage"><div class="pagehead"><span onclick="closePage('keysPage')">←</span><b>Uses of KEYS</b></div><div class="pagebody"><h3>What Are KEYS?</h3><p>KEYS is the only way to do a task. KEYS is not money, not crypto. Number of KEYS per task is set by Chairman / CEO in Control Room — NOT hard coded.</p><p id="keysList"></p><h3>Algorithm</h3><p>Chairman sets KEYS per Task → You buy KEYS → You post → System checks KEYS → If 0 → Low KEYS → If enough → Deduct KEYS set by Chairman → Goes to Admin → Admin approves → Live Market → Accept → Chat opens.</p></div></div>
+<div class="page" id="keysPage"><div class="pagehead"><span onclick="closePage('keysPage')">←</span><b>Uses of KEYS</b></div><div class="pagebody"><h3>What Are KEYS?</h3><p>KEYS is the only way to do a task. KEYS is not money, not crypto. Number of KEYS per task is set by Chairman in Chairman Admin Dashboard — separate link, not in this portal.</p><p>Post Work — KEYS<br>Post Errand — KEYS<br>Sell Property — KEYS<br>Sell Product — KEYS<br>Rent Me / Hire Me — KEYS<br>Accept Task — KEYS<br>Recommend — FREE, 0 KEYS</p></div></div>
 
-<div class="chat" id="adaChat"><div class="chathead"><span onclick="closeAda()">←</span><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><div><b>ADA — Alive Assistant</b><br><small style="color:#2ecc71">● Online • Reads + Listens + Speaks</small></div></div><div class="msgs" id="adaMsgs"><div class="msg ada">Hello! I am ADA. I read and understand. Type or tap 🎤 and speak.</div></div><div class="chatbar"><button class="micBtn" id="adaMic" onclick="voiceAda()">🎤</button><input id="adaInput" placeholder="Type or speak to ADA..."><button onclick="sendAda()" style="background:#D4AF37;border:0;padding:10px 16px;border-radius:20px;font-weight:800">Send</button></div></div>
+<div class="chat" id="adaChat"><div class="chathead"><span onclick="closeAda()">←</span><div><b>ADA — Alive Assistant</b><br><small style="color:#2ecc71">● Online • Reads + Listens + Speaks</small></div></div><div class="recBar" id="recBar">🔴 Recording... <span id="recTime">0s</span> — Tap 🎤 again to STOP and send to ADA</div><div class="msgs" id="adaMsgs"><div class="msg ada">Hello! I am ADA. Type or tap 🎤 to record your voice. I will listen, understand, and reply accurately.</div></div><div class="chatbar"><button class="micBtn" id="adaMic" onclick="voiceAda()">🎤</button><input id="adaInput" placeholder="Type or speak to ADA..."><button onclick="sendAda()" style="background:#D4AF37;border:0;padding:10px 16px;border-radius:20px;font-weight:800">Send</button></div></div>
 
 <div class="bottom"><button class="on">LIVE MARKET</button><button onclick="alert('Page 2 — My Office — Coming after Page 1 approved')">MY OFFICE</button></div>
 
 <script>
-// === KEYS PER TASK — FROM CHAIRMAN CONTROL ROOM — NOT HARD CODED ===
-let keysPerTask=parseInt(localStorage.getItem('chairmanKeysPerTask')||'1');
 let keys=parseInt(localStorage.getItem('aliveKeys')||'2');
-// === BLACK AFRICAN NIGERIAN PHOTOS ONLY — No white person ===
-let workers=[
-['Plumber','https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200'],
-['Barber','https://images.unsplash.com/photo-1531384441138-2736e62e0919?w=200'],
-['Electrician','https://images.unsplash.com/photo-1595152772835-219674b2a8a6?w=200'],
-['Tailor','https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200'],
-['Driver','https://images.unsplash.com/photo-1504257432389-52343af06ae3?w=200']];
-// Task cards use work/tools photos — no white faces
+// WORKERS — SKILLS ONLY — NO PHOTOS
+let workers=['Plumber','Barber','Electrician','Tailor','Driver'];
 let allJobs=[
 {name:'Ibrahim',skill:'Roof Repairs',loc:'Lagos, NG',price:'₦25,000',img:'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=400'},
 {name:'Aisha',skill:'Plumbing Fix',loc:'Abuja, NG',price:'₦18,000',img:'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=400'},
@@ -88,16 +78,12 @@ let filter='';
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3000)}
 function render(){
 document.getElementById('keys').textContent=keys;
-document.getElementById('chairKeys').value=keysPerTask;
-document.getElementById('chairInfo').textContent='Current: Accept costs '+keysPerTask+' KEY'+(keysPerTask>1?'S':'')+' — Set by Chairman. Recommend is FREE.';
-document.getElementById('workers').innerHTML=workers.map(w=>`<div class="w"><img src="${w[1]}"><br><b>${w[0]}</b><br><small style="color:#2ecc71">● Online</small></div>`).join('');
+document.getElementById('workers').innerHTML=workers.map(w=>`<div class="w"><b>${w}</b><br><small style="color:#2ecc71">● Online</small></div>`).join('');
 let jobs=allJobs.filter(j=>(j.skill+j.loc+j.name).toLowerCase().includes(filter)).slice(0,6);
-document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="card"><img src="${j.img}"><br><b>${j.name} • ${j.skill}</b><br><small>${j.loc} • Offering: ${j.price}</small><br><button class="btn" onclick="accept('${j.skill}')">Accept Task — ${keysPerTask} KEY${keysPerTask>1?'S':''}</button><button class="btn2" onclick="recommend('${j.skill}')">Recommend — FREE</button></div>`).join('');
-document.getElementById('keysList').innerHTML=`Post Work — ${keysPerTask} KEY${keysPerTask>1?'S':''}<br>Post Errand — ${keysPerTask} KEY${keysPerTask>1?'S':''}<br>Sell Property — ${keysPerTask} KEY${keysPerTask>1?'S':''}<br>Sell Product — ${keysPerTask} KEY${keysPerTask>1?'S':''}<br>Rent Me / Hire Me — ${keysPerTask} KEY${keysPerTask>1?'S':''}<br>Accept Task — ${keysPerTask} KEY${keysPerTask>1?'S':''} (Set by Chairman)<br>Recommend — FREE, 0 KEYS`;
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="card"><img src="${j.img}"><br><b>${j.name} • ${j.skill}</b><br><small>${j.loc} • Offering: ${j.price}</small><br><button class="btn" onclick="accept('${j.skill}')">Accept Task — KEYS</button><button class="btn2" onclick="recommend('${j.skill}')">Recommend — FREE</button></div>`).join('');
 }
-function saveChairKeys(){let v=parseInt(document.getElementById('chairKeys').value);if(!v||v<1)return alert('Enter 1 or more');keysPerTask=v;localStorage.setItem('chairmanKeysPerTask',v);render();toast('Chairman Saved! Accept now costs '+v+' KEY'+(v>1?'S':'')+'.');}
 function search(v){filter=v.toLowerCase();render()}
-function accept(s){if(keys<keysPerTask){toast('Low KEYS! Need '+keysPerTask+' KEYS. Go to Key Shop. You have '+keys);return}keys-=keysPerTask;localStorage.setItem('aliveKeys',keys);render();toast(s+' Accepted! '+keysPerTask+' KEY'+(keysPerTask>1?'S':'')+' deducted. KEYS left: '+keys)}
+function accept(s){if(keys<=0){toast('Low KEYS! Go to Key Shop in My Office.');return}keys--;localStorage.setItem('aliveKeys',keys);render();toast(s+' Accepted! KEYS deducted. KEYS left: '+keys)}
 function recommend(s){toast('Recommended '+s+'! Thank you. Recommend is FREE, 0 KEYS used.')}
 function sos(){if(confirm('SOS Emergency? Tap OK to alert nearest workers.'))toast('SOS Sent! Nearest workers alerted. Call 112 if in danger.')}
 function openDrawer(){document.getElementById('drawer').classList.add('open')}function closeDrawer(){document.getElementById('drawer').classList.remove('open')}
@@ -110,16 +96,44 @@ function openAda(){document.getElementById('adaChat').classList.add('open')}func
 function adaBrain(q){let l=q.toLowerCase().trim();
 if(l.includes('how are you')||l==='hi'||l==='hello')return "I am fine, thank you! How are you? How can I help you with Alive today?";
 if(l.includes('who are you'))return "I am ADA, your Alive assistant.";
-if(l.includes('recommend'))return "Recommend is FREE — 0 KEYS. Accept costs "+keysPerTask+" KEY"+(keysPerTask>1?'S':'')+" set by Chairman.";
-if(l.includes('accept'))return "To Accept: Tap Accept Task. It costs "+keysPerTask+" KEY"+(keysPerTask>1?'S':'')+" set by Chairman.";
-if(l.includes('key'))return "KEYS: Accept costs "+keysPerTask+" KEY"+(keysPerTask>1?'S':'')+" set by Chairman. Recommend is FREE. Buy KEYS in Key Shop.";
-if(l.includes('post'))return "To post: Go to My Office → Post Work → Fill form → Uses KEYS set by Chairman → Goes to Admin → Then Live Market.";
+if(l.includes('recommend'))return "Recommend is FREE — 0 KEYS. Accept costs KEYS set by Chairman in Admin Dashboard.";
+if(l.includes('accept'))return "To Accept: Tap Accept Task. It costs KEYS set by Chairman. If you have enough KEYS, it deducts and opens chat.";
+if(l.includes('key'))return "KEYS: Accept costs KEYS set by Chairman. Recommend is FREE. Buy KEYS in Key Shop.";
+if(l.includes('post'))return "To post: Go to My Office → Post Work → Fill form → Uses KEYS → Goes to Admin → Then Live Market.";
 if(l.includes('sos'))return "SOS is for real emergency only. Tap SOS top-right or in Folder. Call 112 first if in danger.";
 if(l.includes('pay')||l.includes('money'))return "Alive does NOT hold job money — No Escrow. Employer pays Worker DIRECTLY — Bank / Opay / Cash.";
-return "I understand: '"+q+"'. Accept costs "+keysPerTask+" KEY"+(keysPerTask>1?'S':'')+" set by Chairman, Recommend is FREE.";}
+return "I understand: '"+q+"'. Accept costs KEYS, Recommend is FREE. Tell me which one you want step-by-step.";}
 function speakAda(t){try{let u=new SpeechSynthesisUtterance(t);u.lang='en-NG';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function sendAda(txt){let inp=document.getElementById('adaInput');let q=(txt||inp.value).trim();if(!q)return;let box=document.getElementById('adaMsgs');box.innerHTML+=`<div class="msg" style="margin-left:auto">${q}</div>`;if(!txt)inp.value='';box.innerHTML+=`<div class="msg ada" id="typing">ADA is typing...</div>`;box.scrollTop=box.scrollHeight;setTimeout(()=>{document.getElementById('typing').remove();let a=adaBrain(q);box.innerHTML+=`<div class="msg ada">${a}</div>`;box.scrollTop=box.scrollHeight;speakAda(a)},800);}
-function voiceAda(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice not supported. Type your question.');return}let rec=new SR();rec.lang='en-NG';let btn=document.getElementById('adaMic');btn.classList.add('listening');btn.textContent='🔴';toast('🎤 Listening... Speak now');rec.onresult=(e)=>{let t=e.results[0][0].transcript;btn.classList.remove('listening');btn.textContent='🎤';document.getElementById('adaMsgs').innerHTML+=`<div class="msg" style="margin-left:auto">🎤 Voice: ${t}</div>`;sendAda(t)};rec.onerror=()=>{btn.classList.remove('listening');btn.textContent='🎤';toast('Could not hear. Try again or type.')};rec.onend=()=>{btn.classList.remove('listening');btn.textContent='🎤'};rec.start();}
+// === ADA AUDIO RECORD — Record → Listen → Understand → Respond ===
+let isRec=false, mediaRec=null, recChunks=[], recTimer=null, recSecs=0, recStream=null, recog=null;
+async function voiceAda(){
+let btn=document.getElementById('adaMic');let bar=document.getElementById('recBar');
+if(isRec){ // STOP
+isRec=false;btn.classList.remove('rec');btn.textContent='🎤';bar.classList.remove('on');clearInterval(recTimer);
+try{if(mediaRec&&mediaRec.state!=='inactive')mediaRec.stop()}catch(e){}
+try{if(recog)recog.stop()}catch(e){}
+try{if(recStream)recStream.getTracks().forEach(t=>t.stop())}catch(e){}
+toast('Recording stopped. ADA is listening...');return;}
+// START RECORD
+try{
+recStream=await navigator.mediaDevices.getUserMedia({audio:true});
+mediaRec=new MediaRecorder(recStream);recChunks=[];
+mediaRec.ondataavailable=e=>{if(e.data.size>0)recChunks.push(e.data)};
+mediaRec.onstop=()=>{let blob=new Blob(recChunks,{type:'audio/webm'});let url=URL.createObjectURL(blob);let box=document.getElementById('adaMsgs');box.innerHTML+=`<div class="msg" style="margin-left:auto">🎤 Voice Note — <audio controls src="${url}" style="width:100%"></audio><br><small>ADA listened to your recording.</small></div>`;box.scrollTop=box.scrollHeight;};
+mediaRec.start();isRec=true;recSecs=0;btn.classList.add('rec');btn.textContent='⏹️';bar.classList.add('on');
+recTimer=setInterval(()=>{recSecs++;document.getElementById('recTime').textContent=recSecs+'s'},1000);
+// ALSO listen live with SpeechRecognition for accurate text — longer, no instant error
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){recog=new SR();recog.lang='en-NG';recog.continuous=true;recog.interimResults=false;recog.maxAlternatives=1;
+recog.onresult=(e)=>{let t=e.results[e.results.length-1][0].transcript;sendAda(t);};
+recog.onerror=(e)=>{if(e.error==='no-speech'||e.error==='audio-capture'){ /* keep recording, do not show Could not hear immediately */ }};
+recog.onend=()=>{if(isRec){try{recog.start()}catch(e){}}};
+try{recog.start()}catch(e){}
+}
+toast('🔴 Recording... Speak now. Tap 🎤 again to STOP.');
+}catch(err){isRec=false;btn.classList.remove('rec');bar.classList.remove('on');toast('Microphone blocked. Allow microphone in browser, or type your question.');}
+}
 document.getElementById('adaInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendAda()});
 render();
 </script></body></html>
