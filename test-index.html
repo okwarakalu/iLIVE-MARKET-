@@ -29,11 +29,42 @@ input,select,textarea{width:calc(100% - 24px);margin:8px 12px;padding:12px;borde
 .chip{display:inline-block;padding:8px 14px;border-radius:20px;border:1px solid #D4AF37;margin:4px;background:transparent;color:#fff}.chip.on{background:#D4AF37;color:#000}
 .clubMsg{background:#1A1A1C;padding:10px;border-radius:10px;margin:8px 0;max-width:85%}
 .profileTop{display:flex;gap:12px;align-items:center}.avatar{width:56px;height:56px;border-radius:50%;background:#D4AF37;color:#000;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;flex-shrink:0}
-.wallet{background:linear-gradient(135deg,#D4AF37,#8C6D1F);color:#000;border-radius:12px;padding:12px;margin-top:12px}.wallet small{color:#333}
+.wallet{background:linear-gradient(135deg,#D4AF37,#8C6D1F);color:#000;border-radius:12px;padding:12px;margin-top:12px}
+.welcome{position:fixed;inset:0;background:#0B0B0C;z-index:600;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;overflow:auto}.welcome.show{display:flex}.welcomeLogo{width:110px;height:110px;border-radius:50%;background:#D4AF37;color:#000;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;margin-bottom:16px}
+.genderRow{display:flex;gap:10px;padding:0 12px}.genderRow button{flex:1;padding:14px;border-radius:12px;border:1px solid #D4AF37;background:transparent;color:#fff;font-weight:800}.genderRow button.on{background:#D4AF37;color:#000}
 </style></head><body>
+<!-- WELCOME PAGE — FIRST SCREEN -->
+<div class="welcome show" id="welcomePage">
+<div class="welcomeLogo">A</div>
+<h1 style="margin:0">ALIVE<br>GENERAL MARKET</h1>
+<p style="color:#aaa">Work. Hire. Sell. Rent.<br>All alive, all in one place.</p>
+<p style="font-size:13px;color:#888">Live Market • My Office • Key Shop<br>Join Club • Ask ADA • SOS</p>
+<button class="btn" style="max-width:320px;margin-top:12px" onclick="openSignup()">Get Started — Sign Up</button>
+<button class="btn2" style="max-width:320px" onclick="openSignin()">Already have account? Sign In</button>
+<button style="background:none;border:0;color:#888;margin-top:12px" onclick="enterAsGuest()">Continue as Guest →</button>
+<small style="color:#666;margin-top:16px">By continuing you agree to Terms, Privacy, KEYS Policy. You must be 18+.</small>
+</div>
 <div class="top"><button class="menu" onclick="openDrawer()">☰</button>ALIVE GENERAL MARKET<button class="sos" onclick="sos()">SOS</button></div>
 <div id="toast" class="toast"></div>
-<!-- PAGE 1 — LIVE MARKET — RETAIN AS IS, DO NOT TOUCH -->
+<!-- SIGN UP PAGE -->
+<div class="page" id="signupPage"><div class="pagehead"><span onclick="closePage('signupPage')">←</span><b>Sign Up — Create Account</b></div><div class="pagebody">
+<label>Full Name</label><input id="suName" placeholder="e.g. Ibrahim Musa">
+<label>Phone Number</label><input id="suPhone" placeholder="e.g. 0803 123 4567">
+<label>Location</label><input id="suLoc" placeholder="e.g. Abuja, NG">
+<label>Gender — For Club Access (Choose Once)</label>
+<div class="genderRow"><button id="gMale" onclick="setSignupGender('Male')">👨 Male</button><button id="gFemale" onclick="setSignupGender('Female')">👩 Female</button></div>
+<small style="padding:0 12px;color:#aaa">Algorithm uses this gender for Club: Men open Mens only, Women open Womens only, Mixed for both.</small>
+<label>Password</label><input id="suPass" type="password" placeholder="Create password">
+<button class="btn" style="margin:12px" onclick="doSignup()">Create Account</button>
+<small style="padding:0 12px;color:#aaa">Already have account? <a href="#" onclick="closePage('signupPage');openSignin();return false" style="color:#D4AF37">Sign In</a></small>
+</div></div>
+<!-- SIGN IN PAGE -->
+<div class="page" id="signinPage"><div class="pagehead"><span onclick="closePage('signinPage')">←</span><b>Sign In — Welcome Back</b></div><div class="pagebody">
+<label>Phone Number</label><input id="siPhone" placeholder="Phone used at Sign Up">
+<label>Password</label><input id="siPass" type="password" placeholder="Your password">
+<button class="btn" style="margin:12px" onclick="doSignin()">Sign In</button>
+<small style="padding:0 12px;color:#aaa">No account? <a href="#" onclick="closePage('signinPage');openSignup();return false" style="color:#D4AF37">Sign Up</a></small>
+</div></div><!-- PAGE 1 — LIVE MARKET — RETAIN AS IS -->
 <div class="pageWrap show" id="page1">
 <div class="bar"><b>LIVE MARKET</b><span class="gold">6 Live</span><span style="margin-left:auto">KEYS: <b class="keysVal">2</b></span></div>
 <input placeholder="Search skills, tasks, or workers..." oninput="search(this.value)">
@@ -41,13 +72,13 @@ input,select,textarea{width:calc(100% - 24px);margin:8px 12px;padding:12px;borde
 <div class="scroll" id="jobs"></div>
 <div style="padding:0 12px"><button class="btn2" onclick="refresh()">↻ Refresh — New tasks nationwide</button></div>
 </div>
-<!-- PAGE 2 — MY OFFICE — ONLY PROFILE CARD CHANGED -->
+<!-- PAGE 2 — MY OFFICE — PROFILE SHOWS REAL NAME FROM SIGN UP -->
 <div class="pageWrap" id="page2">
-<div class="bar"><b>MY OFFICE</b></div>
+<div class="bar"><b>MY OFFICE</b><button class="btn2" style="margin-left:auto;width:auto;padding:6px 12px" onclick="logout()">Log Out</button></div>
 <div class="officeCard">
-<div class="profileTop"><div class="avatar">G</div><div><b style="font-size:18px">Guest User</b><br><small style="color:#aaa">Abuja, NG • Alive Member</small><br><small style="color:#2ecc71">● Online</small></div></div>
+<div class="profileTop"><div class="avatar" id="profileAvatar">G</div><div><b style="font-size:18px" id="profileName">Guest User</b><br><small style="color:#aaa" id="profileLoc">Abuja, NG • Alive Member</small><br><small style="color:#2ecc71">● Online</small></div></div>
 <div class="wallet"><div style="display:flex;justify-content:space-between;align-items:center"><b>🔑 KEY WALLET</b><small>Updated</small></div><div style="font-size:28px;font-weight:900;margin-top:6px"><span class="keysVal">2</span> KEYS</div><small>Available for you • Use KEYS to post or accept tasks</small><br><button onclick="openPage('keyShopPage')" style="background:#000;color:#D4AF37;border:0;padding:8px 14px;border-radius:8px;font-weight:800;margin-top:8px">View Key Shop →</button></div>
-<small style="color:#aaa">Club access is granted by algorithm using gender you provided at Sign Up. No gender selection in My Office.</small>
+<small style="color:#aaa">Club access is granted by algorithm using gender you provided at Sign Up.</small>
 </div>
 <div style="padding:14px 12px 6px"><b>Post Something</b></div>
 <div class="grid2">
@@ -62,7 +93,8 @@ input,select,textarea{width:calc(100% - 24px);margin:8px 12px;padding:12px;borde
 </div>
 <div class="officeCard"><b>📄 My Posts</b><div id="myPosts" style="font-size:13px;color:#aaa;margin-top:6px">No posts yet.</div></div>
 <div class="officeCard"><b>💬 My Chats</b><div style="font-size:13px;color:#aaa;margin-top:6px">No chats yet. Accept a Task to open chat.</div><br><button class="btn" onclick="openAda()">✦ Ask ADA</button></div>
-                      </div><!-- POST FORM — RETAIN AS IS -->
+</div>
+<!-- POST FORM -->
 <div class="page" id="postPage"><div class="pagehead"><span onclick="closePage('postPage')">←</span><b id="postTitle">Post Work</b></div><div class="pagebody">
 <label>Title</label><input id="pTitle" placeholder="e.g. Plumbing Fix">
 <label>Location</label><input id="pLoc" placeholder="e.g. Abuja, NG">
@@ -71,7 +103,7 @@ input,select,textarea{width:calc(100% - 24px);margin:8px 12px;padding:12px;borde
 <button class="btn" style="margin:12px" onclick="submitPost()">Submit — Uses KEYS</button>
 <small style="padding:0 12px;color:#aaa">Goes to Admin for approval → Then Live Market.</small>
 </div></div>
-<!-- RENT ME — NO TITLE — SINGLE / GROUP — UPLOAD AS IS -->
+<!-- RENT ME — NO TITLE — SINGLE / GROUP -->
 <div class="page" id="rentPage"><div class="pagehead"><span onclick="closePage('rentPage')">←</span><b>Rent Me</b></div><div class="pagebody">
 <label>Choose Type:</label><br>
 <button class="chip on" id="chipSingle" onclick="setRentType('Single')">👤 Single</button>
@@ -93,7 +125,7 @@ input,select,textarea{width:calc(100% - 24px);margin:8px 12px;padding:12px;borde
 </div>
 <button class="btn" style="margin:12px" onclick="submitRent()">Submit Rent Me — Uses KEYS</button>
 </div></div>
-<!-- KEY SHOP PAGE — OPENS FROM KEY SHOP BUTTON -->
+<!-- KEY SHOP -->
 <div class="page" id="keyShopPage"><div class="pagehead"><span onclick="closePage('keyShopPage')">←</span><b>Key Shop</b></div><div class="pagebody">
 <div><b>Alive Key Shop</b><br><small style="color:#2ecc71">● Verified • Abuja, NG</small><br><small>Official shop for KEYS.</small></div>
 <h3>Packages (Ad — Contact Shop)</h3>
@@ -101,16 +133,15 @@ input,select,textarea{width:calc(100% - 24px);margin:8px 12px;padding:12px;borde
 <div style="border:1px solid #333;border-radius:12px;padding:12px;margin:8px 0"><b>5 KEYS Pack</b><br><small>For 5 tasks.</small><br><button class="btn2" onclick="toast('Key Shop contacted. Chairman sets price.')">Enquire — 5 KEYS</button></div>
 <div style="border:1px solid #333;border-radius:12px;padding:12px;margin:8px 0"><b>10 KEYS Pack</b><br><small>For 10 tasks.</small><br><button class="btn2" onclick="toast('Key Shop contacted. Chairman sets price.')">Enquire — 10 KEYS</button></div>
 </div></div>
-<!-- JOIN CLUB — OPENS FROM JOIN CLUB BUTTON -->
+<!-- JOIN CLUB -->
 <div class="page" id="joinClubPage"><div class="pagehead"><span onclick="closePage('joinClubPage')">←</span><b>Join Club</b></div><div class="pagebody">
-<p>Choose a club. Algorithm uses gender you gave at Sign Up. Men open Mens only. Women open Womens only. Mixed is for both.</p>
+<p>Choose a club. Algorithm uses gender you gave at Sign Up.</p>
 <button class="btn" style="margin:8px 0" onclick="tryOpenClub('Mens')">👨 Mens Club — Men Only</button>
 <button class="btn" style="margin:8px 0" onclick="tryOpenClub('Womens')">👩 Womens Club — Women Only</button>
 <button class="btn" style="margin:8px 0" onclick="tryOpenClub('Mixed')">👥 Mixed / General Club — Both Male + Female</button>
-<small style="color:#aaa">Gender is from Sign Up, not from My Office.</small>
 </div></div>
-<!-- CLUB CHAT — FULL SCREEN -->
-<div class="chat" id="clubChat"><div class="chathead"><span onclick="closeClub()">←</span><div><b id="clubTitle">Mens Club</b><br><small style="color:#2ecc71">● Members online</small></div></div><div class="msgs" id="clubMsgs"><div class="clubMsg">Welcome to the club! Say hello. Be respectful.</div></div><div class="chatbar"><label style="background:#333;color:#fff;padding:10px;border-radius:50%;cursor:pointer">📎<input type="file" id="clubFile" style="display:none" onchange="shareClubFile(this)"></label><button class="micBtn" id="clubMic" onclick="clubVoice()">🎤</button><input id="clubInput" placeholder="Type message..."><button onclick="sendClub()" style="background:#D4AF37;border:0;padding:10px 16px;border-radius:20px;font-weight:800">Send</button></div></div><!-- FOLDER — RETAIN AS IS, DO NOT TOUCH -->
+<!-- CLUB CHAT -->
+<div class="chat" id="clubChat"><div class="chathead"><span onclick="closeClub()">←</span><div><b id="clubTitle">Mens Club</b><br><small style="color:#2ecc71">● Members online</small></div></div><div class="msgs" id="clubMsgs"><div class="clubMsg">Welcome to the club! Say hello. Be respectful.</div></div><div class="chatbar"><label style="background:#333;color:#fff;padding:10px;border-radius:50%;cursor:pointer">📎<input type="file" id="clubFile" style="display:none" onchange="shareClubFile(this)"></label><button class="micBtn" id="clubMic" onclick="clubVoice()">🎤</button><input id="clubInput" placeholder="Type message..."><button onclick="sendClub()" style="background:#D4AF37;border:0;padding:10px 16px;border-radius:20px;font-weight:800">Send</button></div></div><!-- FOLDER — RETAIN AS IS -->
 <div class="drawer" id="drawer"><b>☰ Folder</b><br><br>
 <button onclick="toggleTheme()">🌗 Dark / White Theme</button>
 <button onclick="openPage('about')">About Us</button>
@@ -145,11 +176,20 @@ let allJobs=[
 {name:'Fatima',skill:'Painting Job',loc:'Kano, NG',price:'₦12,500',img:'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=400'},
 {name:'Tunde',skill:'Carpenter',loc:'Accra, GH',price:'₦35,000',img:'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400'},
 {name:'Zuri',skill:'AC Technician',loc:'Nairobi, KE',price:'₦45,000',img:'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400'}];
-let filter='';let currentPost='Post Work';let rentType='Single';let currentClub='Mens';
+let filter='';let currentPost='Post Work';let rentType='Single';let currentClub='Mens';let signupGender='';
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3000)}
 function syncKeys(){document.querySelectorAll('.keysVal').forEach(el=>el.textContent=keys)}
+function syncProfile(){let n=localStorage.getItem('aliveUserName')||'Guest User';let l=localStorage.getItem('aliveUserLoc')||'Abuja, NG';document.getElementById('profileName').textContent=n;document.getElementById('profileLoc').textContent=l+' • Alive Member';document.getElementById('profileAvatar').textContent=n.charAt(0).toUpperCase()}
 function showPage(n){document.getElementById('page1').classList.toggle('show',n===1);document.getElementById('page2').classList.toggle('show',n===2);document.getElementById('tab1').classList.toggle('on',n===1);document.getElementById('tab2').classList.toggle('on',n===2);window.scrollTo(0,0)}
-function render(){syncKeys();document.getElementById('workers').innerHTML=workers.map(w=>`<div class="w"><b>${w}</b><br><small style="color:#2ecc71">● Online</small></div>`).join('');let jobs=allJobs.filter(j=>(j.skill+j.loc+j.name).toLowerCase().includes(filter)).slice(0,6);document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="card"><img src="${j.img}"><br><b>${j.name} • ${j.skill}</b><br><small>${j.loc} • Offering: ${j.price}</small><br><button class="btn" onclick="accept('${j.skill}')">Accept Task — KEYS</button><button class="btn2" onclick="recommend('${j.skill}')">Recommend — FREE</button></div>`).join('')}
+function render(){syncKeys();syncProfile();document.getElementById('workers').innerHTML=workers.map(w=>`<div class="w"><b>${w}</b><br><small style="color:#2ecc71">● Online</small></div>`).join('');let jobs=allJobs.filter(j=>(j.skill+j.loc+j.name).toLowerCase().includes(filter)).slice(0,6);document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="card"><img src="${j.img}"><br><b>${j.name} • ${j.skill}</b><br><small>${j.loc} • Offering: ${j.price}</small><br><button class="btn" onclick="accept('${j.skill}')">Accept Task — KEYS</button><button class="btn2" onclick="recommend('${j.skill}')">Recommend — FREE</button></div>`).join('')}
+// WELCOME + SIGN UP + SIGN IN
+function openSignup(){document.getElementById('signupPage').classList.add('open')}
+function openSignin(){document.getElementById('signinPage').classList.add('open')}
+function enterAsGuest(){localStorage.setItem('aliveLoggedIn','guest');document.getElementById('welcomePage').classList.remove('show');toast('Welcome as Guest. Sign Up to save your profile.')}
+function setSignupGender(g){signupGender=g;document.getElementById('gMale').classList.toggle('on',g==='Male');document.getElementById('gFemale').classList.toggle('on',g==='Female')}
+function doSignup(){let name=document.getElementById('suName').value.trim();let phone=document.getElementById('suPhone').value.trim();let loc=document.getElementById('suLoc').value.trim();let pass=document.getElementById('suPass').value.trim();if(!name)return toast('Enter Full Name.');if(!phone)return toast('Enter Phone Number.');if(!signupGender)return toast('Choose Gender — For Club Access.');if(!pass)return toast('Create Password.');localStorage.setItem('aliveUserName',name);localStorage.setItem('aliveUserPhone',phone);localStorage.setItem('aliveUserLoc',loc||'Abuja, NG');localStorage.setItem('aliveSignupGender',signupGender);localStorage.setItem('aliveUserPass',pass);localStorage.setItem('aliveLoggedIn','yes');closePage('signupPage');document.getElementById('welcomePage').classList.remove('show');render();toast('Welcome, '+name+'! Account created. Your gender is saved for Club access.')}
+function doSignin(){let phone=document.getElementById('siPhone').value.trim();let pass=document.getElementById('siPass').value.trim();let savedPhone=localStorage.getItem('aliveUserPhone');let savedPass=localStorage.getItem('aliveUserPass');if(!savedPhone){toast('No account yet. Please Sign Up first.');closePage('signinPage');openSignup();return}if(phone!==savedPhone||pass!==savedPass){toast('Wrong phone or password. Try again.');return}localStorage.setItem('aliveLoggedIn','yes');closePage('signinPage');document.getElementById('welcomePage').classList.remove('show');render();toast('Welcome back, '+(localStorage.getItem('aliveUserName')||'User')+'!')}
+function logout(){localStorage.setItem('aliveLoggedIn','no');document.getElementById('welcomePage').classList.add('show');toast('Logged out. See you again.')}
 function search(v){filter=v.toLowerCase();render()}
 function accept(s){if(keys<=0){toast('Low KEYS! Visit Key Shop in My Office.');return}keys--;localStorage.setItem('aliveKeys',keys);render();toast(s+' Accepted! KEYS deducted. KEYS left: '+keys)}
 function recommend(s){toast('Recommended '+s+'! Thank you. Recommend is FREE.')}
@@ -159,9 +199,8 @@ function setRentType(t){rentType=t;document.getElementById('chipSingle').classLi
 function checkVideo(inp){let f=inp.files[0];if(!f)return;let v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{window.URL.revokeObjectURL(v.src);if(v.duration>65){toast('Video too long! Please upload max 1 minute.');inp.value='';}else{toast('Video OK: '+Math.round(v.duration)+' seconds. Good.')}};v.src=URL.createObjectURL(f)}
 function submitRent(){if(rentType==='Single'){if(!document.getElementById('rLoc').value.trim())return toast('Enter Location for Single.');if(!document.getElementById('rPrice').value.trim())return toast('Enter Price for Single.');}else{if(!document.getElementById('rgCount').value)return toast('Enter How Many Customers for Group.');if(!document.getElementById('rgFrom').value||!document.getElementById('rgTo').value)return toast('Enter Validity Period From and To dates.');}if(keys<=0){toast('Low KEYS! Visit Key Shop first.');return}keys--;localStorage.setItem('aliveKeys',keys);render();let txt=rentType==='Single'?'Rent Me — Single: '+document.getElementById('rLoc').value+' • '+document.getElementById('rPrice').value:'Rent Me — Group: '+document.getElementById('rgCount').value+' customers • '+document.getElementById('rgFrom').value+' to '+document.getElementById('rgTo').value;document.getElementById('myPosts').innerHTML+=`<div style="border-top:1px solid #333;padding:8px 0"><b>${txt}</b><br><small>Pending Admin Approval • 1-min Video</small></div>`;closePage('rentPage');toast('Rent Me ('+rentType+') submitted! Goes to Admin.');showPage(2)}
 function openJoinClub(){document.getElementById('joinClubPage').classList.add('open')}
-// CLUB ACCESS — ALGORITHM USES GENDER FROM SIGN UP — NOT FROM MY OFFICE
-function getSignupGender(){return localStorage.getItem('aliveSignupGender')||localStorage.getItem('aliveGender')||''}
-function tryOpenClub(club){let g=getSignupGender();if(!g){toast('Please complete Sign Up first. Algorithm uses gender you gave at Sign Up to grant Club access.');closePage('joinClubPage');return}if(club==='Mens'&&g!=='Male'){toast('Sorry — Mens Club is for Men only. Your Sign Up gender is Female. Open Womens or Mixed.');return}if(club==='Womens'&&g!=='Female'){toast('Sorry — Womens Club is for Women only. Your Sign Up gender is Male. Open Mens or Mixed.');return}currentClub=club;closePage('joinClubPage');document.getElementById('clubTitle').textContent=club==='Mixed'?'Mixed / General Club':club+' Club';document.getElementById('clubChat').classList.add('open')}
+function getSignupGender(){return localStorage.getItem('aliveSignupGender')||''}
+function tryOpenClub(club){let g=getSignupGender();if(!g){toast('Please complete Sign Up first. Algorithm uses gender you gave at Sign Up.');closePage('joinClubPage');openSignup();return}if(club==='Mens'&&g!=='Male'){toast('Sorry — Mens Club is for Men only. Your Sign Up gender is Female.');return}if(club==='Womens'&&g!=='Female'){toast('Sorry — Womens Club is for Women only. Your Sign Up gender is Male.');return}currentClub=club;closePage('joinClubPage');document.getElementById('clubTitle').textContent=club==='Mixed'?'Mixed / General Club':club+' Club';document.getElementById('clubChat').classList.add('open')}
 function closeClub(){document.getElementById('clubChat').classList.remove('open')}
 function sendClub(){let inp=document.getElementById('clubInput');let t=inp.value.trim();if(!t)return;document.getElementById('clubMsgs').innerHTML+=`<div class="clubMsg" style="margin-left:auto">${t}</div>`;inp.value='';document.getElementById('clubMsgs').scrollTop=9999}
 function shareClubFile(inp){let f=inp.files[0];if(!f)return;let url=URL.createObjectURL(f);let isImg=f.type.startsWith('image/');document.getElementById('clubMsgs').innerHTML+=`<div class="clubMsg" style="margin-left:auto">📎 Shared: ${f.name}<br>${isImg?`<img src="${url}" style="width:100%;border-radius:8px">`:`<a href="${url}" target="_blank" style="color:#D4AF37">Open File</a>`}</div>`;document.getElementById('clubMsgs').scrollTop=9999;toast('File shared in '+currentClub+' Club.')}
@@ -179,10 +218,11 @@ if(l.includes('how are you')||l==='hi'||l==='hello')return "I am very well, than
 if(l.includes('who are you'))return "I am ADA, your Alive assistant. I organise your Alive journey step by step.";
 if(l.includes('recommend'))return "Recommend is FREE — 0 KEYS. Accept costs KEYS set by Chairman.";
 if(l.includes('accept'))return "To accept: Tap Accept Task. It costs KEYS.";
-if(l.includes('key')||l.includes('wallet'))return "Your KEY WALLET in My Profile shows your available KEYS. Accept costs KEYS. Recommend is FREE. Visit Key Shop to enquire.";
+if(l.includes('key')||l.includes('wallet'))return "Your KEY WALLET in My Profile shows your available KEYS. Accept costs KEYS. Recommend is FREE.";
 if(l.includes('post'))return "To post: Go to My Office, choose Post Work, organise your form, use KEYS, and it goes to Admin.";
 if(l.includes('rent'))return "Rent Me: No Title. Choose Single or Group. Single needs Location, Price, Description and a one-minute video upload. Group also needs how many customers and validity period.";
 if(l.includes('club'))return "Join Club: Algorithm uses gender you gave at Sign Up. Men open Mens only, women open Womens only, Mixed is for both.";
+if(l.includes('sign'))return "To Sign Up: On Welcome page, tap Get Started, fill Name, Phone, Location, Gender and Password. Your gender is saved for Club access.";
 if(l.includes('sos'))return "SOS is for a real emergency only. Tap SOS at the top right or in the Folder. Call 112 first if you are in danger.";
 if(l.includes('pay')||l.includes('money'))return "Alive does NOT hold job money — No Escrow. The employer pays the worker DIRECTLY — Bank, Opay or Cash.";
 return "I understand: '"+q+"'. In correct British English — Accept costs KEYS, Recommend is FREE.";}
@@ -197,5 +237,7 @@ let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){recog=new
 toast('🔴 Recording... Speak now. Tap 🎤 again to STOP.');}catch(err){isRec=false;btn.classList.remove('rec');bar.classList.remove('on');toast('Microphone needs Allow. Tap lock icon → Allow Microphone → Try again. Or type.');}}
 document.getElementById('adaInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendAda()});
 document.getElementById('clubInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendClub()});
+// ON LOAD — Show Welcome if not logged in, else go straight to Live Market
+if(localStorage.getItem('aliveLoggedIn')==='yes'){document.getElementById('welcomePage').classList.remove('show')}else if(localStorage.getItem('aliveLoggedIn')==='guest'){document.getElementById('welcomePage').classList.remove('show')}else{document.getElementById('welcomePage').classList.add('show')}
 render();
 </script></body></html>
