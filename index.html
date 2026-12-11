@@ -1,141 +1,64 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iLIVE GENERAL MARKET - COMPLETE SYSTEM</title>
+<title>Alive General Market — Page 1 Live Market</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0B0B0C;color:#fff;font-family:Arial,sans-serif}
-.top{background:#111;padding:12px;text-align:center;font-weight:900}
-.bar{display:flex;align-items:center;gap:10px;padding:12px}.gold{background:#D4AF37;color:#000;padding:3px 10px;border-radius:12px;font-weight:800;font-size:12px}
-.card{background:#1A1A1C;border:1px solid #D4AF37;border-radius:12px;padding:12px;margin:10px}
-input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#222;color:#fff;margin:6px 0}
-.workers{display:flex;gap:12px;overflow:auto;padding:10px}.w{text-align:center;min-width:72px}.w img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #2ecc71}
-.job{background:#1A1A1C;border-radius:12px;margin:10px;padding:12px}.job img{width:100%;height:130px;object-fit:cover;border-radius:10px}
-.btn{background:#D4AF37;color:#000;border:0;padding:11px;border-radius:8px;font-weight:800;width:100%;margin-top:6px}.btn2{background:transparent;color:#D4AF37;border:1px solid #D4AF37;padding:10px;border-radius:8px;width:100%;margin-top:6px}.btnR{background:#ff4444;color:#fff;border:0;padding:8px 12px;border-radius:8px}.btnG{background:#2ecc71;color:#000;border:0;padding:8px 12px;border-radius:8px}
-.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#000;border-top:1px solid #333}.bottom button{flex:1;padding:14px;background:none;border:0;color:#888;font-weight:800}.bottom button.on{color:#D4AF37}
-.page{display:none;padding-bottom:75px}.page.on{display:block}
-.drawer{position:fixed;top:0;left:-260px;width:250px;height:100%;background:#111;transition:.3s;padding:16px;z-index:99}.drawer.open{left:0}.drawer button{display:block;width:100%;text-align:left;padding:12px;background:none;border:0;color:#fff;border-bottom:1px solid #222}
-.chat{position:fixed;inset:0;background:#0B0B0C;display:none;flex-direction:column;z-index:200}.chat.open{display:flex}.chathead{display:flex;align-items:center;gap:10px;padding:10px;background:#111}.chathead img{width:40px;height:40px;border-radius:50%}.msgs{flex:1;padding:12px;overflow:auto}.msg{background:#1A1A1C;padding:10px;border-radius:10px;margin:8px 0;max-width:85%}.chatbar{display:flex;gap:8px;padding:10px;background:#111}.chatbar input{flex:1;margin:0}.mic{background:#D4AF37;border:0;border-radius:50%;width:44px;height:44px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0B0B0C;color:#fff;transition:.3s}
+body.white{background:#F7F7F5;color:#111}
+.top{background:#111;padding:12px;text-align:center;font-weight:900;letter-spacing:1px;position:relative}
+body.white .top{background:#0A3D2A;color:#fff}
+.sos{position:absolute;right:12px;top:8px;background:#E53935;color:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:11px;font-weight:800}
+.toggle{position:absolute;right:52px;top:12px;background:#D4AF37;border:0;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.bar{padding:12px 12px 0;display:flex;align-items:center;gap:8px}.gold{background:#D4AF37;color:#000;padding:3px 10px;border-radius:12px;font-weight:800;font-size:12px}
+input{width:calc(100% - 24px);margin:10px 12px;padding:12px;border-radius:10px;border:1px solid #333;background:#1A1A1C;color:#fff}
+body.white input{background:#fff;color:#111;border:1px solid #ddd}
+.workers{display:flex;gap:12px;overflow:auto;padding:0 12px}.w{text-align:center;min-width:68px}.w img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #2ecc71}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.card{background:#1A1A1C;border:1px solid #333;border-radius:12px;padding:10px}
+body.white .card{background:#fff;border:1px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.card img{width:100%;height:80px;object-fit:cover;border-radius:8px}.card b{font-size:13px}.card small{color:#aaa;font-size:11px}body.white .card small{color:#666}
+.btn{background:#D4AF37;color:#000;border:0;padding:8px;border-radius:8px;font-weight:800;width:100%;font-size:12px;margin-top:6px}.btn2{background:transparent;color:#D4AF37;border:1px solid #D4AF37;padding:7px;border-radius:8px;width:100%;font-size:12px;margin-top:6px}
+.ada{background:#D4AF37;color:#000;border:0;padding:6px 10px;border-radius:20px;font-weight:800;font-size:12px}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#000;border-top:1px solid #333}body.white .bottom{background:#fff;border-top:1px solid #ddd}.bottom button{flex:1;padding:14px;background:none;border:0;color:#888;font-weight:800}.bottom button.on{color:#D4AF37}
+.msg{position:fixed;top:60px;left:12px;right:12px;background:#2E7D32;color:#fff;padding:12px;border-radius:10px;display:none;z-index:99}
 </style></head><body>
-<div class="top">iLIVE GENERAL MARKET • COMPLETE SYSTEM</div>
+<div class="top">ALIVE GENERAL MARKET <button class="sos" onclick="sos()">SOS</button><button class="toggle" onclick="toggleTheme()">Dark • White</button></div>
+<div id="toast" class="msg"></div>
 
-<!-- LOGIN / ROLE SELECT -->
-<div id="login" class="page on">
-<div class="card"><h2>Welcome to Alive 👋</h2><p style="color:#aaa">Select your room to enter. All functional.</p>
-<label>Your Name</label><input id="userName" placeholder="Enter your name" value="John">
-<label>Login As</label><select id="role"><option value="user">User</option><option value="admin1">Admin 1</option><option value="admin2">Admin 2</option><option value="ceo">CEO</option></select>
-<button class="btn" onclick="login()">ENTER ROOM →</button>
-<p style="color:#888;font-size:12px">Demo: No password needed. Data saves in your phone. CEO controls everything.</p></div>
-<div class="card"><b>System Status: <span style="color:#2ecc71">● ALIVE</span></b><br><span id="sysStat"></span></div>
-</div>
-
-<!-- LIVE MARKET -->
-<div id="market" class="page">
-<div class="bar"><span onclick="openDrawer()">•••</span><b>LIVE MARKET</b><span class="gold">6 New</span><span style="margin-left:auto" id="keyBadge">K 2</span></div>
-<div class="card"><b>Latest Updates • Live</b><div id="updates" style="font-size:13px;color:#ccc;margin-top:8px"></div><button class="btn2" onclick="addRandomUpdate()">↻ Refresh Updates</button></div>
-<input placeholder="Search jobs, skills, workers..." oninput="searchJobs(this.value)">
-<div style="display:flex;justify-content:space-between;padding:12px 10px 0"><b>Online Skilled Workers</b><span style="color:#D4AF37">See all</span></div>
+<div class="bar"><b>LIVE MARKET</b><span class="gold">6 Live</span><span style="margin-left:auto">KEYS: <b id="keys">2</b></span></div>
+<input placeholder="Search skills, tasks, or workers..." oninput="search(this.value)">
+<div style="display:flex;justify-content:space-between;padding:8px 12px"><b>Online Skilled Workers</b><button class="ada" onclick="askAda()">✦ Ask ADA</button></div>
 <div class="workers" id="workers"></div>
-<div id="jobs"></div>
-<div class="card"><b>Club Rooms</b><br><button class="btn2" onclick="openChat('Mens Room')">Mens Room →</button><button class="btn2" onclick="openChat('Womens Room')">Womens Room →</button><button class="btn2" onclick="openChat('Mixed Room')">Mixed Room →</button></div>
-</div>
+<div class="grid" id="jobs"></div>
+<div style="padding:0 12px 80px"><button class="btn2" onclick="refresh()">↻ Refresh — New tasks posted nationwide</button><p style="color:#888;font-size:12px;text-align:center">Live Market = Live tasks posted nationwide. Each card IS a live update.</p></div>
 
-<!-- MY OFFICE -->
-<div id="office" class="page">
-<div class="bar"><span onclick="openDrawer()">☰</span><b>MY OFFICE</b><span class="gold">APPROVED</span></div>
-<div class="card"><b>👤 <span id="officeName">John</span> • ID: ILV-2841</b><br><span class="gold" style="display:inline-block;margin-top:8px" id="officeKeys">K 2 KEYS</span><br><small style="color:#aaa" id="walletLine">Wallet: ₦0 • Commission: 10%</small></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px" id="officeGrid"></div>
-<div class="card"><b>My Posts</b><div id="myPosts" style="color:#aaa">No posts yet. Post Work to see it here + in Admin 1.</div></div>
-</div>
-
-<!-- CEO ROOM -->
-<div id="ceo" class="page">
-<div class="bar"><b>👑 CEO CONTROL ROOM</b><span class="gold">CEO ONLY</span></div>
-<div class="card"><b>📊 Dashboard</b><div id="ceoStats"></div></div>
-<div class="card"><b>💰 Set Prices — Algorithm</b><label>Key Price (₦ per Key)</label><input id="keyPrice" type="number"><label>Commission %</label><input id="comm" type="number"><label>Default Task Price (₦)</label><input id="taskPrice" type="number"><button class="btn" onclick="saveCEO()">SAVE CEO SETTINGS ✓</button></div>
-<div class="card"><b>📢 Add Live Update</b><input id="newUpdate" placeholder="Type new live update..."><button class="btn" onclick="ceoAddUpdate()">PUBLISH UPDATE</button></div>
-<div class="card"><b>👥 All Users</b><div id="allUsers"></div><button class="btn2" onclick="resetSystem()">Reset Whole System</button></div>
-</div>
-
-<!-- ADMIN 1 -->
-<div id="admin1" class="page">
-<div class="bar"><b>🛡️ ADMIN 1 — Approvals</b></div>
-<div class="card"><b>Pending Posts</b><div id="pendingPosts"></div></div>
-<div class="card"><b>Pending Workers</b><div id="pendingWorkers"></div></div>
-</div>
-
-<!-- ADMIN 2 -->
-<div id="admin2" class="page">
-<div class="bar"><b>⚖️ ADMIN 2 — Disputes & Reports</b></div>
-<div class="card"><b>Disputes</b><div id="disputes"></div></div>
-<div class="card"><b>Reports</b><div id="reports"></div></div>
-</div>
-
-<div class="drawer" id="drawer"><b>☰ Folder</b><br><br>
-<button onclick="showPage('market')">Live Market</button>
-<button onclick="showPage('office')">My Office</button>
-<button onclick="alert('Background Update: Dark / Gold theme active')">Background Update</button>
-<button onclick="alert('Invite Friend: Link copied — https://alive.market/invite/JOHN')">Invite Friend</button>
-<button onclick="alert('Contact Us: support@alive.market • WhatsApp')">Contact Us</button>
-<button onclick="alert('About Us: Alive General Market — Work, Rent, Sell, Hire, All in One')">About Us</button>
-<button onclick="alert('Uses of Keys: 1 Key = Open 1 Task / Post. Buy Keys in Key Shop. CEO sets Key price.')">Uses of Keys</button>
-<button onclick="logout()" style="color:#ff5555">Logout</button>
-<button onclick="closeDrawer()">← Close</button></div>
-
-<div class="chat" id="chat">
-<div class="chathead"><span onclick="closeChat()">←</span><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100"><div><b id="chatTitle">Mens Room</b><br><small style="color:#2ecc71">Online • You: <span id="chatUser">John</span></small></div><span style="margin-left:auto">📹 📞 ⋮</span></div>
-<div class="msgs" id="msgs"></div>
-<div class="chatbar"><button onclick="document.getElementById('file').click()">📎</button><input id="chatInput" placeholder="Type message..."><button onclick="sendMsg()">➤</button><button class="mic" onclick="recordVoice()">🎤</button></div>
-<input type="file" id="file" hidden onchange="alert('File selected: '+this.files[0].name+' — Sent!')">
-</div>
-
-<div class="bottom" id="bottomNav" style="display:none"><button class="on" onclick="showPage('market',this)">LIVE MARKET</button><button onclick="showPage('office',this)">MY OFFICE</button><button onclick="showPage(currentRolePage(),this)" id="roleBtn">MY ROOM</button></div>
+<div class="bottom"><button class="on">LIVE MARKET</button><button onclick="alert('Page 2 — My Office — Coming next, after you approve Page 1')">MY OFFICE</button></div>
 
 <script>
-let DB=JSON.parse(localStorage.getItem('aliveDB')||'null')||{keys:2,wallet:0,keyPrice:500,comm:10,taskPrice:8000,updates:['🔴 New jobs posted today — 2m ago','🟢 Plumber K. accepted 3km job — 8m ago','⚡ Electrician license verified — 15m ago','💰 Payment processed for HVAC repair — 22m ago','👋 New welder joined nearby — 31m ago','🔄 Barber booking confirmed in Yaba — 38m ago'],posts:[],workersPend:[{n:'Chinedu O. — Plumber',s:'Pending'},{n:'Aisha B. — Tailor',s:'Pending'}],disputes:[{t:'User says plumber did not come',s:'Open'},{t:'Payment delay for driver job',s:'Open'}],reports:[{t:'Fake job posted',s:'Open'}],users:['John (User)','Maya (Worker)','Karan (Worker)']};
-function save(){localStorage.setItem('aliveDB',JSON.stringify(DB));renderAll()}
-function currentRolePage(){let r=document.getElementById('role').value;return r==='user'?'office':r}
-function login(){let name=document.getElementById('userName').value||'John';document.getElementById('officeName').textContent=name;document.getElementById('chatUser').textContent=name;let r=document.getElementById('role').value;document.getElementById('login').classList.remove('on');document.getElementById('bottomNav').style.display='flex';if(r==='user')showPage('market');else if(r==='admin1')showPage('admin1');else if(r==='admin2')showPage('admin2');else showPage('ceo');document.getElementById('roleBtn').textContent=r.toUpperCase()+' ROOM';renderAll()}
-function logout(){document.getElementById('login').classList.add('on');document.getElementById('bottomNav').style.display='none';document.querySelectorAll('.page').forEach(p=>{if(p.id!=='login')p.classList.remove('on')})}
-function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');if(btn){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}closeDrawer();renderAll()}
-function openDrawer(){document.getElementById('drawer').classList.add('open')}function closeDrawer(){document.getElementById('drawer').classList.remove('open')}
-const workers=[['Plumber','https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200'],['Barber','https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200'],['Electrician','https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200'],['Tailor','https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200'],['Driver','https://images.unsplash.com/photo-1504257432389-52343af06ae3?w=200']];
-let jobFilter='';
-function renderAll(){
-document.getElementById('sysStat').textContent=`Users: ${DB.users.length} • Keys: ${DB.keys} • Key Price: ₦${DB.keyPrice} • Task Price: ₦${DB.taskPrice} • Commission: ${DB.comm}%`;
-document.getElementById('keyBadge').textContent='K '+DB.keys;document.getElementById('officeKeys').textContent='K '+DB.keys+' KEYS';document.getElementById('walletLine').textContent=`Wallet: ₦${DB.wallet} • Commission: ${DB.comm}% • Key Price: ₦${DB.keyPrice}`;
-document.getElementById('updates').innerHTML=DB.updates.slice(0,5).map(u=>`<div style="padding:6px 0;border-bottom:1px solid #222">${u}</div>`).join('');
-document.getElementById('workers').innerHTML=workers.map(w=>`<div class="w"><img src="${w[1]}"><br><b>${w[0]}</b><br><small>● Online</small></div>`).join('');
-let jobs=[['Electrical Repair','Maya L.','Downtown • 1.2km',DB.taskPrice,'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600'],['Plumbing Service','Karan P.','Westside • 3.4km',Math.round(DB.taskPrice*0.8),'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=600']];
-if(jobFilter)jobs=jobs.filter(j=>j[0].toLowerCase().includes(jobFilter));
-document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<div class="job"><img src="${j[4]}"><br><b>${j[0]}</b><br><small>Posted by ${j[1]} • ${j[2]} • Est. ₦${j[3]} • Cost: 1 Key</small><br><button class="btn" onclick="acceptTask('${j[0]}')">Accept Task — Use 1 Key</button><button class="btn2" onclick="alert('Recommended! +1 Reputation')">Recommend</button></div>`).join('');
-document.getElementById('officeGrid').innerHTML=['Post Work','Post Errand','Sell Property','Sell Product','Rent Me','Hire Me','Key Shop','Join Club'].map(t=>`<button class="btn2" onclick="officeAction('${t}')">${t}</button>`).join('');
-document.getElementById('myPosts').innerHTML=DB.posts.length?DB.posts.map(p=>`<div>• ${p} — <span style="color:#D4AF37">Pending Admin 1</span></div>`).join(''):'No posts yet. Post Work to see it here + in Admin 1.';
-document.getElementById('ceoStats').innerHTML=`Total Users: ${DB.users.length}<br>Total Keys in System: ${DB.keys}<br>Wallet: ₦${DB.wallet}<br>Pending Posts: ${DB.posts.length}<br>Pending Workers: ${DB.workersPend.length}`;
-document.getElementById('keyPrice').value=DB.keyPrice;document.getElementById('comm').value=DB.comm;document.getElementById('taskPrice').value=DB.taskPrice;
-document.getElementById('allUsers').innerHTML=DB.users.map((u,i)=>`<div class="row" style="padding:8px 0;border-bottom:1px solid #222">${u} <button class="btnR" onclick="banUser(${i})">Ban</button></div>`).join('');
-document.getElementById('pendingPosts').innerHTML=DB.posts.length?DB.posts.map((p,i)=>`<div class="row" style="padding:8px 0">${p}<span><button class="btnG" onclick="approvePost(${i})">Approve</button> <button class="btnR" onclick="rejectPost(${i})">Reject</button></span></div>`).join(''):'No pending posts.';
-document.getElementById('pendingWorkers').innerHTML=DB.workersPend.map((w,i)=>`<div class="row" style="padding:8px 0">${w.n}<button class="btnG" onclick="approveWorker(${i})">Approve</button></div>`).join('');
-document.getElementById('disputes').innerHTML=DB.disputes.map((d,i)=>`<div class="row" style="padding:8px 0">${d.t} — ${d.s} <button class="btnG" onclick="resolveDispute(${i})">Resolve</button></div>`).join('');
-document.getElementById('reports').innerHTML=DB.reports.map((r,i)=>`<div class="row" style="padding:8px 0">${r.t} <button class="btnR" onclick="removeReport(${i})">Remove</button></div>`).join('');
+let keys=parseInt(localStorage.getItem('aliveKeys')||'2');
+let workers=[['Plumber','https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200'],['Barber','https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200'],['Electrician','https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200'],['Tailor','https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200'],['Driver','https://images.unsplash.com/photo-1504257432389-52343af06ae3?w=200']];
+let allJobs=[
+{name:'Ibrahim',skill:'Roof Repairs',loc:'Lagos, NG',price:'₦25,000',img:'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=400'},
+{name:'Aisha',skill:'Plumbing Fix',loc:'Abuja, NG',price:'₦18,000',img:'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=400'},
+{name:'Emeka',skill:'Electrical Wiring',loc:'Port Harcourt, NG',price:'₦30,000',img:'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400'},
+{name:'Fatima',skill:'Painting Job',loc:'Kano, NG',price:'₦12,500',img:'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=400'},
+{name:'Tunde',skill:'Carpenter',loc:'Accra, GH',price:'₦35,000',img:'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400'},
+{name:'Zuri',skill:'AC Technician',loc:'Nairobi, KE',price:'₦45,000',img:'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400'},
+{name:'Musa',skill:'Cleaner',loc:'Dakar, SN',price:'₦18,000',img:'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400'},
+{name:'Ada',skill:'Tailor',loc:'Enugu, NG',price:'₦15,000',img:'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400'}];
+let filter='';
+function showToast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2500)}
+function render(){
+document.getElementById('keys').textContent=keys;
+document.getElementById('workers').innerHTML=workers.map(w=>`<div class="w"><img src="${w[1]}"><br><b>${w[0]}</b><br><small style="color:#2ecc71">● Online</small></div>`).join('');
+let jobs=allJobs.filter(j=>(j.skill+j.loc+j.name).toLowerCase().includes(filter)).slice(0,6);
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="card"><img src="${j.img}"><br><b>${j.name} • ${j.skill}</b><br><small>${j.loc} • Offering: ${j.price}</small><br><button class="btn" onclick="accept('${j.skill}')">Accept Task — 1 KEY</button><button class="btn2" onclick="recommend('${j.skill}')">Recommend</button></div>`).join('');
 }
-function searchJobs(v){jobFilter=v.toLowerCase();renderAll()}
-function addRandomUpdate(){DB.updates.unshift('🔴 New live update at '+new Date().toLocaleTimeString());save()}
-function ceoAddUpdate(){let v=document.getElementById('newUpdate').value;if(!v)return alert('Type update');DB.updates.unshift('👑 CEO: '+v);document.getElementById('newUpdate').value='';save();alert('Update published to all users!')}
-function saveCEO(){DB.keyPrice=+document.getElementById('keyPrice').value||500;DB.comm=+document.getElementById('comm').value||10;DB.taskPrice=+document.getElementById('taskPrice').value||8000;save();alert('CEO Settings Saved! All job prices updated instantly.')}
-function banUser(i){if(confirm('Ban '+DB.users[i]+'?')){DB.users.splice(i,1);save()}}
-function approvePost(i){DB.posts.splice(i,1);save();alert('Post Approved!')}function rejectPost(i){DB.posts.splice(i,1);save();alert('Post Rejected!')}
-function approveWorker(i){DB.workersPend.splice(i,1);save();alert('Worker Approved!')}
-function resolveDispute(i){DB.disputes[i].s='Resolved';save()}function removeReport(i){DB.reports.splice(i,1);save()}
-function resetSystem(){if(confirm('Reset everything?')){localStorage.removeItem('aliveDB');location.reload()}}
-function officeAction(t){
-if(t==='Key Shop'){let qty=prompt('How many Keys to buy? Price per Key: ₦'+DB.keyPrice, '5');if(!qty)return;DB.keys+=+qty;DB.wallet+= (+qty*DB.keyPrice);save();alert('Bought '+qty+' Keys! Total: '+DB.keys);return}
-if(t==='Join Club'){openChat('Mens Room');return}
-let title=prompt('Describe your '+t+':','Plumbing repair in Lekki');if(!title)return;if(DB.keys<=0){alert('Low Keys! Go to Key Shop');return}DB.keys--;DB.posts.push(t+': '+title);save();alert(t+' posted! Sent to Admin 1 for approval. Keys left: '+DB.keys)}
-function acceptTask(name){if(DB.keys<=0){alert('Low Keys! Go to Key Shop in My Office');return}DB.keys--;DB.wallet+=Math.round(DB.taskPrice*DB.comm/100);save();alert(name+' Accepted! 1 Key deducted. Commission ₦'+Math.round(DB.taskPrice*DB.comm/100)+' added. Keys left: '+DB.keys);openChat(name+' — Task Chat')}
-function openChat(title){document.getElementById('chatTitle').textContent=title;document.getElementById('chat').classList.add('open');document.getElementById('msgs').innerHTML=`<div class="msg"><b>System:</b> Chat opened for ${title}. Voice + Text + File all functional.</div>`}
-function closeChat(){document.getElementById('chat').classList.remove('open')}
-function sendMsg(){let v=document.getElementById('chatInput').value;if(!v)return;document.getElementById('msgs').innerHTML+=`<div class="msg" style="margin-left:auto;background:#D4AF37;color:#000">${v}</div>`;document.getElementById('chatInput').value=''}
-function recordVoice(){let r=confirm('🎤 Start voice recording? OK = Record, Cancel = Stop');if(r)document.getElementById('msgs').innerHTML+=`<div class="msg" style="margin-left:auto;background:#D4AF37;color:#000">🎤 Voice message • 0:12 — Sent!</div>`}
-setInterval(()=>{DB.updates.unshift(DB.updates.pop());save()},180000);
-renderAll();
+function search(v){filter=v.toLowerCase();render()}
+function accept(s){if(keys<=0){showToast('Low KEYS! Go to Key Shop in My Office (Page 2)');return}keys--;localStorage.setItem('aliveKeys',keys);render();showToast(s+' Accepted! 1 KEY deducted. KEYS left: '+keys+' — Chat opens in Page 5.')}
+function recommend(s){showToast('Recommended '+s+'! Thank you.')}
+function sos(){if(confirm('SOS Emergency? Tap OK to alert nearest workers.'))showToast('SOS Sent! Nearest workers alerted. Stay safe, call 112 if in danger.')}
+function askAda(){let q=prompt('Ask ADA — How to use Alive? (e.g. How to post work?)','How do I accept a task?');if(!q)return;showToast('ADA: Tap Accept Task on any card. You need 1 KEY. After accept, chat opens. Employer pays you directly.')}
+function toggleTheme(){document.body.classList.toggle('white');showToast(document.body.classList.contains('white')?'White Mode ON':'Dark Mode ON')}
+function refresh(){allJobs.unshift(allJobs.pop());render();showToast('Refreshed! New tasks from nationwide users.')}
+render();
 </script></body></html>
