@@ -375,4 +375,34 @@ document.body.classList.toggle('hasMain',!isWelcome);
 let _oldUpdate=updateWelcomeUI;
 updateWelcomeUI=function(){_oldUpdate();fixWelcomeUI();};
 fixWelcomeUI();
+  </script><script>
+/* FIX 2 - Force EXACT Approved Welcome */
+(function(){
+let w=document.getElementById('welcomePage');
+if(!w)return;
+w.setAttribute('style','position:fixed!important;inset:0!important;z-index:999!important;background:#0B0B0C!important;color:#fff!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;overflow:auto!important;padding:0!important;text-align:center!important');
+w.innerHTML='<div style="width:100%;max-width:420px;margin:0 auto;padding:28px 18px 20px;text-align:center;background:#0B0B0C;color:#fff">'
++'<div style="width:64px;height:64px;margin:0 auto 10px;background:#D4AF37;color:#000;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;font-family:Georgia,serif">iL</div>'
++'<div style="font-family:Georgia,serif;font-size:38px;line-height:1.05;color:#D4AF37;font-weight:900">iLive<div style="color:#fff;font-size:22px;letter-spacing:2px">GENERAL MARKET</div></div>'
++'<div style="color:#D4AF37;font-size:14px;margin:10px 0 16px">Work. Hire. Sell. Rent.<br>All alive, all in one place.</div>'
++'<div style="display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:8px!important;margin:14px 0">'
++'<div style="background:#1A1A1C;border:1px solid #D4AF37;border-radius:12px;padding:12px 4px;font-size:12px;font-weight:800;color:#fff">✓ Verified People<br><small style="color:#aaa;font-weight:400;font-size:11px">Real, checked</small></div>'
++'<div style="background:#1A1A1C;border:1px solid #D4AF37;border-radius:12px;padding:12px 4px;font-size:12px;font-weight:800;color:#fff">💼 Real Jobs<br><small style="color:#aaa;font-weight:400;font-size:11px">Real work</small></div>'
++'<div style="background:#1A1A1C;border:1px solid #D4AF37;border-radius:12px;padding:12px 4px;font-size:12px;font-weight:800;color:#fff">💰 Sure Pay<br><small style="color:#aaa;font-weight:400;font-size:11px">Direct pay</small></div></div>'
++'<img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800" style="width:100%;height:210px;object-fit:cover;border-radius:14px;margin:10px 0;border:1px solid #333">'
++'<button onclick="openSignup()" style="background:#D4AF37;color:#000;border:0;padding:12px;border-radius:8px;font-weight:800;width:100%;max-width:320px;margin-top:12px">Get Started — Sign Up</button>'
++'<button onclick="openSignin()" style="background:transparent;color:#D4AF37;border:1px solid #D4AF37;padding:10px;border-radius:8px;width:100%;max-width:320px;margin-top:8px">Already have account? Sign In</button>'
++'<button onclick="enterAsGuest()" style="background:none;border:0;color:#888;margin-top:12px">Continue as Guest →</button>'
++'<small style="color:#666;margin-top:16px;display:block">By continuing you agree to Terms, Privacy, KEYS Policy. You must be 18+.</small></div>';
+document.body.classList.remove('white');
+let origUpdate=window.updateWelcomeUI;
+window.updateWelcomeUI=function(){
+let isWelcome=w.classList.contains('show');
+w.style.display=isWelcome?'flex':'none';
+document.getElementById('mainTop').style.display=isWelcome?'none':'block';
+document.getElementById('mainBottom').style.display=isWelcome?'none':'flex';
+if(isWelcome)document.body.classList.remove('white');
+};
+window.updateWelcomeUI();
+})();
   </script></body></html>
