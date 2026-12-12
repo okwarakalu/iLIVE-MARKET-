@@ -1,47 +1,420 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iLive - Phase 2</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iLIVE GENERAL MARKET</title>
 <style>
-body{margin:0;font-family:Arial;background:#111;color:#fff}
-.box{max-width:380px;margin:0 auto;padding:16px}
-input,select{width:100%;padding:11px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box}
-button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:10px;font-weight:bold}
-.gold{background:#f5c518}.grey{background:#333;color:#fff}
-#msg{text-align:center;font-size:13px;color:#aaa}
-</style>
-</head>
-<body>
-<div class="box">
-<h2 style="text-align:center">iLive — Sign Up FREE</h2>
-<input id="fn" placeholder="First Name">
-<input id="mn" placeholder="Middle Name">
-<input id="sn" placeholder="Surname">
-<input id="ph" placeholder="+234 Phone">
-<input id="em" placeholder="Email">
-<input type="password" id="pw" placeholder="Password">
-<input id="so" placeholder="State of Origin">
-<input id="lo" placeholder="LGA of Origin">
-<input id="sr" placeholder="State of Residence">
-<input id="lr" placeholder="LGA of Residence">
-<select id="gd"><option value="">Gender for Club</option><option>Male</option><option>Female</option></select>
-<select id="idt"><option>Valid ID Type</option><option>NIN</option><option>Passport</option><option>Driver Licence</option><option>Voters Card</option></select>
-<input id="idn" placeholder="ID Number">
-<label style="font-size:12px">ID Photo <input type="file"></label>
-<label style="font-size:12px">Live Selfie <input type="file"></label>
-<button class="gold" onclick="signup()">Create Account — Pending Verification</button>
-<button class="grey" onclick="location.reload()">Back to Welcome</button>
-<p id="msg"></p>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0B0B0C;color:#fff}
+body.white{background:#F7F7F5;color:#111}
+.top{position:fixed;top:0;left:0;right:0;background:#111;padding:12px;text-align:center;font-weight:900;z-index:100;height:44px}
+body.white .top{background:#0A3D2A;color:#fff}
+.menu{position:absolute;left:10px;top:8px;background:#D4AF37;border:0;padding:6px 10px;border-radius:8px;font-weight:800}.sos{position:absolute;right:10px;top:8px;background:#E53935;color:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:11px;font-weight:800}
+.pageWrap{padding-top:44px;padding-bottom:60px;display:none}.pageWrap.show{display:block}
+.bar{padding:12px 12px 0;display:flex;gap:8px;align-items:center}.gold{background:#D4AF37;color:#000;padding:3px 10px;border-radius:12px;font-weight:800;font-size:12px}
+input,select,textarea{width:calc(100% - 24px);margin:8px 12px;padding:12px;border-radius:10px;border:1px solid #333;background:#1A1A1C;color:#fff}body.white input,body.white select,body.white textarea{background:#fff;color:#111;border:1px solid #ddd}
+.fixed{padding:8px 12px 10px;border-bottom:1px solid #222}
+.workers{display:flex;gap:8px;overflow:auto;padding-top:8px}.w{text-align:center;min-width:78px;flex-shrink:0;background:#1A1A1C;border:1px solid #333;border-radius:20px;padding:8px 6px}body.white .w{background:#fff;border:1px solid #ddd}
+.scroll{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#1A1A1C;border:1px solid #333;border-radius:12px;padding:10px}body.white .card{background:#fff;border:1px solid #ddd}.card img{width:100%;height:80px;object-fit:cover;border-radius:8px}.card small{color:#aaa;font-size:11px}
+.btn{background:#D4AF37;color:#000;border:0;padding:10px;border-radius:8px;font-weight:800;width:100%;font-size:12px;margin-top:6px}.btn2{background:transparent;color:#D4AF37;border:1px solid #D4AF37;padding:8px;border-radius:8px;width:100%;font-size:12px;margin-top:6px}
+.ada{background:#D4AF37;color:#000;border:0;padding:6px 10px;border-radius:20px;font-weight:800;font-size:12px}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#000;border-top:1px solid #333;z-index:100}body.white .bottom{background:#fff}.bottom button{flex:1;padding:14px;background:none;border:0;color:#888;font-weight:800}.bottom button.on{color:#D4AF37}
+.drawer{position:fixed;top:0;left:-280px;width:270px;height:100%;background:#111;transition:.3s;padding:16px;z-index:200;overflow:auto}body.white .drawer{background:#fff;color:#111}.drawer.open{left:0}.drawer button{display:block;width:100%;text-align:left;padding:12px;background:none;border:0;color:inherit;border-bottom:1px solid #222}.drawer a{display:block;padding:12px;background:#1A1A1C;border-radius:8px;margin:6px 0;color:#fff;text-decoration:none;text-align:center;font-weight:700}body.white .drawer a{background:#eee;color:#111}
+.page{position:fixed;inset:0;background:#0B0B0C;display:none;flex-direction:column;z-index:300;overflow:auto}body.white .page{background:#F7F7F5;color:#111}.page.open{display:flex}.pagehead{padding:14px;background:#111;display:flex;gap:10px;align-items:center}body.white .pagehead{background:#0A3D2A;color:#fff}.pagebody{padding:16px;line-height:1.6;font-size:14px}
+.chat{position:fixed;inset:0;background:#0B0B0C;display:none;flex-direction:column;z-index:400}.chat.open{display:flex}.chathead{padding:12px;background:#111;display:flex;gap:10px;align-items:center}.msgs{flex:1;padding:12px;overflow:auto}.msg{background:#1A1A1C;padding:10px;border-radius:10px;margin:8px 0;max-width:85%}.msg.ada{background:#D4AF37;color:#000}.chatbar{display:flex;gap:8px;padding:10px;background:#111;align-items:center}.chatbar input{flex:1;padding:12px;border-radius:20px;border:0}
+.toast{position:fixed;top:70px;left:12px;right:12px;background:#2E7D32;color:#fff;padding:12px;border-radius:10px;display:none;z-index:500}
+.sub{display:none}.sub.open{display:block}
+.micBtn{background:#D4AF37;border:0;width:44px;height:44px;border-radius:50%;font-size:18px}.micBtn.rec{background:#E53935;color:#fff}
+.recBar{display:none;padding:8px 12px;background:#E53935;color:#fff;text-align:center;font-size:13px;font-weight:700}.recBar.on{display:block}
+.officeCard{background:#1A1A1C;border:1px solid #333;border-radius:12px;padding:14px;margin:10px 12px}body.white .officeCard{background:#fff;border:1px solid #ddd}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}.grid2 button{background:#1A1A1C;color:#fff;border:1px solid #333;border-radius:12px;padding:14px;font-weight:800}body.white .grid2 button{background:#fff;color:#111;border:1px solid #ddd}
+.chip{display:inline-block;padding:8px 14px;border-radius:20px;border:1px solid #D4AF37;margin:4px;background:transparent;color:#fff}.chip.on{background:#D4AF37;color:#000}
+.clubMsg{background:#1A1A1C;padding:10px;border-radius:10px;margin:8px 0;max-width:85%}
+.profileTop{display:flex;gap:12px;align-items:center}.avatar{width:56px;height:56px;border-radius:50%;background:#D4AF37;color:#000;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;flex-shrink:0}
+.wallet{background:linear-gradient(135deg,#D4AF37,#8C6D1F);color:#000;border-radius:12px;padding:12px;margin-top:12px}.wallet small{color:#333}
+.adaFloat{position:fixed;right:10px;top:50%;transform:translateY(-50%);background:#D4AF37;color:#000;border:0;width:56px;height:56px;border-radius:50%;font-size:22px;font-weight:900;z-index:250;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.verified{border:2px solid #D4AF37 !important}
+</style></head><body>
+<div class="top"><button class="menu" onclick="openDrawer()">☰</button>iLIVE GENERAL MARKET<button class="sos" onclick="sos()">SOS</button></div>
+<div id="toast" class="toast"></div>
+
+<!-- WELCOME — VERSE 1 -->
+<div class="page open" id="welcomePage" style="z-index:600"><div class="pagebody" style="text-align:center;padding-top:30px">
+<div style="color:#D4AF37;font-size:32px;font-weight:900">iLive</div>
+<div style="font-size:12px;letter-spacing:3px;color:#aaa">GENERAL MARKET</div>
+<p style="color:#ccc">Work. Hire. Sell. Rent. All alive, all in one place.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:16px 0">
+<div style="border:1px solid #D4AF37;border-radius:12px;padding:12px 4px"><div style="font-size:22px">✔️</div><b style="font-size:11px">Verified People</b></div>
+<div style="border:1px solid #D4AF37;border-radius:12px;padding:12px 4px"><div style="font-size:22px">💼</div><b style="font-size:11px">Real Jobs</b></div>
+<div style="border:1px solid #D4AF37;border-radius:12px;padding:12px 4px"><div style="font-size:22px">💰</div><b style="font-size:11px">Sure Pay</b></div>
 </div>
+<img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=800" style="width:100%;border-radius:14px;border:1px solid #333">
+<button class="btn" style="margin-top:18px;font-size:16px;padding:14px" onclick="openSignUp()">Get Started →</button>
+<button class="btn2" onclick="closePage('welcomePage')">Continue as Guest</button>
+<br><small style="color:#aaa">Sign Up once — ID + Live Selfie — Pending Verification</small>
+</div></div>
+
+<!-- SIGN UP — VERSE 1 -->
+<div class="page" id="signUpPage" style="z-index:610"><div class="pagehead"><span onclick="closePage('signUpPage')">←</span><b>Sign Up — iLIVE</b></div><div class="pagebody">
+<p><b>Create your account</b><br><small style="color:#aaa">Quick & secure — Verified in your Zone</small></p>
+<input id="suFn" placeholder="First Name"><input id="suMn" placeholder="Middle Name"><input id="suSn" placeholder="Surname"><input id="suEm" placeholder="Email"><input id="suPh" placeholder="+234 Phone"><input type="password" id="suPw" placeholder="Create Password">
+<input id="suSo" placeholder="State of Origin"><input id="suLo" placeholder="LGA of Origin"><input id="suSr" placeholder="Current State of Residence"><input id="suLr" placeholder="LGA of Residence">
+<select id="suGd"><option value="">Gender for Club</option><option>Male</option><option>Female</option></select>
+<select id="suIdt"><option value="">Valid ID Type ▼</option><option>International Passport</option><option>Driver's Licence</option><option>NIN</option><option>Voters Card</option><option>Business ID Card</option><option>Local Govt of Origin Certificate</option><option>State of Origin Certificate</option></select>
+<input id="suIdn" placeholder="ID Number">
+<label style="font-size:12px;padding:0 12px">Upload ID Card — JPG, PNG, PDF • Max 5MB<input type="file" id="suIdFile"></label>
+<label style="font-size:12px;padding:0 12px">Live Selfie — Open Front Camera<input type="file" id="suSelfie" accept="image/*" capture="user"></label>
+<button class="btn" onclick="doSignUp()">Create Account — Pending Verification</button>
+<p style="text-align:center"><small>Already have an account? <b style="color:#D4AF37" onclick="closePage('signUpPage')">Log In</b></small></p>
+</div></div><!-- ===== VERSE 2 — LIVE MARKET + FOLDER + LOGOUT + ADA FLOAT ===== -->
+
+<!-- FOLDER — TOP LEFT -->
+<div class="drawer" id="drawer"><b>☰ Folder — iLIVE</b><br><br>
+<button onclick="toggleTheme()">🌗 Dark / White Theme</button>
+<button onclick="openPage('about')">About Us</button>
+<button onclick="openPage('keysPage')">Uses of KEYS</button>
+<button onclick="toggleSub('contactSub')">📞 Contact Us ▼</button>
+<div class="sub" id="contactSub">
+<a href="mailto:ilive@ilive.ng?subject=iLIVE General Market — Help">📧 Email</a>
+<a href="https://t.me/ilivegeneralmarket" target="_blank">✈️ Telegram</a>
+<a href="https://chat.google.com/" target="_blank">💬 Google Chat</a>
+</div>
+<button onclick="toggleSub('inviteSub')">👥 Invite Friend ▼</button>
+<div class="sub" id="inviteSub">
+<a href="https://wa.me/?text=Join%20iLIVE%20General%20Market%20https://ilive-market.vercel.app/" target="_blank">💚 WhatsApp</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https://ilive-market.vercel.app/" target="_blank">📘 Facebook</a>
+<a href="mailto:?subject=Join iLIVE&body=Join iLIVE — https://ilive-market.vercel.app/">📧 Email</a>
+<a href="sms:?body=Join iLIVE — https://ilive-market.vercel.app/">💬 SMS</a>
+</div>
+<button onclick="sos()">🆘 SOS Emergency</button>
+<button onclick="logoutUser()" style="color:#fff;background:#E53935;border-radius:8px;margin-top:12px;font-weight:900;text-align:center">🚪 Logout</button>
+<button onclick="closeDrawer()">← Close Folder</button></div>
+
+<!-- ABOUT + USES OF KEYS -->
+<div class="page" id="about"><div class="pagehead"><span onclick="closePage('about')">←</span><b>About Us — iLIVE</b></div><div class="pagebody"><h3>What is iLIVE?</h3><p>Nigerian marketplace — Post tasks, hire workers, sell property, sell products, rent people, hire people.</p><p>Live Market: 6 tasks at once. My Office: Your KEYS, posts, chats. Ask ADA: Reads, listens, speaks in correct British English.</p><h3>No Escrow</h3><p>iLIVE does NOT hold job money. Employer pays Worker DIRECTLY — Bank / Opay / Cash.</p></div></div>
+<div class="page" id="keysPage"><div class="pagehead"><span onclick="closePage('keysPage')">←</span><b>Uses of KEYS</b></div><div class="pagebody"><h3>What Are KEYS?</h3><p>KEYS is the only way to do a task. KEYS is not money, not crypto. Number of KEYS set by Chairman in Chairman Control Room — separate link, not in this portal.</p><p>Post Work — KEYS<br>Post Errand — KEYS<br>Sell Property — KEYS<br>Sell Product — KEYS<br>Rent Me / Hire Me — KEYS<br>Accept Task — KEYS<br>Boost Task — KEYS<br>Recommend — FREE, 0 KEYS</p></div></div>
+
+<!-- PAGE 1 — LIVE MARKET -->
+<div class="pageWrap show" id="page1">
+<div class="bar"><b>LIVE MARKET</b><span class="gold">6 Live</span><span style="margin-left:auto">KEYS: <b class="keysVal">2</b></span></div>
+<input placeholder="Search skills, tasks, or workers..." oninput="search(this.value)">
+<div class="fixed"><div style="display:flex;justify-content:space-between"><b>Online Skilled Workers</b><button class="ada" onclick="openAda()">✦ Ask ADA</button></div><div class="workers" id="workers"></div></div>
+<div class="scroll" id="jobs"></div>
+<div style="padding:0 12px"><button class="btn2" onclick="refresh()">↻ Refresh — New tasks nationwide</button></div>
+</div>
+
+<!-- ADA FLOATING — MIDDLE RIGHT -->
+<button class="adaFloat" onclick="openAda()">✦</button>
+
+<!-- BOTTOM TABS -->
+<div class="bottom"><button class="on" id="tab1" onclick="showPage(1)">LIVE MARKET</button><button id="tab2" onclick="showPage(2)">MY OFFICE</button></div><!-- ===== VERSE 3 — MY OFFICE ===== -->
+<div class="pageWrap" id="page2">
+<div class="bar"><b>MY OFFICE</b></div>
+<div class="officeCard">
+<div class="profileTop"><div class="avatar" id="userAvatar">G</div><div><b style="font-size:18px" id="userName">Guest User</b><br><small style="color:#aaa" id="userLoc">Abuja, NG • iLIVE Member</small><br><small style="color:#2ecc71">● Online</small><br><small style="color:#D4AF37" id="userZone">Zone: Not Assigned — Sign Up to Assign</small><br><small style="color:#aaa" id="userVerify">Verification: Pending</small></div></div>
+<div class="wallet"><div style="display:flex;justify-content:space-between;align-items:center"><b>🔑 KEY WALLET</b><small>Updated Live</small></div><div style="font-size:28px;font-weight:900;margin-top:6px"><span class="keysVal">2</span> KEYS</div><small>Available for you • Use KEYS to post or accept tasks</small><br><button onclick="openPage('keyShopPage')" style="background:#000;color:#D4AF37;border:0;padding:8px 14px;border-radius:8px;font-weight:800;margin-top:8px">View Key Shop →</button></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+<button class="btn" style="margin:0" onclick="requestKey()">📩 Request Key — FREE</button>
+<button class="btn2" style="margin:0" onclick="shareKey()">🎁 Share Key — FREE</button>
+</div>
+<small style="color:#aaa">Club access is granted by algorithm using gender you provided at Sign Up. No gender selection in My Office.</small>
+</div>
+<div style="padding:14px 12px 6px"><b>Post Something</b></div>
+<div class="grid2">
+<button onclick="openPost('Post Work')">📋<br>Post Work</button>
+<button onclick="openPost('Post Errand')">🏃<br>Post Errand</button>
+<button onclick="openPost('Sell Property')">🏠<br>Sell Property</button>
+<button onclick="openPost('Sell Product')">🛍️<br>Sell Product</button>
+<button onclick="openPost('Rent Me')">🤝<br>Rent Me</button>
+<button onclick="openPost('Hire Me')">💼<br>Hire Me</button>
+<button onclick="openPage('keyShopPage')">🔑<br>Key Shop</button>
+<button onclick="openJoinClub()">👥<br>Join Club</button>
+</div>
+<div class="officeCard"><b>📄 My Posts</b><div id="myPosts" style="font-size:13px;color:#aaa;margin-top:6px">No posts yet.</div></div>
+<div class="officeCard"><b>💬 My Chats</b><div id="myChats" style="font-size:13px;color:#aaa;margin-top:6px">No chats yet. Accept a Task to open chat.</div><br><button class="btn" onclick="openAda()">✦ Ask ADA</button></div>
+</div><!-- ===== VERSE 4 — POST FORMS ===== -->
+<!-- POST WORK / ERRAND / SELL PROPERTY / SELL PRODUCT — ONE FORM, FIELDS CHANGE BY TYPE -->
+<div class="page" id="postPage"><div class="pagehead"><span onclick="closePage('postPage')">←</span><b id="postTitle">Post Work</b></div><div class="pagebody">
+<label>Title</label><input id="pTitle" placeholder="e.g. Plumbing Fix">
+
+<!-- POST WORK ONLY -->
+<div id="workFields">
+<label>Position</label><input id="pPosition" placeholder="e.g. Plumber Needed — 1 Person">
+</div>
+
+<!-- POST ERRAND ONLY -->
+<div id="errandFields" style="display:none">
+<label>Current Location</label><input id="pCurrentLoc" placeholder="e.g. Wuse 2, Abuja — Where you are now">
+</div>
+
+<!-- SELL PROPERTY ONLY -->
+<div id="propertyFields" style="display:none">
+<label>Type</label><select id="pPropType"><option>Sale</option><option>Rent</option><option>Lease</option></select>
+<label>Current Location</label><input id="pPropCurrent" placeholder="e.g. Your current location">
+</div>
+
+<!-- SELL PRODUCT ONLY -->
+<div id="productFields" style="display:none">
+<label>Product Name</label><input id="pProduct" placeholder="e.g. Bag of Rice 50kg">
+</div>
+
+<label>Location</label><input id="pLoc" placeholder="e.g. Abuja, NG">
+<label>Price / Amount</label><input id="pPrice" placeholder="e.g. ₦18,000">
+<label>Description</label><textarea id="pDesc" rows="4" placeholder="Describe the work..."></textarea>
+
+<!-- PHOTOS OPTIONAL -->
+<label style="font-size:12px">Photo OPTIONAL — Post Work / Errand: 1 Photo | Property / Product: Up to 3 Photos<input type="file" id="pPhoto" accept="image/*" multiple></label>
+
+<!-- BOOST -->
+<label style="font-size:12px"><input type="checkbox" id="pBoost" style="width:auto;margin:0 6px 0 12px">Boost Task — Extra KEYS — Top Slot / Spotlight</label>
+
+<button class="btn" style="margin:12px" onclick="submitPost()">Submit — Uses KEYS</button>
+<small style="padding:0 12px;color:#aaa">Goes to Admin for approval in your Zone → Then Live Market. LIVE Algorithm updates Admin Room instantly.</small>
+</div></div><!-- ===== VERSE 5 — RENT ME + HIRE ME ===== -->
+<!-- RENT ME — NO TITLE — SINGLE / GROUP — UPLOAD AS IS -->
+<div class="page" id="rentPage"><div class="pagehead"><span onclick="closePage('rentPage')">←</span><b>Rent Me</b></div><div class="pagebody">
+<label>Choose Type:</label><br>
+<button class="chip on" id="chipSingle" onclick="setRentType('Single')">👤 Single</button>
+<button class="chip" id="chipGroup" onclick="setRentType('Group')">👥 Group</button>
+<div id="rentSingle">
+<label>Location</label><input id="rLoc" placeholder="e.g. Abuja, NG">
+<label>Price</label><input id="rPrice" placeholder="e.g. ₦18,000">
+<label>Description</label><textarea id="rDesc" rows="3" placeholder="Describe yourself / service..."></textarea>
+<label>Upload 1-Minute Video (max 60 seconds)</label><input type="file" id="rVideo" accept="video/*" onchange="checkVideo(this)">
+</div>
+<div id="rentGroup" style="display:none">
+<label>Location</label><input id="rgLoc" placeholder="e.g. Abuja, NG">
+<label>Price</label><input id="rgPrice" placeholder="e.g. ₦50,000">
+<label>How Many Customers? (Put number)</label><input id="rgCount" type="number" min="2" placeholder="e.g. 5">
+<label>How Many Males?</label><input id="rgMale" type="number" min="0" placeholder="e.g. 3">
+<label>How Many Females?</label><input id="rgFemale" type="number" min="0" placeholder="e.g. 2">
+<label>Validity Period — Available From</label><input id="rgFrom" type="date">
+<label>Validity Period — Available To</label><input id="rgTo" type="date">
+<label>Description</label><textarea id="rgDesc" rows="3" placeholder="Describe group service..."></textarea>
+<label>Upload 1-Minute Video (max 60 seconds)</label><input type="file" id="rgVideo" accept="video/*" onchange="checkVideo(this)">
+</div>
+<button class="btn" style="margin:12px" onclick="submitRent()">Submit Rent Me — Uses KEYS</button>
+</div></div>
+
+<!-- HIRE ME — NEW FORM -->
+<div class="page" id="hirePage"><div class="pagehead"><span onclick="closePage('hirePage')">←</span><b>Hire Me</b></div><div class="pagebody">
+<label>Select KEY to Advertise</label><select id="hKey"><option>1 KEY — 1 Day Spotlight</option><option>5 KEYS — 1 Week Spotlight</option><option>10 KEYS — 1 Month Spotlight</option></select>
+<label>Location</label><input id="hLoc" placeholder="e.g. Abuja, NG">
+<label>Age</label><input id="hAge" type="number" min="18" placeholder="e.g. 28">
+<label>Skill / Service</label><input id="hSkill" placeholder="e.g. Plumber, Driver, Tailor">
+<label>Description</label><textarea id="hDesc" rows="3" placeholder="Describe yourself / service..."></textarea>
+<label>Upload 1-Minute Video (max 60 seconds)</label><input type="file" id="hVideo" accept="video/*" onchange="checkVideo(this)">
+<button class="btn" style="margin:12px" onclick="submitHire()">Submit Hire Me — Uses KEYS</button>
+<small style="padding:0 12px;color:#aaa">Goes to Admin for approval in your Zone → Then Live Market.</small>
+</div></div><!-- ===== VERSE 6 — KEY SHOP ===== -->
+<div class="page" id="keyShopPage"><div class="pagehead"><span onclick="closePage('keyShopPage')">←</span><b>Key Shop — Buy KEYS</b></div><div class="pagebody">
+<div><b>iLIVE Key Shop</b><br><small style="color:#2ecc71">● Verified • Abuja, NG ✔️</small><br><small>Official shop for KEYS. Price set by Chairman.</small><br><small style="color:#D4AF37">Current KEY Price: <b id="keyPriceLabel">Set by Chairman</b></small></div>
+
+<h3>Packages — Buy KEYS</h3>
+<div style="border:1px solid #333;border-radius:12px;padding:12px;margin:8px 0"><b>1 KEY Pack</b><br><small>For 1 task.</small><br><button class="btn2" onclick="buyKeys(1)">Buy — 1 KEY — Checkout</button></div>
+<div style="border:1px solid #333;border-radius:12px;padding:12px;margin:8px 0"><b>5 KEYS Pack</b><br><small>For 5 tasks.</small><br><button class="btn2" onclick="buyKeys(5)">Buy — 5 KEYS — Checkout</button></div>
+<div style="border:1px solid #D4AF37;border-radius:12px;padding:12px;margin:8px 0"><b>10 KEYS Pack — Best Value ⭐</b><br><small>For 10 tasks.</small><br><button class="btn" onclick="buyKeys(10)">Buy — 10 KEYS — Checkout</button></div>
+<div style="border:1px solid #333;border-radius:12px;padding:12px;margin:8px 0"><b>20 KEYS Pack</b><br><small>For 20 tasks.</small><br><button class="btn2" onclick="buyKeys(20)">Buy — 20 KEYS — Checkout</button></div>
+<div style="border:1px solid #333;border-radius:12px;padding:12px;margin:8px 0"><b>50 KEYS Pack</b><br><small>For 50 tasks.</small><br><button class="btn2" onclick="buyKeys(50)">Buy — 50 KEYS — Checkout</button></div>
+<div style="border:1px solid #333;border-radius:12px;padding:12px;margin:8px 0"><b>100 KEYS Pack</b><br><small>For 100 tasks.</small><br><button class="btn2" onclick="buyKeys(100)">Buy — 100 KEYS — Checkout</button></div>
+
+<h3>Pay With</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+<button class="btn2" onclick="payMethod('Flutterwave')">Flutterwave</button>
+<button class="btn2" onclick="payMethod('Paystack')">Paystack</button>
+<button class="btn2" onclick="payMethod('Approved Agent')">Approved Agent</button>
+</div>
+<small style="color:#aaa">Selected: <b id="payMethodLabel">None — Choose one above</b></small><br><br>
+
+<h3>Approved Agents — Edited by Chairman Only</h3>
+<div id="agentList" style="font-size:13px;border:1px solid #333;border-radius:12px;padding:12px">
+<b>Agent 1 — iLIVE Lagos</b><br><small>Account No: 0000000000 • Bank: To be set by Chairman</small><br><br>
+<b>Agent 2 — iLIVE Abuja</b><br><small>Account No: 0000000000 • Bank: To be set by Chairman</small><br><br>
+<b>Agent 3 — iLIVE Kano</b><br><small>Account No: 0000000000 • Bank: To be set by Chairman</small>
+</div><br>
+
+<div style="background:#1A1A1C;border:1px solid #D4AF37;border-radius:12px;padding:12px">
+<b>⚠️ Payment Rule — LOCKED</b><br><small>"I Have Made Payment" does NOT credit KEYS. Waits for Admin Two + CEO One confirm — Then credit instantly.</small><br><br>
+<button class="btn" onclick="iHavePaid()">I Have Made Payment — Wait For Confirm</button>
+<div id="payStatus" style="font-size:13px;margin-top:8px;color:#D4AF37">Status: No payment yet.</div>
+</div>
+</div></div><!-- ===== VERSE 7 — CLUBS ===== -->
+<!-- JOIN CLUB -->
+<div class="page" id="joinClubPage"><div class="pagehead"><span onclick="closePage('joinClubPage')">←</span><b>Join Club</b></div><div class="pagebody">
+<p>Choose a club. Algorithm uses gender you gave at Sign Up. Men open Mens only. Women open Womens only. Mixed is for both.</p>
+<button class="btn" style="margin:8px 0;background:#2E86DE" onclick="tryOpenClub('Mens')">👨 Mens Club — Men Only — 124 members • 18 online</button>
+<button class="btn" style="margin:8px 0;background:#E84393" onclick="tryOpenClub('Womens')">👩 Womens Club — Women Only — 98 members • 12 online</button>
+<button class="btn" style="margin:8px 0" onclick="tryOpenClub('Mixed')">👥 Mixed / General Club — Both Male + Female — 210 members • 27 online</button>
+<button class="btn2" style="margin:8px 0" onclick="tryOpenClub('Premium')">⭐ Premium Room — Extra KEYS — VIP Only</button>
+<small style="color:#aaa">Gender is from Sign Up, not from My Office. Premium Room costs Extra KEYS.</small>
+</div></div>
+
+<!-- CLUB CHAT — FULL SCREEN -->
+<div class="chat" id="clubChat"><div class="chathead"><span onclick="closeClub()">←</span><div><b id="clubTitle">Mens Club</b><br><small style="color:#2ecc71">● Members online</small></div></div>
+<div class="msgs" id="clubMsgs"><div class="clubMsg">Welcome to the club! Say hello. Be respectful.</div></div>
+<div class="chatbar"><label style="background:#333;color:#fff;padding:10px;border-radius:50%;cursor:pointer">📎<input type="file" id="clubFile" style="display:none" onchange="shareClubFile(this)"></label><button class="micBtn" id="clubMic" onclick="clubVoice()">🎤</button><input id="clubInput" placeholder="Type message..."><button onclick="sendClub()" style="background:#D4AF37;border:0;padding:10px 16px;border-radius:20px;font-weight:800">Send</button></div></div><!-- ===== VERSE 8 — ADA ===== -->
+<div class="chat" id="adaChat"><div class="chathead"><span onclick="closeAda()">←</span><div><b>ADA — iLIVE Assistant</b><br><small style="color:#2ecc71">● Online • British English</small></div></div>
+<div class="recBar" id="recBar">🔴 Recording... <span id="recTime">0s</span> — Tap 🎤 again to STOP</div>
+<div class="msgs" id="adaMsgs"><div class="msg ada">Hello! I am ADA. I speak correct British English with a Nigerian accent. Type or tap 🎤 and allow the microphone. I organise your iLIVE journey step by step.</div></div>
+<div class="chatbar"><button class="micBtn" id="adaMic" onclick="voiceAda()">🎤</button><input id="adaInput" placeholder="Type or speak to ADA..."><button onclick="sendAda()" style="background:#D4AF37;border:0;padding:10px 16px;border-radius:20px;font-weight:800">Send</button></div></div><!-- ===== VERSE 9 — CONTROL ROOMS ===== -->
+<!-- CONTROL ROOM LOGIN — SEPARATE LINK / BUTTON IN FOLDER -->
+<div class="page" id="controlLogin"><div class="pagehead"><span onclick="closePage('controlLogin')">←</span><b>Control Room Login</b></div><div class="pagebody">
+<p><b>iLIVE Control Rooms</b><br><small style="color:#aaa">Chairman sees ALL. Admins see OWN Zone ONLY. Password can be changed ONLY by Chairman.</small></p>
+<select id="ctrlRoom"><option value="chairman">Chairman / CEO — Controls All</option><option value="room1">Room 1 — Lagos Zone</option><option value="room2">Room 2 — Abuja Zone</option><option value="room3">Room 3 — Kano Zone</option></select>
+<input type="password" id="ctrlPass" placeholder="Enter Password">
+<button class="btn" onclick="loginControl()">Enter Control Room →</button>
+<small style="color:#aaa">Admins cannot change own password. Cannot see Chairman password. Cannot change another Room password.</small>
+</div></div>
+
+<!-- CHAIRMAN / CEO ROOM -->
+<div class="page" id="chairmanRoom"><div class="pagehead"><span onclick="closePage('chairmanRoom')">←</span><b>👑 Chairman / CEO — Controls All Rooms</b></div><div class="pagebody">
+<div style="background:#1A1A1C;border:1px solid #D4AF37;border-radius:12px;padding:12px"><b>CHAIRMAN • ADMIN LEVEL 9 • ONLINE</b><br><small style="color:#2ecc71">● Sees ALL Rooms, ALL Zones, ALL Nigeria — Live</small></div>
+<h3>🔴 Live Updates — All Rooms</h3><div id="liveFeed" style="font-size:13px;border:1px solid #333;border-radius:12px;padding:12px">No live updates yet. System is watching... Algorithm Fast + Smooth.</div>
+<h3>Duties Panel</h3>
+<div class="grid2">
+<button onclick="editKeyPrice()">Edit KEY Price</button>
+<button onclick="editTaskCost()">Edit TASK KEY Cost</button>
+<button onclick="viewAllRooms()">View All Rooms Live</button>
+<button onclick="sendAnnouncement()">Send Announcement</button>
+<button onclick="changeRoomPassword()">Change Room Password</button>
+<button onclick="lockRoom()">Lock / Unlock Room</button>
+</div><br>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+<button class="btn" style="margin:0" onclick="toast('Chairman: Approved')">Approve</button>
+<button class="btn2" style="margin:0" onclick="toast('Chairman: Rejected')">Reject</button>
+<button class="btn2" style="margin:0" onclick="toast('Chairman: Refund KEYS')">Refund KEYS</button>
+</div>
+<br><small>Recommend stays FREE — 0 KEYS. Chairman can override any Admin decision.</small>
+</div></div>
+
+<!-- ADMIN ROOM 1 — LAGOS -->
+<div class="page" id="room1Page"><div class="pagehead"><span onclick="closePage('room1Page')">←</span><b>Admin Room 1 — Lagos Zone — Independent</b></div><div class="pagebody">
+<div style="background:#1A1A1C;border:1px solid #333;border-radius:12px;padding:12px"><b>Room 1 — Lagos • ONLINE</b><br><small>Zone: 17 states — South-West + South-South + South-East — Lagos Only — Does NOT see Room 2 or 3</small></div>
+<h3>Verification Queue — Lagos</h3><div id="verify1" style="font-size:13px;border:1px solid #333;border-radius:12px;padding:12px">No pending verification. New Sign Ups from Lagos Zone appear here LIVE.</div>
+<label>Reason For Rejection (MUST type if Reject)</label><input id="rejectReason1" placeholder="e.g. ID blurred, Face does not match, Name mismatch">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" style="margin:0" onclick="adminApprove(1)">Approve Verification</button><button class="btn2" style="margin:0" onclick="adminReject(1)">Reject Verification</button></div>
+<h3>Live Tasks — Lagos</h3><div id="tasks1" style="font-size:13px;border:1px solid #333;border-radius:12px;padding:12px">No Lagos tasks yet.</div>
+<h3>Notifications — Lagos</h3><div id="notif1" style="font-size:13px">New Lagos Post / Verification / Report / KEY Purchase appear here LIVE.</div><br>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" onclick="toast('Room 1: Task Approved')">Approve Task</button><button class="btn2" onclick="toast('Room 1: Task Rejected')">Reject Task</button><button class="btn2" onclick="toast('Room 1: User Verified')">Verify User</button><button class="btn2" onclick="toast('Room 1: User Banned')">Ban User</button><button class="btn2" onclick="toast('Room 1: Chat User')">Chat User</button><button class="btn2" onclick="toast('Room 1: KEYS Refunded')">Refund KEYS</button></div>
+</div></div>
+
+<!-- ADMIN ROOM 2 — ABUJA -->
+<div class="page" id="room2Page"><div class="pagehead"><span onclick="closePage('room2Page')">←</span><b>Admin Room 2 — Abuja Zone — Independent</b></div><div class="pagebody">
+<div style="background:#1A1A1C;border:1px solid #333;border-radius:12px;padding:12px"><b>Room 2 — Abuja • ONLINE</b><br><small>Zone: 11 states + FCT — North-Central + North-East part — Abuja Only — Does NOT see Room 1 or 3</small></div>
+<h3>Verification Queue — Abuja</h3><div id="verify2" style="font-size:13px;border:1px solid #333;border-radius:12px;padding:12px">No pending verification. New Sign Ups from Abuja Zone appear here LIVE.</div>
+<label>Reason For Rejection (MUST type if Reject)</label><input id="rejectReason2" placeholder="e.g. ID blurred, Face does not match, Name mismatch">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" style="margin:0" onclick="adminApprove(2)">Approve Verification</button><button class="btn2" style="margin:0" onclick="adminReject(2)">Reject Verification</button></div>
+<h3>Live Tasks — Abuja</h3><div id="tasks2" style="font-size:13px;border:1px solid #333;border-radius:12px;padding:12px">No Abuja tasks yet.</div>
+<h3>Notifications — Abuja</h3><div id="notif2" style="font-size:13px">New Abuja Post / Verification / Report / KEY Purchase appear here LIVE.</div><br>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" onclick="toast('Room 2: Task Approved')">Approve Task</button><button class="btn2" onclick="toast('Room 2: Task Rejected')">Reject Task</button><button class="btn2" onclick="toast('Room 2: User Verified')">Verify User</button><button class="btn2" onclick="toast('Room 2: User Banned')">Ban User</button><button class="btn2" onclick="toast('Room 2: Chat User')">Chat User</button><button class="btn2" onclick="toast('Room 2: KEYS Refunded')">Refund KEYS</button></div>
+</div></div>
+
+<!-- ADMIN ROOM 3 — KANO -->
+<div class="page" id="room3Page"><div class="pagehead"><span onclick="closePage('room3Page')">←</span><b>Admin Room 3 — Kano Zone — Independent</b></div><div class="pagebody">
+<div style="background:#1A1A1C;border:1px solid #333;border-radius:12px;padding:12px"><b>Room 3 — Kano • ONLINE</b><br><small>Zone: 9 states — North-West + North-East part — Kano Only — Does NOT see Room 1 or 2</small></div>
+<h3>Verification Queue — Kano</h3><div id="verify3" style="font-size:13px;border:1px solid #333;border-radius:12px;padding:12px">No pending verification. New Sign Ups from Kano Zone appear here LIVE.</div>
+<label>Reason For Rejection (MUST type if Reject)</label><input id="rejectReason3" placeholder="e.g. ID blurred, Face does not match, Name mismatch">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" style="margin:0" onclick="adminApprove(3)">Approve Verification</button><button class="btn2" style="margin:0" onclick="adminReject(3)">Reject Verification</button></div>
+<h3>Live Tasks — Kano</h3><div id="tasks3" style="font-size:13px;border:1px solid #333;border-radius:12px;padding:12px">No Kano tasks yet.</div>
+<h3>Notifications — Kano</h3><div id="notif3" style="font-size:13px">New Kano Post / Verification / Report / KEY Purchase appear here LIVE.</div><br>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" onclick="toast('Room 3: Task Approved')">Approve Task</button><button class="btn2" onclick="toast('Room 3: Task Rejected')">Reject Task</button><button class="btn2" onclick="toast('Room 3: User Verified')">Verify User</button><button class="btn2" onclick="toast('Room 3: User Banned')">Ban User</button><button class="btn2" onclick="toast('Room 3: Chat User')">Chat User</button><button class="btn2" onclick="toast('Room 3: KEYS Refunded')">Refund KEYS</button></div>
+</div></div><!-- ===== VERSE 10 — FINAL JS — LIVE ALGORITHM + BACK BUTTON + ALL FUNCTIONS ===== -->
 <script>
-const supa=supabase.createClient("https://zwxpfqwsbrgyfzjadndy.supabase.co","sb_publishable_JfmbuP3h1i9x7acXqbGBKA_eeLTiXL9");
-function signup(){
-if(!document.getElementById('fn').value||!document.getElementById('ph').value){document.getElementById('msg').textContent="Fill First Name + Phone";return;}
-document.getElementById('msg').textContent="✅ Saved — Pending Verification — Phase 2 OK — Admin will review ID + Selfie";
-}
-</script>
-</body>
-</html>
+let keys=parseInt(localStorage.getItem('aliveKeys')||'2');
+let workers=['Plumber','Barber','Electrician','Tailor','Driver'];
+let allJobs=[
+{name:'Aisha Bello',skill:'Kitchen Plumbing Fix',loc:'Wuse 2, Abuja',price:'₦35,000',img:'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=400'},
+{name:'Chinedu Okoro',skill:'Electrician',loc:'Oshodi, Lagos',price:'₦38,000',img:'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400'},
+{name:'Fatima Yusuf',skill:'Hair Styling',loc:'Wuse 2, Abuja',price:'₦45,000',img:'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=400'},
+{name:'Tunde Ade',skill:'Generator Repair',loc:'Lekki, Lagos',price:'₦50,000',img:'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400'},
+{name:'Ngozi Eze',skill:'Delivery & Errands',loc:'Enugu',price:'₦25,000',img:'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400'},
+{name:'Ibrahim Musa',skill:'Painting Job',loc:'Kano',price:'₦55,000',img:'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=400'}];
+let filter='';let currentPost='Post Work';let rentType='Single';let currentClub='Mens';let selectedPay='';let selectedKeys=0;let keyPrice='Set by Chairman';
+
+// CONTROL ROOM PASSWORDS — SET AS YOU SAID — Chairman can change Room 1/2/3 anytime
+let ctrlPasswords={chairman:'01357',room1:'123456',room2:'654321',room3:'124680'};
+
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3500)}
+function syncKeys(){document.querySelectorAll('.keysVal').forEach(el=>el.textContent=keys)}
+function showPage(n){document.getElementById('page1').classList.toggle('show',n===1);document.getElementById('page2').classList.toggle('show',n===2);document.getElementById('tab1').classList.toggle('on',n===1);document.getElementById('tab2').classList.toggle('on',n===2);window.scrollTo(0,0)}
+function render(){syncKeys();document.getElementById('workers').innerHTML=workers.map(w=>`<div class="w"><b>${w}</b><br><small style="color:#2ecc71">● Online</small></div>`).join('');let jobs=allJobs.filter(j=>(j.skill+j.loc+j.name).toLowerCase().includes(filter)).slice(0,6);document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="card"><img src="${j.img}"><br><b>${j.name} • ${j.skill}</b><br><small>${j.loc} • User Willing To Pay: ${j.price}</small><br><button class="btn" onclick="accept('${j.skill}')">Accept Task — KEYS</button><button class="btn2" onclick="recommend('${j.skill}')">Recommend — FREE</button></div>`).join('')}
+function search(v){filter=v.toLowerCase();render()}
+function liveUpdate(msg){let f=document.getElementById('liveFeed');if(f)f.innerHTML='<div>🔴 LIVE: '+msg+' — '+new Date().toLocaleTimeString()+'</div>'+f.innerHTML;console.log('🔴 LIVE:',msg)}
+function accept(s){if(keys<=0){toast('Low KEYS! Visit Key Shop in My Office.');return}keys--;localStorage.setItem('aliveKeys',keys);render();liveUpdate('Task Accepted: '+s+' — KEYS deducted');toast(s+' Accepted! KEYS deducted. KEYS left: '+keys)}
+function recommend(s){liveUpdate('Recommend FREE: '+s);toast('Recommended '+s+'! Thank you. Recommend is FREE.')}
+function openPost(t){if(t==='Rent Me'){document.getElementById('rentPage').classList.add('open');pushPage('rentPage');return}if(t==='Hire Me'){document.getElementById('hirePage').classList.add('open');pushPage('hirePage');return}currentPost=t;document.getElementById('postTitle').textContent=t;document.getElementById('workFields').style.display=t==='Post Work'?'block':'none';document.getElementById('errandFields').style.display=t==='Post Errand'?'block':'none';document.getElementById('propertyFields').style.display=t==='Sell Property'?'block':'none';document.getElementById('productFields').style.display=t==='Sell Product'?'block':'none';document.getElementById('postPage').classList.add('open');pushPage('postPage')}
+function submitPost(){let title=document.getElementById('pTitle').value.trim();if(!title)return toast('Enter Title first.');if(keys<=0){toast('Low KEYS! Visit Key Shop first.');return}keys--;localStorage.setItem('aliveKeys',keys);render();let zone=localStorage.getItem('iliveZone')||'Room 2 — Abuja Zone';document.getElementById('myPosts').innerHTML+=`<div style="border-top:1px solid #333;padding:8px 0"><b>${currentPost}: ${title}</b><br><small>${document.getElementById('pLoc').value||''} • ${document.getElementById('pPrice').value||''} • Pending Admin Approval • ${zone}</small></div>`;liveUpdate('New Post: '+currentPost+' — '+title+' → '+zone);closePage('postPage');toast(currentPost+' submitted! Goes to Admin in '+zone);showPage(2)}
+function setRentType(t){rentType=t;document.getElementById('chipSingle').classList.toggle('on',t==='Single');document.getElementById('chipGroup').classList.toggle('on',t==='Group');document.getElementById('rentSingle').style.display=t==='Single'?'block':'none';document.getElementById('rentGroup').style.display=t==='Group'?'block':'none'}
+function checkVideo(inp){let f=inp.files[0];if(!f)return;let v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{window.URL.revokeObjectURL(v.src);if(v.duration>65){toast('Video too long! Please upload max 1 minute.');inp.value='';}else{toast('Video OK: '+Math.round(v.duration)+' seconds. Good.')}};v.src=URL.createObjectURL(f)}
+function submitRent(){if(rentType==='Single'){if(!document.getElementById('rLoc').value.trim())return toast('Enter Location for Single.');if(!document.getElementById('rPrice').value.trim())return toast('Enter Price for Single.');}else{if(!document.getElementById('rgCount').value)return toast('Enter How Many Customers for Group.');if(!document.getElementById('rgFrom').value||!document.getElementById('rgTo').value)return toast('Enter Validity Period From and To dates.');}if(keys<=0){toast('Low KEYS! Visit Key Shop first.');return}keys--;localStorage.setItem('aliveKeys',keys);render();let txt=rentType==='Single'?'Rent Me — Single: '+document.getElementById('rLoc').value+' • '+document.getElementById('rPrice').value:'Rent Me — Group: '+document.getElementById('rgCount').value+' customers • M:'+document.getElementById('rgMale').value+' F:'+document.getElementById('rgFemale').value+' • '+document.getElementById('rgFrom').value+' to '+document.getElementById('rgTo').value;document.getElementById('myPosts').innerHTML+=`<div style="border-top:1px solid #333;padding:8px 0"><b>${txt}</b><br><small>Pending Admin Approval • 1-min Video</small></div>`;liveUpdate(txt);closePage('rentPage');toast('Rent Me ('+rentType+') submitted! Goes to Admin.');showPage(2)}
+function submitHire(){if(!document.getElementById('hLoc').value.trim())return toast('Enter Location for Hire Me.');if(!document.getElementById('hAge').value)return toast('Enter Age for Hire Me.');if(keys<=0){toast('Low KEYS! Visit Key Shop first.');return}keys--;localStorage.setItem('aliveKeys',keys);render();document.getElementById('myPosts').innerHTML+=`<div style="border-top:1px solid #333;padding:8px 0"><b>Hire Me: ${document.getElementById('hSkill').value||''}</b><br><small>${document.getElementById('hLoc').value} • Age ${document.getElementById('hAge').value} • Pending Admin Approval</small></div>`;liveUpdate('New Hire Me: '+(document.getElementById('hSkill').value||''));closePage('hirePage');toast('Hire Me submitted! Goes to Admin.');showPage(2)}
+function requestKey(){toast('📩 Key Request sent — FREE — Waiting for user to share.');liveUpdate('Key Request sent — FREE')}
+function shareKey(){if(keys<=0){toast('Low KEYS! Buy KEYS first.');return}keys--;localStorage.setItem('aliveKeys',keys);render();toast('🎁 Key Shared — FREE — KEYS left: '+keys);liveUpdate('Key Shared — FREE')}
+function buyKeys(n){selectedKeys=n;toast('Selected '+n+' KEYS — Choose Flutterwave / Paystack / Approved Agent — Then Tap I Have Made Payment.')}
+function payMethod(m){selectedPay=m;document.getElementById('payMethodLabel').textContent=m;toast('Payment method: '+m)}
+function iHavePaid(){if(!selectedKeys)return toast('Select a KEY Pack first.');if(!selectedPay)return toast('Select Flutterwave / Paystack / Approved Agent first.');document.getElementById('payStatus').textContent='Status: Payment Claimed for '+selectedKeys+' KEYS via '+selectedPay+' — WAITING for Admin Two + CEO One confirm — NOT credited yet.';liveUpdate('Payment Claimed: '+selectedKeys+' KEYS via '+selectedPay+' — Waiting Admin Two + CEO One');toast('Payment claimed. NOT credited yet. Waiting Admin Two + CEO One confirm.')}
+function openJoinClub(){document.getElementById('joinClubPage').classList.add('open');pushPage('joinClubPage')}
+function getSignupGender(){return localStorage.getItem('aliveSignupGender')||''}
+function tryOpenClub(club){let g=getSignupGender();if(!g){toast('Please complete Sign Up first. Algorithm uses gender you gave at Sign Up.');return}if(club==='Mens'&&g!=='Male'){toast('Sorry — Mens Club is for Men only. Your Sign Up gender is Female. Open Womens or Mixed.');return}if(club==='Womens'&&g!=='Female'){toast('Sorry — Womens Club is for Women only. Your Sign Up gender is Male. Open Mens or Mixed.');return}if(club==='Premium'){if(keys<=0){toast('Premium Room needs Extra KEYS. Buy KEYS first.');return}keys--;localStorage.setItem('aliveKeys',keys);render();toast('⭐ Premium Room opened — Extra KEYS deducted.')}currentClub=club;closePage('joinClubPage');document.getElementById('clubTitle').textContent=club==='Mixed'?'Mixed / General Club':club==='Premium'?'⭐ Premium Room':club+' Club';document.getElementById('clubChat').classList.add('open')}
+function closeClub(){document.getElementById('clubChat').classList.remove('open')}
+function sendClub(){let inp=document.getElementById('clubInput');let t=inp.value.trim();if(!t)return;document.getElementById('clubMsgs').innerHTML+=`<div class="clubMsg" style="margin-left:auto">${t}</div>`;inp.value='';document.getElementById('clubMsgs').scrollTop=9999}
+function shareClubFile(inp){let f=inp.files[0];if(!f)return;let url=URL.createObjectURL(f);let isImg=f.type.startsWith('image/');document.getElementById('clubMsgs').innerHTML+=`<div class="clubMsg" style="margin-left:auto">📎 Shared: ${f.name}<br>${isImg?`<img src="${url}" style="width:100%;border-radius:8px">`:`<a href="${url}" target="_blank" style="color:#D4AF37">Open File</a>`}</div>`;document.getElementById('clubMsgs').scrollTop=9999;toast('File shared in '+currentClub+' Club.')}
+async function clubVoice(){try{toast('🎤 Tap Allow for microphone.');let s=await navigator.mediaDevices.getUserMedia({audio:true});let rec=new MediaRecorder(s);let ch=[];rec.ondataavailable=e=>{if(e.data.size>0)ch.push(e.data)};rec.onstop=()=>{let blob=new Blob(ch,{type:'audio/webm'});let url=URL.createObjectURL(blob);document.getElementById('clubMsgs').innerHTML+=`<div class="clubMsg" style="margin-left:auto">🎤 Voice Note — <audio controls src="${url}" style="width:100%"></audio></div>`;s.getTracks().forEach(t=>t.stop())};rec.start();toast('🔴 Recording voice note... 10s then auto-stop.');setTimeout(()=>{if(rec.state!=='inactive')rec.stop()},10000)}catch(e){toast('Microphone needs Allow. Tap Allow, then try again.')}}
+function sos(){if(confirm('SOS Emergency? Tap OK to alert nearest workers.'))toast('SOS Sent! Nearest workers alerted. Call 112 if in danger.')}
+function openDrawer(){document.getElementById('drawer').classList.add('open')}function closeDrawer(){document.getElementById('drawer').classList.remove('open')}
+function toggleSub(id){document.getElementById(id).classList.toggle('open')}
+function toggleTheme(){document.body.classList.toggle('white');toast(document.body.classList.contains('white')?'White Mode ON':'Dark Mode ON')}
+function refresh(){allJobs.unshift(allJobs.pop());render();liveUpdate('Market Refreshed — New tasks nationwide');toast('Refreshed! New tasks nationwide.')}
+function openPage(id){closeDrawer();document.getElementById(id).classList.add('open');pushPage(id)}
+function closePage(id){document.getElementById(id).classList.remove('open')}
+function logoutUser(){if(!confirm('Logout from iLIVE?'))return;localStorage.removeItem('iliveUser');closeDrawer();document.getElementById('welcomePage').classList.add('open');toast('Logged out. See you again on iLIVE.')}
+function openAda(){document.getElementById('adaChat').classList.add('open')}function closeAda(){document.getElementById('adaChat').classList.remove('open')}
+function adaBrain(q){let l=q.toLowerCase().trim();
+if(l.includes('how are you')||l==='hi'||l==='hello')return "I am very well, thank you! How are you? How may I favour you with help on iLIVE today?";
+if(l.includes('who are you'))return "I am ADA, your iLIVE assistant. I organise your iLIVE journey step by step.";
+if(l.includes('recommend'))return "Recommend is FREE — 0 KEYS. Accept costs KEYS set by Chairman.";
+if(l.includes('accept'))return "To accept: Tap Accept Task. It costs KEYS.";
+if(l.includes('key')||l.includes('wallet'))return "Your KEY WALLET in My Office shows your available KEYS. Accept costs KEYS. Recommend is FREE. Visit Key Shop to buy.";
+if(l.includes('post'))return "To post: Go to My Office, choose Post Work, organise your form, use KEYS, and it goes to Admin in your Zone.";
+if(l.includes('rent'))return "Rent Me: No Title. Choose Single or Group. Single needs Location, Price, Description and a one-minute video. Group also needs how many customers, how many males, how many females and validity period.";
+if(l.includes('club'))return "Join Club: Algorithm uses gender you gave at Sign Up. Men open Mens only, women open Womens only, Mixed is for both. Premium Room costs Extra KEYS.";
+if(l.includes('sos'))return "SOS is for a real emergency only. Tap SOS at the top right or in the Folder. Call 112 first if you are in danger.";
+if(l.includes('pay')||l.includes('money'))return "iLIVE does NOT hold job money — No Escrow. The employer pays the worker DIRECTLY — Bank, Opay or Cash.";
+return "I understand: '"+q+"'. In correct British English — Accept costs KEYS, Recommend is FREE.";}
+function speakAda(t){try{let u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=0.95;let vs=speechSynthesis.getVoices();let v=vs.find(x=>x.lang==='en-GB')||vs.find(x=>x.lang.startsWith('en'));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function sendAda(txt){let inp=document.getElementById('adaInput');let q=(txt||inp.value).trim();if(!q)return;let box=document.getElementById('adaMsgs');box.innerHTML+=`<div class="msg" style="margin-left:auto">${q}</div>`;if(!txt)inp.value='';box.innerHTML+=`<div class="msg ada" id="typing">ADA is typing...</div>`;box.scrollTop=box.scrollHeight;setTimeout(()=>{document.getElementById('typing').remove();let a=adaBrain(q);box.innerHTML+=`<div class="msg ada">${a}</div>`;box.scrollTop=box.scrollHeight;speakAda(a)},800);}
+let isRec=false,mediaRec=null,recChunks=[],recTimer=null,recSecs=0,recStream=null,recog=null;
+async function voiceAda(){let btn=document.getElementById('adaMic');let bar=document.getElementById('recBar');
+if(isRec){isRec=false;btn.classList.remove('rec');btn.textContent='🎤';bar.classList.remove('on');clearInterval(recTimer);try{if(mediaRec&&mediaRec.state!=='inactive')mediaRec.stop()}catch(e){}try{if(recog)recog.stop()}catch(e){}try{if(recStream)recStream.getTracks().forEach(t=>t.stop())}catch(e){}toast('Recording stopped. ADA is listening...');return;}
+toast('🎤 Please tap Allow when browser asks for Microphone. Then speak.');
+try{recStream=await navigator.mediaDevices.getUserMedia({audio:true});mediaRec=new MediaRecorder(recStream);recChunks=[];mediaRec.ondataavailable=e=>{if(e.data.size>0)recChunks.push(e.data)};mediaRec.onstop=()=>{let blob=new Blob(recChunks,{type:'audio/webm'});let url=URL.createObjectURL(blob);let box=document.getElementById('adaMsgs');box.innerHTML+=`<div class="msg" style="margin-left:auto">🎤 Voice Note — <audio controls src="${url}" style="width:100%"></audio></div>`;box.scrollTop=box.scrollHeight;};mediaRec.start();isRec=true;recSecs=0;btn.classList.add('rec');btn.textContent='⏹️';bar.classList.add('on');recTimer=setInterval(()=>{recSecs++;document.getElementById('recTime').textContent=recSecs+'s'},1000);
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){recog=new SR();recog.lang='en-GB';recog.continuous=true;recog.interimResults=false;recog.onresult=(e)=>{let t=e.results[e.results.length-1][0].transcript;sendAda(t);};recog.onerror=(e)=>{if(e.error==='not-allowed'){toast('Microphone was not allowed. Tap Allow, then try again.')}};recog.onend=()=>{if(isRec){try{recog.start()}catch(e){}}};try{recog.start()}catch(e){}}
+toast('🔴 Recording... Speak now. Tap 🎤 again to STOP.');}catch(err){isRec=false;btn.classList.remove('rec');bar.classList.remove('on');toast('Microphone needs Allow. Tap lock icon → Allow Microphone → Try again. Or type.');}}
+
+// ===== SIGN UP + ZONE ALGORITHM =====
+function getZoneByState(state){let s=(state||'').toLowerCase().trim();let r1=['lagos','ogun','oyo','osun','ondo','ekiti','edo','delta','bayelsa','rivers','cross river','akwa ibom','abia','imo','anambra','enugu','ebonyi'];let r2=['fct','abuja','nasarawa','niger','kogi','kwara','benue','plateau','taraba','adamawa','bauchi','gombe'];let r3=['kano','kaduna','katsina','jigawa','sokoto','zamfara','kebbi','borno','yobe'];if(r1.includes(s))return 'Room 1 — Lagos Zone';if(r2.includes(s))return 'Room 2 — Abuja Zone';if(r3.includes(s))return 'Room 3 — Kano Zone';return 'Room 2 — Abuja Zone';}
+function openSignUp(){document.getElementById('signUpPage').classList.add('open');pushPage('signUpPage');}
+function doSignUp(){let fn=document.getElementById('suFn').value.trim();let ph=document.getElementById('suPh').value.trim();let gd=document.getElementById('suGd').value;let res=document.getElementById('suSr').value.trim();if(!fn||!ph||!gd||!res){toast('Fill First Name + Phone + Gender + Current State');return}localStorage.setItem('aliveSignupGender',gd);localStorage.setItem('iliveUser',fn);let zone=getZoneByState(res);localStorage.setItem('iliveZone',zone);document.getElementById('userName').textContent=fn;document.getElementById('userAvatar').textContent=fn.charAt(0).toUpperCase();document.getElementById('userLoc').textContent=res+', NG • iLIVE Member';document.getElementById('userZone').textContent='Zone: '+zone;closePage('signUpPage');closePage('welcomePage');liveUpdate('New Sign Up: '+fn+' → '+zone+' — Verification Pending');if(zone.includes('Room 1'))document.getElementById('verify1').innerHTML='<b>'+fn+'</b> — ID + Selfie — Pending — '+res;if(zone.includes('Room 2'))document.getElementById('verify2').innerHTML='<b>'+fn+'</b> — ID + Selfie — Pending — '+res;if(zone.includes('Room 3'))document.getElementById('verify3').innerHTML='<b>'+fn+'</b> — ID + Selfie — Pending — '+res;toast('✅ Welcome '+fn+' — Sent to '+zone+' — Pending Verification');}
+
+// ===== CONTROL ROOMS =====
+ function loginControl(){let room=document.getElementById('ctrlRoom').value;let pass=document.getElementById('ctrlPass').value.trim();if(pass!==ctrlPasswords[room]){toast('❌ Wrong Password for this Room. Chairman can reset it.');return}closePage('controlLogin');if(room==='chairman'){document.getElementById('chairmanRoom').classList.add('open');pushPage('chairmanRoom');toast('Welcome Chairman — You see ALL Rooms.');}else if(room==='room1'){document.getElementById('room1Page').classList.add('open');pushPage('room1Page');toast('Welcome Room 1 — Lagos Zone Only.');}else if(room==='room2'){document.getElementById('room2Page').classList.add('open');pushPage('room2Page');toast('Welcome Room 2 — Abuja Zone Only.');}else{document.getElementById('room3Page').classList.add('open');pushPage('room3Page');toast('Welcome Room 3 — Kano Zone Only.');}}
+function editKeyPrice(){let p=prompt('Chairman — Enter new KEY Price (e.g. ₦500 per KEY):',keyPrice);if(p){keyPrice=p;let el=document.getElementById('keyPriceLabel');if(el)el.textContent=p;liveUpdate('Chairman changed KEY Price to '+p);toast('KEY Price updated to '+p)}}
+function editTaskCost(){let p=prompt('Chairman — Enter TASK KEY Cost (e.g. Post Work = 1 KEY, Accept = 1 KEY):','Post Work=1, Accept=1, Recommend=0 FREE');if(p){liveUpdate('Chairman changed TASK KEY Cost: '+p);toast('TASK KEY Cost updated. Recommend stays FREE.')}}
+function viewAllRooms(){toast('Chairman viewing ALL Rooms Live — Room 1 Lagos + Room 2 Abuja + Room 3 Kano');liveUpdate('Chairman viewing ALL Rooms Live')}
+function sendAnnouncement(){let m=prompt('Chairman — Type announcement to ALL users:','');if(m){liveUpdate('Announcement: '+m);toast('Announcement sent to ALL users.')}}
+function changeRoomPassword(){let r=prompt('Chairman — Which Room? Type room1 / room2 / room3:','room1');let np=prompt('Chairman — Enter NEW password for '+r+':','');if(r&&np&&ctrlPasswords[r]!==undefined){ctrlPasswords[r]=np;toast('Password for '+r+' updated by Chairman. Admin cannot change it.');liveUpdate('Chairman changed password for '+r)}else{toast('Invalid room. Use room1, room2 or room3.')}}
+function lockRoom(){let r=prompt('Chairman — Lock / Unlock which Room? Type room1 / room2 / room3:','room1');if(r)toast('Chairman locked / unlocked '+r)}
+function adminApprove(n){toast('Admin Room '+n+': Verification Approved — User Verified.');document.getElementById('userVerify').textContent='Verification: Approved ✔️';liveUpdate('Room '+n+': Verification Approved')}
+function adminReject(n){let reason=document.getElementById('rejectReason'+n).value.trim();if(!reason)return toast('MUST type Reason For Rejection first.');toast('Admin Room '+n+': Verification Rejected — Reason: '+reason);document.getElementById('userVerify').textContent='Verification: Rejected — '+reason;liveUpdate('Room '+n+': Verification Rejected — '+reason)}
+
+// ===== PHONE BACK BUTTON — GOES TO PREVIOUS PAGE, NEVER EXITS SITE =====
+let pageStack=[];function pushPage(id){pageStack.push(id);try{history.pushState({page:id},'', '#'+id)}catch(e){}}
+window.addEventListener('popstate',()=>{let last=pageStack.pop();if(last){let el=document.getElementById(last);if(el)el.classList.remove('open');}if(pageStack.length===0){document.getElementById('welcomePage').classList.add('open');}});
+
+// ENTER KEY FOR ADA + CLUB
+document.getElementById('adaInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendAda()});
+document.getElementById('clubInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendClub()});
+
+// ADD CONTROL ROOM BUTTON TO FOLDER — AUTO
+setTimeout(()=>{let d=document.getElementById('drawer');if(d){let b=document.createElement('button');b.textContent='🔐 Control Room Login';b.onclick=()=>{closeDrawer();document.getElementById('controlLogin').classList.add('open');pushPage('controlLogin')};d.insertBefore(b,d.lastElementChild);}},500);
+
+render();
+</script></body></html>
