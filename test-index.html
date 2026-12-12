@@ -348,4 +348,31 @@ history.pushState({iLive:1},'');
 });
 if(localStorage.getItem('aliveLoggedIn')==='yes'||localStorage.getItem('aliveLoggedIn')==='guest'){document.getElementById('welcomePage').classList.remove('show')}else{document.getElementById('welcomePage').classList.add('show')}
 updateWelcomeUI();render();
-</script></body></html>
+</script><style>
+/* FIX - Force hide overlays */
+.page,.chat{display:none!important}
+.page.open,.chat.open{display:flex!important}
+.drawer{left:-280px!important}
+.drawer.open{left:0!important}
+.pageWrap{display:none!important}
+.pageWrap.show{display:block!important}
+.welcome{display:none!important}
+.welcome.show{display:flex!important}
+#mainTop,#mainBottom{display:none}
+body.hasMain #mainTop{display:block}
+body.hasMain #mainBottom{display:flex}
+.welcomeInner{max-width:420px!important}
+.welcomeCrowd{height:180px!important;max-width:100%!important}
+.iLiveBoxes{grid-template-columns:1fr 1fr 1fr!important}
+.iLiveBox{font-size:11px!important;padding:10px 2px!important}
+</style>
+<script>
+/* FIX - Force Welcome / Main visibility */
+function fixWelcomeUI(){
+let isWelcome=document.getElementById('welcomePage').classList.contains('show');
+document.body.classList.toggle('hasMain',!isWelcome);
+}
+let _oldUpdate=updateWelcomeUI;
+updateWelcomeUI=function(){_oldUpdate();fixWelcomeUI();};
+fixWelcomeUI();
+  </script></body></html>
