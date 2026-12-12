@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iLive Control Rooms - OUTSIDE Market</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{margin:0;font-family:Arial;background:#0f0f0f;color:#fff}
+header{background:#111;padding:14px;text-align:center;border-bottom:2px solid #f5c518}
+header b{color:#f5c518}
+.box{max-width:400px;margin:20px auto;background:#1a1a1a;padding:18px;border-radius:12px}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:0;box-sizing:border-box}
+button{width:100%;padding:12px;border:0;border-radius:8px;font-weight:bold;background:#f5c518}
+.room{margin:10px 0;padding:12px;background:#222;border-radius:10px;border-left:4px solid #f5c518}
+.small{color:#aaa;font-size:13px}
+#panel{display:none}
+</style>
+</head>
+<body>
+<header><b>iLive CONTROL ROOMS</b><div class="small">OUTSIDE Market — Separate Link — Chairman + Room 1/2/3</div></header>
+
+<div class="box" id="loginBox">
+<h3>Control Room Login</h3>
+<select id="room">
+<option value="chairman">Chairman — ALL Rooms</option>
+<option value="room1">Room 1 — Lagos</option>
+<option value="room2">Room 2 — Abuja</option>
+<option value="room3">Room 3 — Kano</option>
+</select>
+<input id="pass" type="password" placeholder="Password">
+<button onclick="doLogin()">Enter Control Room</button>
+<p id="loginMsg"></p>
+<p class="small">Market link is separate. This link is ONLY for control.</p>
+</div>
+
+<div class="box" id="panel">
+<h3 id="welcome"></h3>
+<p class="small" id="zoneInfo"></p>
+<div id="rooms"></div>
+<button onclick="location.reload()" style="background:#444;color:#fff;margin-top:10px">Logout</button>
+</div>
+
+<script>
+const SUPA_URL="https://zwxpfqwsbrgyfzjadndy.supabase.co";
+const SUPA_KEY="sb_publishable_JfmbuP3h1i9x7acXqbGBKA_eeLTiXL9";
+const supa=supabase.createClient(SUPA_URL,SUPA_KEY);
+async function doLogin(){
+const room=document.getElementById('room').value;
+const pass=document.getElementById('pass').value;
+const el=document.getElementById('loginMsg');
+el.textContent="Checking Supabase...";
+const {data,error}=await supa.from('control_rooms').select('*').eq('room',room).single();
+if(error||!data){el.textContent="Room not found. Check Supabase table control_rooms.";return;}
+if(data.password!==pass){el.textContent="Wrong password.";return;}
+document.getElementById('loginBox').style.display='none';
+document.getElementById('panel').style.display='block';
+document.getElementById('welcome').textContent="Welcome "+data.label;
+document.getElementById('zoneInfo').textContent="Zone: "+data.zone+" | ✅ CONNECTED to Supabase";
+let html="";
+if(room==="chairman"){
+html+="<div class='room'><b>CHAIRMAN VIEW — ALL</b><div class='small'>Room 1 Lagos | Room 2 Abuja | Room 3 Kano<br>All disputes, sellers, payments</div></div>";
+}else{
+html+="<div class='room'><b>"+data.label+"</b><div class='small'>You see ONLY your room. Chairman sees all.</div></div>";
+}
+document.getElementById('rooms').innerHTML=html;
+}
+</script>
+</body>
+</html>
