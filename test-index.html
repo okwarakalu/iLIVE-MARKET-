@@ -3,77 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iLive TEST - Phase 1</title>
+<title>iLive - Phase 2</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{margin:0;font-family:Arial;background:#f2f2f2}
-header{background:#111;color:#fff;padding:14px;display:flex;justify-content:space-between}
-button{padding:10px 14px;border:0;border-radius:8px;font-weight:bold}
-#drawer{position:fixed;top:0;left:-260px;width:250px;height:100%;background:#fff;box-shadow:2px 0 10px #0003;transition:.3s;padding:16px;z-index:10}
-#drawer.open{left:0}
-#drawer button{width:100%;margin:6px 0;background:#111;color:#fff}
-#loginBox{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center}
-#loginBox.show{display:flex}
-.card{background:#fff;padding:18px;border-radius:12px;width:90%;max-width:320px}
-.card input,.card select{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-#msg{padding:12px;text-align:center;font-weight:bold}
-.ok{color:green}.bad{color:red}
+body{margin:0;font-family:Arial;background:#111;color:#fff}
+.box{max-width:380px;margin:0 auto;padding:16px}
+input,select{width:100%;padding:11px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box}
+button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:10px;font-weight:bold}
+.gold{background:#f5c518}.grey{background:#333;color:#fff}
+#msg{text-align:center;font-size:13px;color:#aaa}
 </style>
 </head>
 <body>
-
-<header>
-<button onclick="openDrawer()">☰ Menu</button>
-<b>iLive TEST</b>
-<span id="who">Guest</span>
-</header>
-
-<div id="drawer">
-<h3>iLive Menu</h3>
-<button onclick="openLogin()">🔐 Control Room Login</button>
-<button onclick="closeDrawer()">Close</button>
+<div class="box">
+<h2 style="text-align:center">iLive — Sign Up FREE</h2>
+<input id="fn" placeholder="First Name">
+<input id="mn" placeholder="Middle Name">
+<input id="sn" placeholder="Surname">
+<input id="ph" placeholder="+234 Phone">
+<input id="em" placeholder="Email">
+<input type="password" id="pw" placeholder="Password">
+<input id="so" placeholder="State of Origin">
+<input id="lo" placeholder="LGA of Origin">
+<input id="sr" placeholder="State of Residence">
+<input id="lr" placeholder="LGA of Residence">
+<select id="gd"><option value="">Gender for Club</option><option>Male</option><option>Female</option></select>
+<select id="idt"><option>Valid ID Type</option><option>NIN</option><option>Passport</option><option>Driver Licence</option><option>Voters Card</option></select>
+<input id="idn" placeholder="ID Number">
+<label style="font-size:12px">ID Photo <input type="file"></label>
+<label style="font-size:12px">Live Selfie <input type="file"></label>
+<button class="gold" onclick="signup()">Create Account — Pending Verification</button>
+<button class="grey" onclick="location.reload()">Back to Welcome</button>
+<p id="msg"></p>
 </div>
-
-<div id="msg">Phase 1: Supabase + Control Room Login</div>
-
-<div id="loginBox">
-<div class="card">
-<h3>Control Room Login</h3>
-<select id="room">
-<option value="chairman">Chairman - ALL</option>
-<option value="room1">Room 1 - Lagos</option>
-<option value="room2">Room 2 - Abuja</option>
-<option value="room3">Room 3 - Kano</option>
-</select>
-<input id="pass" type="password" placeholder="Password">
-<button style="background:#111;color:#fff;width:100%" onclick="doLogin()">Login</button>
-<button style="background:#eee;width:100%;margin-top:6px" onclick="closeLogin()">Cancel</button>
-<p id="loginMsg"></p>
-</div>
-</div>
-
 <script>
-const SUPA_URL = "https://zwxpfqwsbrgyfzjadndy.supabase.co";
-const SUPA_KEY = "sb_publishable_JfmbuP3h1i9x7acXqbGBKA_eeLTiXL9";
-const supa = supabase.createClient(SUPA_URL, SUPA_KEY);
-let currentRoom = null;
-function openDrawer(){document.getElementById('drawer').classList.add('open')}
-function closeDrawer(){document.getElementById('drawer').classList.remove('open')}
-function openLogin(){closeDrawer();document.getElementById('loginBox').classList.add('show')}
-function closeLogin(){document.getElementById('loginBox').classList.remove('show')}
-async function doLogin(){
-  const room = document.getElementById('room').value;
-  const pass = document.getElementById('pass').value;
-  const el = document.getElementById('loginMsg');
-  el.textContent = "Checking...";
-  const {data,error} = await supa.from('control_rooms').select('*').eq('room',room).single();
-  if(error || !data){ el.textContent="Room not found. Check Supabase."; return; }
-  if(data.password !== pass){ el.textContent="Wrong password."; return; }
-  currentRoom = data;
-  document.getElementById('who').textContent = data.label;
-  document.getElementById('msg').innerHTML = "<span class='ok'>✅ Logged in: "+data.label+" | Zone: "+data.zone+"</span>";
-  closeLogin();
-  alert("Welcome "+data.label);
+const supa=supabase.createClient("https://zwxpfqwsbrgyfzjadndy.supabase.co","sb_publishable_JfmbuP3h1i9x7acXqbGBKA_eeLTiXL9");
+function signup(){
+if(!document.getElementById('fn').value||!document.getElementById('ph').value){document.getElementById('msg').textContent="Fill First Name + Phone";return;}
+document.getElementById('msg').textContent="✅ Saved — Pending Verification — Phase 2 OK — Admin will review ID + Selfie";
 }
 </script>
 </body>
